@@ -51,7 +51,7 @@ jobs:
       - name: Audit Python dependencies
         working-directory: generator
         run: |
-          uv export --locked --no-hashes --no-emit-project --format requirements-txt > "$RUNNER_TEMP/requirements.txt"
+          uv export --locked --no-emit-project --format requirements-txt > "$RUNNER_TEMP/requirements.txt"
           uvx pip-audit --strict --disable-pip -r "$RUNNER_TEMP/requirements.txt"
 
   workflows:
