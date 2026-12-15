@@ -1,0 +1,95 @@
+slug: spinoza
+handle: spinoza
+name:
+  en: Baruch Spinoza
+  de: Baruch de Spinoza
+born: 1632
+died: 1677
+circa: false
+traditional_dates: false
+place:
+  en: Amsterdam, Rijnsburg, The Hague
+  de: Amsterdam, Rijnsburg, Den Haag
+traditions:
+  en:
+  - Rationalism
+  - Biblical criticism
+  de:
+  - Rationalismus
+  - Bibelkritik
+themes:
+  en:
+  - God or nature
+  - freedom as understanding
+  - the affects
+  - freedom of thought
+  de:
+  - Gott oder Natur
+  - Freiheit als Erkenntnis
+  - die Affekte
+  - Denkfreiheit
+summary:
+  en: Lens grinder who set out ethics in the form of geometry.
+  de: Linsenschleifer, der die Ethik in geometrischer Form darlegte.
+history:
+  en: Expelled from Amsterdam’s Portuguese-Jewish community in 1656, he lived modestly, grinding lenses and corresponding
+    across Europe. The anonymous Theological-Political Treatise (1670) defended freedom of thought and read scripture
+    historically. The Ethics, published after his death, derives God, mind and the affects in geometrical order.
+  de: 1656 aus der portugiesisch-jüdischen Gemeinde Amsterdams ausgestoßen, lebte er bescheiden, schliff Linsen
+    und korrespondierte mit ganz Europa. Der anonym erschienene Theologisch-politische Traktat (1670) verteidigte
+    die Denkfreiheit und las die Schrift historisch. Die postum veröffentlichte Ethik leitet Gott, Geist und Affekte
+    in geometrischer Ordnung her.
+circles:
+- faith
+- power
+stations:
+- year: 1656
+  text:
+    en: Expelled from the Portuguese-Jewish community of Amsterdam
+    de: Ausschluss aus der portugiesisch-jüdischen Gemeinde Amsterdams
+- year: 1670
+  text:
+    en: Theological-Political Treatise, published anonymously
+    de: Theologisch-politischer Traktat, anonym veröffentlicht
+- year: 1677
+  text:
+    en: Dies in The Hague; the Ethics appears the same year
+    de: Stirbt in Den Haag; die Ethik erscheint im selben Jahr
+works:
+- year: '1670'
+  title:
+    en: Theological-Political Treatise
+    de: Theologisch-politischer Traktat
+  url:
+    en: https://en.wikipedia.org/wiki/Tractatus_Theologico-Politicus
+    de: https://de.wikipedia.org/wiki/Tractatus_theologico-politicus
+- year: '1677'
+  title:
+    en: Ethics (posthumous)
+    de: Ethik (postum)
+  url:
+    en: https://en.wikipedia.org/wiki/Spinoza%27s_Ethics
+    de: https://de.wikipedia.org/wiki/Ethica,_ordine_geometrico_demonstrata
+attribute:
+  icon: lens
+  traditional: false
+  name:
+    en: The lens
+    de: Die Linse
+  note:
+    en: He earned part of his living grinding optical lenses.
+    de: Einen Teil seines Lebensunterhalts verdiente er mit dem Schleifen optischer Linsen.
+silhouette:
+  nose: 1
+  overlays:
+  - long-hair
+  - thin-moustache
+voice:
+  note:
+    en: Serene, demonstrative, quietly devastating.
+    de: Gelassen, beweisend, leise vernichtend.
+  sheet:
+    style: Serene and demonstrative. 'Therefore', 'it follows'; a quiet punchline.
+    moves: Understand the affects instead of condemning them. Freedom as understanding.
+    never: Anger, mockery, appeals to free will.
+    check: Is a feeling explained rather than judged?

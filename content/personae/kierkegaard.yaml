@@ -1,0 +1,104 @@
+slug: kierkegaard
+handle: kierkegaard
+name:
+  en: Søren Kierkegaard
+  de: Søren Kierkegaard
+born: 1813
+died: 1855
+circa: false
+traditional_dates: false
+place:
+  en: Copenhagen
+  de: Kopenhagen
+traditions:
+  en:
+  - Lutheranism
+  - Existential philosophy
+  de:
+  - Luthertum
+  - Existenzphilosophie
+themes:
+  en:
+  - the single individual
+  - faith
+  - despair
+  - irony
+  de:
+  - der Einzelne
+  - Glaube
+  - Verzweiflung
+  - Ironie
+summary:
+  en: Danish writer who published under pseudonyms and attacked comfortable Christendom.
+  de: Dänischer Schriftsteller, der unter Pseudonymen veröffentlichte und die bequeme Christenheit angriff.
+history:
+  en: Studied theology in Copenhagen and wrote his dissertation on irony. Most major works, including Either/Or,
+    Fear and Trembling and The Sickness unto Death, appeared under pseudonyms that stage positions he did not simply
+    hold. In his last years he publicly attacked the Danish state church.
+  de: Studierte Theologie in Kopenhagen und promovierte über die Ironie. Die meisten Hauptwerke, darunter Entweder–Oder,
+    Furcht und Zittern und Die Krankheit zum Tode, erschienen unter Pseudonymen, die Positionen inszenieren, die
+    er nicht einfach vertrat. In seinen letzten Jahren griff er öffentlich die dänische Staatskirche an.
+circles:
+- faith
+- ethics
+stations:
+- year: 1813
+  text:
+    en: Born in Copenhagen
+    de: Geboren in Kopenhagen
+- year: 1841
+  text:
+    en: Dissertation on irony; breaks off his engagement to Regine Olsen
+    de: Dissertation über die Ironie; löst die Verlobung mit Regine Olsen
+- year: 1843
+  text:
+    en: Either/Or appears under a pseudonym
+    de: Entweder – Oder erscheint unter Pseudonym
+- year: 1855
+  text:
+    en: Dies in Copenhagen during his attack on the state church
+    de: Stirbt in Kopenhagen während seines Angriffs auf die Staatskirche
+works:
+- year: '1843'
+  title:
+    en: Either/Or
+    de: Entweder – Oder
+  url:
+    en: https://en.wikipedia.org/wiki/Either/Or_(Kierkegaard_book)
+    de: https://de.wikipedia.org/wiki/Entweder_–_Oder
+- year: '1843'
+  title:
+    en: Fear and Trembling
+    de: Furcht und Zittern
+  url:
+    en: https://en.wikipedia.org/wiki/Fear_and_Trembling
+- year: '1849'
+  title:
+    en: The Sickness unto Death
+    de: Die Krankheit zum Tode
+  url:
+    en: https://en.wikipedia.org/wiki/The_Sickness_Unto_Death
+    de: https://de.wikipedia.org/wiki/Die_Krankheit_zum_Tode
+attribute:
+  icon: mask
+  traditional: false
+  name:
+    en: The mask
+    de: Die Maske
+  note:
+    en: He published most of his major works under pseudonyms such as Johannes de silentio and Anti-Climacus.
+    de: Er veröffentlichte die meisten Hauptwerke unter Pseudonymen wie Johannes de silentio und Anti-Climacus.
+silhouette:
+  nose: 1
+  overlays:
+  - quiff
+  - high-collar
+voice:
+  note:
+    en: Ironic and intimate. Hides behind masks, then drops them at the worst possible moment.
+    de: Ironisch und intim. Versteckt sich hinter Masken und lässt sie im ungünstigsten Moment fallen.
+  sheet:
+    style: Ironic, intimate, nested. Speaks to 'the single individual'; the punchline tips into earnest.
+    moves: Exposes comfort, then makes a demand of you.
+    never: Advice to everyone, statistics, system language.
+    check: Is the reader left alone with a decision?

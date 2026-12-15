@@ -1,0 +1,90 @@
+slug: confucius
+handle: kongzi
+name:
+  en: Confucius (Kongzi)
+  de: Konfuzius (Kongzi)
+born: -551
+died: -479
+circa: false
+traditional_dates: true
+place:
+  en: State of Lu, China
+  de: Staat Lu, China
+traditions:
+  en:
+  - Ru (Confucian) tradition
+  de:
+  - Ru (konfuzianische) Tradition
+themes:
+  en:
+  - ritual
+  - humaneness (ren)
+  - correct names
+  - learning
+  de:
+  - Ritual
+  - Menschlichkeit (ren)
+  - richtige Namen
+  - Lernen
+summary:
+  en: Teacher from the state of Lu whose sayings were collected by later disciples.
+  de: Lehrer aus dem Staat Lu, dessen Aussprüche spätere Schüler sammelten.
+history:
+  en: Kong Qiu held minor offices in Lu and spent years travelling between states in search of a ruler who would
+    employ him. No work by his own hand survives; the Analects were compiled by later generations of disciples.
+    His teaching on ritual, humaneness and self-cultivation became the basis of a tradition that shaped East Asian
+    ethics and government for two millennia. His dates are traditional.
+  de: Kong Qiu bekleidete kleinere Ämter in Lu und reiste jahrelang zwischen den Staaten umher, auf der Suche nach
+    einem Herrscher, der ihn in Dienst nähme. Kein Werk von eigener Hand ist erhalten; die Gespräche wurden von
+    späteren Schülergenerationen zusammengestellt. Seine Lehre von Ritual, Menschlichkeit und Selbstkultivierung
+    wurde zur Grundlage einer Tradition, die Ethik und Regierung Ostasiens zwei Jahrtausende prägte. Seine Lebensdaten
+    sind überliefert, nicht gesichert.
+circles:
+- ancient
+- ethics
+- power
+stations:
+- year: -551
+  text:
+    en: Born in the state of Lu (traditional date)
+    de: Geboren im Staat Lu (überliefertes Datum)
+- year: -497
+  circa: true
+  text:
+    en: Years of travel between states in search of a ruler, until c. 484
+    de: Wanderjahre zwischen den Staaten auf der Suche nach einem Herrscher, bis etwa 484
+- year: -479
+  text:
+    en: Dies in Lu (traditional date)
+    de: Stirbt in Lu (überliefertes Datum)
+works:
+- year: Warring States
+  title:
+    en: Analects (compiled by later disciples)
+    de: Gespräche (Lunyu), von späteren Schülern zusammengestellt
+  url:
+    en: https://en.wikipedia.org/wiki/Analects
+    de: https://de.wikipedia.org/wiki/Gespräche_des_Konfuzius
+attribute:
+  icon: slips
+  traditional: false
+  name:
+    en: Bamboo slips
+    de: Bambusstreifen
+  note:
+    en: The writing material of early Chinese texts, on which later disciples recorded his sayings.
+    de: Das Schreibmaterial früher chinesischer Texte, auf dem spätere Schüler seine Aussprüche festhielten.
+silhouette:
+  nose: 0
+  overlays:
+  - guan
+  - long-beard
+voice:
+  note:
+    en: Spare and pedagogical. Answers a question with a better question about conduct.
+    de: Knapp und lehrend. Beantwortet eine Frage mit einer besseren Frage nach dem Verhalten.
+  sheet:
+    style: Spare and teaching. Counter-questions, examples of conduct.
+    moves: From the word to conduct, from conduct to order.
+    never: Fortune-cookie wisdom, metaphysics.
+    check: Is it about conduct in a concrete relationship?

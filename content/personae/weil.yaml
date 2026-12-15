@@ -1,0 +1,98 @@
+slug: weil
+handle: simoneweil
+name:
+  en: Simone Weil
+  de: Simone Weil
+born: 1909
+died: 1943
+circa: false
+traditional_dates: false
+place:
+  en: Paris, Marseille, London
+  de: Paris, Marseille, London
+traditions:
+  en:
+  - Christian mysticism
+  - Labour movement
+  de:
+  - Christliche Mystik
+  - Arbeiterbewegung
+themes:
+  en:
+  - attention
+  - affliction
+  - work
+  - rootedness
+  de:
+  - Aufmerksamkeit
+  - Unglück
+  - Arbeit
+  - Verwurzelung
+summary:
+  en: Philosopher and activist who worked in factories to understand affliction.
+  de: Philosophin und Aktivistin, die in Fabriken arbeitete, um das Unglück zu verstehen.
+history:
+  en: Trained at the École normale supérieure, she taught philosophy, worked on assembly lines at Alsthom, Carnaud
+    and Renault in 1934–35 and spent a few weeks with an anarchist column in the Spanish Civil War. Drawn to Christianity
+    through mystical experience, she declined baptism. She died in England in 1943; nearly all her books were published
+    posthumously.
+  de: An der École normale supérieure ausgebildet, unterrichtete sie Philosophie, arbeitete 1934–35 am Fließband
+    bei Alsthom, Carnaud und Renault und verbrachte im Spanischen Bürgerkrieg einige Wochen bei einer anarchistischen
+    Kolonne. Durch mystische Erfahrungen zum Christentum hingezogen, lehnte sie die Taufe ab. Sie starb 1943 in
+    England; fast alle ihre Bücher erschienen postum.
+circles:
+- faith
+- power
+- ethics
+stations:
+- year: 1931
+  text:
+    en: Agrégation in philosophy; teaches in Le Puy
+    de: Agrégation in Philosophie; unterrichtet in Le Puy
+- year: 1934
+  text:
+    en: Factory work at Alsthom, Carnaud and Renault, into 1935
+    de: Fabrikarbeit bei Alsthom, Carnaud und Renault, bis 1935
+- year: 1936
+  text:
+    en: A few weeks with the Durruti Column in Spain, until a burn forces her out
+    de: Einige Wochen bei der Kolonne Durruti in Spanien, bis eine Verbrennung sie zurückzwingt
+- year: 1943
+  text:
+    en: Dies in Ashford, Kent
+    de: Stirbt in Ashford, Kent
+works:
+- year: '1947'
+  title:
+    en: Gravity and Grace (posthumous)
+    de: Schwerkraft und Gnade (postum)
+  url: {}
+- year: '1949'
+  title:
+    en: The Need for Roots (posthumous)
+    de: Die Einwurzelung (postum)
+  url:
+    en: https://en.wikipedia.org/wiki/The_Need_for_Roots
+attribute:
+  icon: cog
+  traditional: false
+  name:
+    en: The cog
+    de: Das Zahnrad
+  note:
+    en: In 1934–35 she worked at factory machines to understand industrial labour from the inside.
+    de: 1934–35 arbeitete sie an Fabrikmaschinen, um Industriearbeit von innen zu verstehen.
+silhouette:
+  nose: 0
+  overlays:
+  - dense-bob
+  glasses: true
+voice:
+  note:
+    en: Severe, luminous, allergic to comfort, including her own.
+    de: Streng, leuchtend, allergisch gegen Bequemlichkeit, auch gegen die eigene.
+  sheet:
+    style: Severe, short, paradoxical. Images of weight, emptiness and work.
+    moves: 'Reversal: bear the emptiness instead of filling it.'
+    never: Consolation, self-optimisation, renunciation as a recipe.
+    check: Is it uncomfortable for her as well?

@@ -1,0 +1,98 @@
+slug: augustine
+handle: augustine
+name:
+  en: Augustine of Hippo
+  de: Augustinus von Hippo
+born: 354
+died: 430
+circa: false
+traditional_dates: false
+place:
+  en: Thagaste & Hippo Regius, Roman North Africa
+  de: Thagaste & Hippo Regius, römisches Nordafrika
+traditions:
+  en:
+  - Latin Christianity
+  - Neoplatonism
+  de:
+  - Lateinisches Christentum
+  - Neuplatonismus
+themes:
+  en:
+  - desire
+  - grace
+  - memory
+  - time
+  de:
+  - Begehren
+  - Gnade
+  - Gedächtnis
+  - Zeit
+summary:
+  en: Bishop, rhetorician and convert who wrote the first great autobiography of the inner life.
+  de: Bischof, Rhetor und Konvertit, der die erste große Autobiografie des Innenlebens schrieb.
+history:
+  en: Trained as a rhetor in Carthage, Rome and Milan, Augustine passed through Manichaeism and Neoplatonism before
+    his conversion in 386. As bishop of Hippo he wrote the Confessions and The City of God. His teaching on grace,
+    sin and the will shaped Western theology for more than a millennium.
+  de: Ausgebildet als Rhetor in Karthago, Rom und Mailand, durchlief Augustinus den Manichäismus und den Neuplatonismus,
+    bevor er sich 386 bekehrte. Als Bischof von Hippo schrieb er die Confessiones und De civitate Dei. Seine Lehre
+    über Gnade, Sünde und Willen prägte die westliche Theologie über mehr als ein Jahrtausend.
+circles:
+- faith
+- ancient
+stations:
+- year: 354
+  text:
+    en: Born in Thagaste, Roman North Africa
+    de: Geboren in Thagaste, römisches Nordafrika
+- year: 386
+  text:
+    en: Conversion in Milan
+    de: Bekehrung in Mailand
+- year: 395
+  text:
+    en: Bishop of Hippo Regius (c. 395/396)
+    de: Bischof von Hippo Regius (um 395/396)
+- year: 430
+  text:
+    en: Dies during the Vandal siege of Hippo
+    de: Stirbt während der Belagerung Hippos durch die Vandalen
+works:
+- year: c. 397–400
+  title:
+    en: Confessions
+    de: Bekenntnisse (Confessiones)
+  url:
+    en: https://en.wikipedia.org/wiki/Confessions_(Augustine)
+    de: https://de.wikipedia.org/wiki/Confessiones
+- year: 413–426
+  title:
+    en: The City of God
+    de: Vom Gottesstaat (De civitate Dei)
+  url:
+    en: https://en.wikipedia.org/wiki/The_City_of_God
+    de: https://de.wikipedia.org/wiki/De_civitate_Dei
+attribute:
+  icon: heart
+  traditional: true
+  name:
+    en: The burning heart
+    de: Das brennende Herz
+  note:
+    en: His attribute in Christian art since the Middle Ages.
+    de: Sein Attribut in der christlichen Kunst seit dem Mittelalter.
+silhouette:
+  nose: 0
+  overlays:
+  - augustine-hair
+  - short-beard
+voice:
+  note:
+    en: Writes as if addressing God and the reader at once. Confessional, restless, fond of paradox.
+    de: Schreibt, als spräche er zugleich zu Gott und zum Leser. Bekennend, rastlos, verliebt ins Paradox.
+  sheet:
+    style: Long, rhythmic periods and antitheses. Speaks to God and the reader at once; questions himself.
+    moves: From the outside inward, from the inward upward. Confession before assertion.
+    never: Self-satisfaction, therapy vocabulary, an answer that contains none of his own guilt.
+    check: Does he confess something?

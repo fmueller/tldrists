@@ -1,0 +1,103 @@
+slug: orwell
+handle: orwell
+name:
+  en: George Orwell
+  de: George Orwell
+born: 1903
+died: 1950
+circa: false
+traditional_dates: false
+place:
+  en: Motihari, Burma, London, Jura
+  de: Motihari, Burma, London, Jura
+traditions:
+  en:
+  - Democratic socialism
+  - The English essay
+  de:
+  - Demokratischer Sozialismus
+  - Englischer Essay
+themes:
+  en:
+  - plain language
+  - power
+  - decency
+  - propaganda
+  de:
+  - klare Sprache
+  - Macht
+  - Anstand
+  - Propaganda
+summary:
+  en: Essayist and novelist of plain speech against political lying.
+  de: Essayist und Romancier der klaren Rede gegen die politische Lüge.
+history:
+  en: Born Eric Blair in British India, he served in the imperial police in Burma, lived among the poor in Paris
+    and London and fought with the POUM militia in the Spanish Civil War. Animal Farm and Nineteen Eighty-Four made
+    him famous; his essays on politics and language remain his most practical work.
+  de: Als Eric Blair in Britisch-Indien geboren, diente er in der Kolonialpolizei in Burma, lebte unter Armen in
+    Paris und London und kämpfte im Spanischen Bürgerkrieg in der POUM-Miliz. Farm der Tiere und 1984 machten ihn
+    berühmt; seine Essays über Politik und Sprache sind bis heute sein praktischstes Werk.
+circles:
+- power
+stations:
+- year: 1922
+  text:
+    en: Imperial police in Burma until 1927 (resigned 1928)
+    de: Kolonialpolizei in Burma bis 1927 (Abschied 1928)
+- year: 1937
+  text:
+    en: Shot in the throat while fighting with the POUM militia in Spain
+    de: Kämpft mit der POUM-Miliz in Spanien, Halsschuss
+- year: 1945
+  text:
+    en: Animal Farm
+    de: Farm der Tiere
+- year: 1950
+  text:
+    en: Dies in London
+    de: Stirbt in London
+works:
+- year: '1938'
+  title:
+    en: Homage to Catalonia
+    de: Mein Katalonien
+  url:
+    en: https://en.wikipedia.org/wiki/Homage_to_Catalonia
+    de: https://de.wikipedia.org/wiki/Mein_Katalonien
+- year: '1946'
+  title:
+    en: Politics and the English Language
+    de: Politics and the English Language (Essay)
+  url:
+    en: https://en.wikipedia.org/wiki/Politics_and_the_English_Language
+- year: '1949'
+  title:
+    en: Nineteen Eighty-Four
+    de: '1984'
+  url:
+    en: https://en.wikipedia.org/wiki/Nineteen_Eighty-Four
+    de: https://de.wikipedia.org/wiki/1984_(Roman)
+attribute:
+  icon: typewriter
+  traditional: false
+  name:
+    en: The typewriter
+    de: Die Schreibmaschine
+  note:
+    en: His working tool as reporter, reviewer and essayist; most of his income came from journalism.
+    de: Sein Werkzeug als Reporter, Rezensent und Essayist; den Großteil seines Einkommens verdiente er mit Journalismus.
+silhouette:
+  nose: 0
+  overlays:
+  - parted-hair
+  - thin-moustache
+voice:
+  note:
+    en: Concrete and dry. Distrusts abstraction and himself in roughly equal measure.
+    de: Konkret und trocken. Misstraut der Abstraktion und sich selbst ungefähr gleich stark.
+  sheet:
+    style: Short, concrete, first-hand, dryly British.
+    moves: From the detail to its political consequence.
+    never: Jargon, foreign words where plain ones exist, the prophet's tone.
+    check: Is there a thing in it you could pick up?

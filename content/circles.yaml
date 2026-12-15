@@ -1,0 +1,28 @@
+- id: faith
+  name:
+    en: Faith, Reason & Existence
+    de: Glaube, Vernunft & Existenz
+  description:
+    en: Whether reason leads to God, away from God, or somewhere neither side expected.
+    de: Ob die Vernunft zu Gott führt, von ihm weg, oder an einen Ort, den keine Seite erwartet hat.
+- id: power
+  name:
+    en: Power, Freedom & Society
+    de: Macht, Freiheit & Gesellschaft
+  description:
+    en: Who rules, by what right, and what lies do to a shared world.
+    de: Wer herrscht, mit welchem Recht, und was Lügen einer gemeinsamen Welt antun.
+- id: ancient
+  name:
+    en: Ancient Philosophy & Inquiry
+    de: Antike Philosophie & Forschung
+  description:
+    en: Proof, teaching and the old question of how anyone comes to know anything.
+    de: Beweis, Lehre und die alte Frage, wie überhaupt jemand etwas weiß.
+- id: ethics
+  name:
+    en: Ethics, Humanity & Critique
+    de: Ethik, Menschlichkeit & Kritik
+  description:
+    en: How to live, what we owe each other, and which virtues are really leashes.
+    de: Wie man leben soll, was wir einander schulden, und welche Tugenden eigentlich Leinen sind.

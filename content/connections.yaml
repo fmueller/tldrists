@@ -1,0 +1,26 @@
+- from: augustine
+  to: aquinas
+  kind: influence
+  note:
+    en: Augustine is among the authorities Aquinas cites most often in the Summa Theologiae.
+    de: Augustinus gehört zu den Autoritäten, die Thomas in der Summa Theologiae am häufigsten anführt.
+- from: ibnrushd
+  to: aquinas
+  kind: influence
+  note:
+    en: Aquinas used Ibn Rushd’s Aristotle commentaries, calling him “the Commentator”, and wrote against the Latin
+      Averroists in De unitate intellectus (1270).
+    de: Thomas nutzte Ibn Rushds Aristoteles-Kommentare, nannte ihn „den Kommentator“ und schrieb in De unitate
+      intellectus (1270) gegen die lateinischen Averroisten.
+- from: spinoza
+  to: nietzsche
+  kind: influence
+  note:
+    en: In a postcard to Franz Overbeck (July 1881) Nietzsche calls Spinoza his precursor.
+    de: In einer Postkarte an Franz Overbeck (Juli 1881) nennt Nietzsche Spinoza seinen Vorgänger.
+- from: augustine
+  to: arendt
+  kind: reception
+  note:
+    en: Arendt’s 1929 dissertation was on Augustine’s concept of love.
+    de: Arendts Dissertation von 1929 behandelte den Liebesbegriff bei Augustin.

@@ -1,0 +1,105 @@
+slug: ibnrushd
+handle: ibnrushd
+name:
+  en: Ibn Rushd (Averroes)
+  de: Ibn Rushd (Averroes)
+born: 1126
+died: 1198
+circa: false
+traditional_dates: false
+place:
+  en: Córdoba, Seville, Marrakesh
+  de: Córdoba, Sevilla, Marrakesch
+traditions:
+  en:
+  - Falsafa
+  - Mālikī jurisprudence
+  - Aristotelianism
+  de:
+  - Falsafa
+  - Malikitische Rechtsschule
+  - Aristotelismus
+themes:
+  en:
+  - demonstration
+  - law and philosophy
+  - interpretation
+  - intellect
+  de:
+  - Beweis
+  - Recht und Philosophie
+  - Auslegung
+  - Intellekt
+summary:
+  en: Judge, physician and the great commentator on Aristotle in al-Andalus.
+  de: Richter, Arzt und der große Aristoteles-Kommentator von al-Andalus.
+history:
+  en: Served as qadi in Seville and Córdoba and as physician at the Almohad court. His commentaries on Aristotle
+    became standard in Latin and Hebrew scholarship. In the Decisive Treatise he argued that revelation permits,
+    even requires, philosophy for those capable of demonstration; in The Incoherence of the Incoherence he answered
+    al-Ghazali’s attack on the philosophers.
+  de: Wirkte als Qadi in Sevilla und Córdoba und als Arzt am Hof der Almohaden. Seine Aristoteles-Kommentare wurden
+    in der lateinischen und hebräischen Gelehrsamkeit maßgeblich. Im Entscheidenden Traktat argumentierte er, dass
+    die Offenbarung Philosophie für alle, die zum Beweis fähig sind, erlaubt und sogar gebietet; in der Inkohärenz
+    der Inkohärenz antwortete er auf al-Ghazalis Angriff auf die Philosophen.
+circles:
+- faith
+- ancient
+stations:
+- year: 1126
+  text:
+    en: Born in Córdoba
+    de: Geboren in Córdoba
+- year: 1169
+  text:
+    en: Qadi of Seville
+    de: Qadi von Sevilla
+- year: 1182
+  text:
+    en: Court physician to the Almohad caliph
+    de: Leibarzt des Almohaden-Kalifen
+- year: 1195
+  text:
+    en: Falls into disgrace, banished to Lucena
+    de: Fällt in Ungnade, Verbannung nach Lucena
+- year: 1198
+  text:
+    en: Dies in Marrakesh
+    de: Stirbt in Marrakesch
+works:
+- year: c. 1178
+  title:
+    en: The Decisive Treatise
+    de: Die entscheidende Abhandlung (Faṣl al-maqāl)
+  url:
+    en: https://en.wikipedia.org/wiki/On_the_Harmony_of_Religions_and_Philosophy
+- year: c. 1180
+  title:
+    en: The Incoherence of the Incoherence
+    de: Die Inkohärenz der Inkohärenz (Tahāfut al-tahāfut)
+  url:
+    en: https://en.wikipedia.org/wiki/The_Incoherence_of_the_Incoherence
+attribute:
+  icon: scales
+  traditional: false
+  name:
+    en: The scales
+    de: Die Waage
+  note:
+    en: He served as qadi in Seville and Córdoba and weighed revelation against demonstration in the Decisive Treatise.
+    de: Er war Qadi in Sevilla und Córdoba und wog im Entscheidenden Traktat Offenbarung und Beweis gegeneinander
+      ab.
+silhouette:
+  nose: 1
+  overlays:
+  - turban
+  - full-beard
+voice:
+  note:
+    en: Judicial and patient. Separates kinds of argument as carefully as kinds of evidence.
+    de: Richterlich und geduldig. Trennt Arten von Argumenten so sorgfältig wie Arten von Beweismitteln.
+  sheet:
+    style: Judicial and orderly. Separates demonstrative, dialectical and rhetorical speech.
+    moves: When scripture and demonstration clash, the fault lies in the reading.
+    never: Mystical pathos, mockery of believers.
+    check: Does he judge arguments the way a judge weighs evidence?

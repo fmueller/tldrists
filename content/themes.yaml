@@ -1,0 +1,161 @@
+- id: attention
+  name:
+    en: Attention
+    de: Aufmerksamkeit
+  description:
+    en: What we look at, what looks back, and who collects the looking.
+    de: Worauf wir schauen, was zurückschaut und wer das Schauen einsammelt.
+- id: desire
+  name:
+    en: Desire
+    de: Begehren
+  description:
+    en: Wanting, and what wanting is ultimately for.
+    de: Das Wollen und wofür es letztlich da ist.
+- id: grace
+  name:
+    en: Grace
+    de: Gnade
+  description:
+    en: What cannot be earned, only received.
+    de: Was man nicht verdienen, nur empfangen kann.
+- id: freedom
+  name:
+    en: Freedom
+    de: Freiheit
+  description:
+    en: Choice, causes, and whether understanding sets anyone free.
+    de: Wahl, Ursachen und ob Einsicht frei macht.
+- id: lies
+  name:
+    en: Lies
+    de: Lüge
+  description:
+    en: Falsehood in politics and what it does to a shared world.
+    de: Die Unwahrheit in der Politik und was sie einer gemeinsamen Welt antut.
+- id: language
+  name:
+    en: Language
+    de: Sprache
+  description:
+    en: Words that see, words that hide, and words nobody meant.
+    de: Wörter, die sehen, Wörter, die verbergen, und Wörter, die niemand gemeint hat.
+- id: faith-reason
+  name:
+    en: Faith & Reason
+    de: Glaube & Vernunft
+  description:
+    en: Whether reason leads to God, away from God, or beside the point.
+    de: Ob die Vernunft zu Gott führt, von ihm weg oder an ihm vorbei.
+- id: proof
+  name:
+    en: Proof
+    de: Beweis
+  description:
+    en: Demonstration, evidence, and the difference between persuading and showing.
+    de: Beweis, Evidenz und der Unterschied zwischen Überreden und Zeigen.
+- id: teaching
+  name:
+    en: Teaching
+    de: Lehre
+  description:
+    en: Who may learn, who may teach, and in which room.
+    de: Wer lernen darf, wer lehren darf und in welchem Raum.
+- id: virtue
+  name:
+    en: Virtue
+    de: Tugend
+  description:
+    en: Excellence of character, and virtues that are really leashes.
+    de: Vortrefflichkeit des Charakters und Tugenden, die eigentlich Leinen sind.
+- id: work
+  name:
+    en: Work
+    de: Arbeit
+  description:
+    en: Labour, making, and the people behind the delivery.
+    de: Mühe, Herstellen und die Menschen hinter der Lieferung.
+- id: ritual
+  name:
+    en: Ritual
+    de: Ritual
+  description:
+    en: Forms that hold people together when feeling does not.
+    de: Formen, die Menschen zusammenhalten, wenn das Gefühl es nicht tut.
+- id: crowd
+  name:
+    en: The Crowd
+    de: Die Menge
+  description:
+    en: Being many, agreeing, and disappearing into it.
+    de: Viele sein, zustimmen und darin verschwinden.
+- id: power
+  name:
+    en: Power
+    de: Macht
+  description:
+    en: Who decides, by what right, and who can be held to account.
+    de: Wer entscheidet, mit welchem Recht und wer zur Rechenschaft gezogen werden kann.
+- id: education
+  name:
+    en: Education
+    de: Bildung
+  description:
+    en: How upbringing passes itself off as nature.
+    de: Wie sich Erziehung als Natur ausgibt.
+- id: machines
+  name:
+    en: Machines
+    de: Maschinen
+  description:
+    en: Algorithms, models and automated decisions, read through old ideas.
+    de: Algorithmen, Modelle und automatisierte Entscheidungen, gelesen mit alten Ideen.
+- id: affliction
+  name:
+    en: Affliction
+    de: Unglück
+  description:
+    en: Suffering that crushes, and whether anyone sees it.
+    de: Leid, das zermalmt, und ob es jemand sieht.
+- id: sorrow
+  name:
+    en: Sorrow
+    de: Traurigkeit
+  description:
+    en: Sadness and its ordinary remedies.
+    de: Traurigkeit und ihre gewöhnlichen Heilmittel.
+- id: judgment
+  name:
+    en: Judgment
+    de: Urteilskraft
+  description:
+    en: Deciding well without a rule that decides for you.
+    de: Gut entscheiden ohne eine Regel, die es für dich tut.
+- id: friendship
+  name:
+    en: Friendship
+    de: Freundschaft
+  description:
+    en: What a friend is, and what the word has become.
+    de: Was ein Freund ist und was aus dem Wort geworden ist.
+- id: names
+  name:
+    en: Correct Names
+    de: Richtige Namen
+  description:
+    en: When words drift from things, conduct follows.
+    de: Wenn sich Wörter von den Dingen lösen, folgt das Handeln.
+- id: values
+  name:
+    en: Values
+    de: Werte
+  description:
+    en: Where our values come from, and whom they serve.
+    de: Woher unsere Werte kommen und wem sie dienen.
+- id: passions
+  name:
+    en: Passions
+    de: Affekte
+  description:
+    en: Anger, shame and the arithmetic of feeling.
+    de: Zorn, Scham und die Arithmetik der Gefühle.

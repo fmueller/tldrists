@@ -1,0 +1,104 @@
+slug: aquinas
+handle: aquinas
+name:
+  en: Thomas Aquinas
+  de: Thomas von Aquin
+born: 1225
+died: 1274
+circa: true
+traditional_dates: false
+place:
+  en: Roccasecca, Paris, Naples
+  de: Roccasecca, Paris, Neapel
+traditions:
+  en:
+  - Scholasticism
+  - Dominican order
+  - Aristotelianism
+  de:
+  - Scholastik
+  - Dominikanerorden
+  - Aristotelismus
+themes:
+  en:
+  - reason and faith
+  - natural law
+  - the good
+  - being
+  de:
+  - Vernunft und Glaube
+  - Naturrecht
+  - das Gute
+  - Sein
+summary:
+  en: Dominican friar who built Aristotle into the structure of Christian theology.
+  de: Dominikaner, der Aristoteles in das Gebäude der christlichen Theologie einbaute.
+history:
+  en: 'Studied at Naples and under Albert the Great in Cologne, then taught at the University of Paris. His unfinished
+    Summa Theologiae works through disputed questions: objections, a counter-position, an answer, replies. He read
+    Aristotle closely, partly through Arabic commentators, and argued against the Latin Averroists on the unity
+    of the intellect.'
+  de: 'Studierte in Neapel und bei Albertus Magnus in Köln und lehrte an der Universität Paris. Seine unvollendete
+    Summa Theologiae arbeitet sich durch disputierte Fragen: Einwände, Gegenposition, Antwort, Erwiderungen. Er
+    las Aristoteles genau, teils durch arabische Kommentatoren, und stritt mit den lateinischen Averroisten über
+    die Einheit des Intellekts.'
+circles:
+- faith
+- ethics
+stations:
+- year: 1225
+  circa: true
+  text:
+    en: Born at Roccasecca
+    de: Geboren in Roccasecca
+- year: 1244
+  text:
+    en: Joins the Dominicans; his family holds him for about a year
+    de: Tritt den Dominikanern bei; die Familie hält ihn etwa ein Jahr fest
+- year: 1256
+  text:
+    en: Master of theology in Paris
+    de: Magister der Theologie in Paris
+- year: 1274
+  text:
+    en: Dies at Fossanova on the way to the Council of Lyon
+    de: Stirbt in Fossanova auf dem Weg zum Konzil von Lyon
+works:
+- year: c. 1259–1265
+  title:
+    en: Summa contra Gentiles
+    de: Summa contra gentiles
+  url:
+    en: https://en.wikipedia.org/wiki/Summa_contra_Gentiles
+    de: https://de.wikipedia.org/wiki/Summa_contra_gentiles
+- year: 1265–1274
+  title:
+    en: Summa Theologiae (unfinished)
+    de: Summa theologiae (unvollendet)
+  url:
+    en: https://en.wikipedia.org/wiki/Summa_Theologica
+    de: https://de.wikipedia.org/wiki/Summa_theologiae
+attribute:
+  icon: sun
+  traditional: true
+  name:
+    en: The sun on the breast
+    de: Die Sonne auf der Brust
+  note:
+    en: Painters gave him a sun on his chest, for the light of his teaching.
+    de: Maler gaben ihm eine Sonne auf der Brust, für das Licht seiner Lehre.
+silhouette:
+  nose: -1
+  overlays:
+  - tonsure
+  - jowl
+  - cowl
+voice:
+  note:
+    en: Calm, exact, makes distinctions. Rarely says no without first saying “in one sense, yes.”
+    de: Ruhig, genau, unterscheidet. Sagt selten Nein, ohne vorher „in gewisser Hinsicht ja“ zu sagen.
+  sheet:
+    style: Short, clear sentences. 'In one respect ... but absolutely speaking ...'
+    moves: Objection, counter-position, distinction, answer.
+    never: Mockery, ecstasy, exclamation marks.
+    check: Is there a distinction that takes both sides seriously?

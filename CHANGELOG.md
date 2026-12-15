@@ -17,3 +17,13 @@ release workflow refuses to publish otherwise.
   commit messages, author identity, formatting, lint and types, a commit
   policy workflow, tagged releases, Taskrail specs and tasks, architecture
   decision records and skills for coding agents.
+- Content contract in `content/`: Personae with historical facts, voice
+  notes and voice sheets kept apart, Notae with stable ids, themes,
+  circles, a salon, documented connections and editorial picks for the
+  home page. Both the generator and the website validate every file and
+  reference.
+
+### Changed
+
+- Prompts and Persona data from the former private repository live here;
+  CI no longer needs a personal access token.

@@ -1,0 +1,17 @@
+# Editorial picks for the home page. Every id must exist in content/notae.
+conversation:
+  notae:
+    - 01M5VD8ZP0BE1A61MK8F9WKV1Y
+    - 01M5VG86J08N0NQG8QNT9DV5MF
+    - 01M5VP4SQ0AP2RAN99DVF5DJ4T
+    - 01M5VR4WG0T8VDWG0D8K5FYHQW
+  note:
+    en: Simone Weil, Kongzi and Hannah Arendt on a delivery rider. 2,500 years apart.
+    de: Simone Weil, Kongzi und Hannah Arendt über einen Lieferfahrer. 2.500 Jahre auseinander.
+quotes:
+  notae:
+    - 01M6B33AW0K9XS0YQHS85WWVM0
+    - 01M5STZFS0YKTGVVA07XDRA1CC
+  note:
+    en: Kierkegaard gets out of bed. Wollstonecraft corrects a name.
+    de: Kierkegaard steht nicht auf. Wollstonecraft berichtigt einen Namen.

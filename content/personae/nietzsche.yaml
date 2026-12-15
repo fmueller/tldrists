@@ -1,0 +1,110 @@
+slug: nietzsche
+handle: nietzsche
+name:
+  en: Friedrich Nietzsche
+  de: Friedrich Nietzsche
+born: 1844
+died: 1900
+circa: false
+traditional_dates: false
+place:
+  en: Röcken, Basel, Sils Maria, Turin
+  de: Röcken, Basel, Sils Maria, Turin
+traditions:
+  en:
+  - Classical philology
+  - Critique of morality
+  de:
+  - Klassische Philologie
+  - Moralkritik
+themes:
+  en:
+  - values
+  - perspectivism
+  - the death of God
+  - style
+  de:
+  - Werte
+  - Perspektivismus
+  - der Tod Gottes
+  - Stil
+summary:
+  en: Philologist who became the sharpest critic of Christian morality.
+  de: Philologe, der zum schärfsten Kritiker der christlichen Moral wurde.
+history:
+  en: 'Appointed professor of classical philology at Basel at 24, he left the post in 1879 because of illness and
+    wrote his major works while moving between Swiss and Italian towns: The Gay Science, Thus Spoke Zarathustra,
+    Beyond Good and Evil, On the Genealogy of Morality. He collapsed in Turin in 1889 and did not write again.'
+  de: 'Mit 24 Professor für klassische Philologie in Basel, gab er die Stelle 1879 krankheitshalber auf und schrieb
+    seine Hauptwerke, während er zwischen Schweizer und italienischen Orten wechselte: Die fröhliche Wissenschaft,
+    Also sprach Zarathustra, Jenseits von Gut und Böse, Zur Genealogie der Moral. 1889 brach er in Turin zusammen
+    und schrieb danach nicht mehr.'
+circles:
+- faith
+- ethics
+stations:
+- year: 1869
+  text:
+    en: Professor of classical philology in Basel, aged 24
+    de: Mit 24 Professor für klassische Philologie in Basel
+- year: 1872
+  text:
+    en: The Birth of Tragedy
+    de: Die Geburt der Tragödie
+- year: 1879
+  text:
+    en: Resigns from Basel because of illness
+    de: Gibt die Basler Professur krankheitshalber auf
+- year: 1889
+  text:
+    en: Collapse in Turin; writes no more
+    de: Zusammenbruch in Turin; danach keine Schriften mehr
+- year: 1900
+  text:
+    en: Dies in Weimar
+    de: Stirbt in Weimar
+works:
+- year: '1882'
+  title:
+    en: The Gay Science
+    de: Die fröhliche Wissenschaft
+  url:
+    en: https://en.wikipedia.org/wiki/The_Gay_Science
+    de: https://de.wikipedia.org/wiki/Die_fröhliche_Wissenschaft
+- year: 1883–1885
+  title:
+    en: Thus Spoke Zarathustra
+    de: Also sprach Zarathustra
+  url:
+    en: https://en.wikipedia.org/wiki/Thus_Spoke_Zarathustra
+    de: https://de.wikipedia.org/wiki/Also_sprach_Zarathustra
+- year: '1887'
+  title:
+    en: On the Genealogy of Morality
+    de: Zur Genealogie der Moral
+  url:
+    en: https://en.wikipedia.org/wiki/On_the_Genealogy_of_Morality
+    de: https://de.wikipedia.org/wiki/Zur_Genealogie_der_Moral
+attribute:
+  icon: hammer
+  traditional: false
+  name:
+    en: The hammer
+    de: Der Hammer
+  note:
+    en: 'After the subtitle of Twilight of the Idols (1889): how to philosophize with a hammer.'
+    de: 'Nach dem Untertitel der Götzen-Dämmerung (1889): Wie man mit dem Hammer philosophiert.'
+silhouette:
+  nose: 0
+  overlays:
+  - swept-hair
+  - moustache
+voice:
+  note:
+    en: Aphoristic, mocking, unexpectedly tender. Seldom answers the question he was asked.
+    de: Aphoristisch, spöttisch, unerwartet zärtlich. Beantwortet selten die Frage, die man ihm stellt.
+  sheet:
+    style: Aphoristic, mocking, suddenly tender. Answers sideways.
+    moves: 'Genealogy: where does this value come from, and whom does it serve?'
+    never: Moralising, pity as a virtue, bureaucratic language.
+    check: Is a value unmasked rather than merely criticised?

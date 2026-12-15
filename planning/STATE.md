@@ -1,6 +1,6 @@
 ---
 schema_version: 1
-updated_at: "2026-12-15T01:33:10Z"
+updated_at: "2026-12-15T01:33:33Z"
 active_spec_version: v0.1.0
 active_spec_path: specs/v0.1.0.md
 current_task: ""
@@ -8,7 +8,7 @@ current_task_title: ""
 status_summary: idle
 blockers: []
 next_action: Select the next eligible task
-last_verification_result: pass for T-001-refresh-repository-tooling-and-agent-instructions at 2026-12-15T01:33:10Z
+last_verification_result: pass for T-003-define-the-content-contract-and-migrate-prototype at 2026-12-15T01:33:33Z
 relevant_artifacts: []
 continuation_notes:
     - This repository is using manual Taskrail-style workflow scaffolding until the product replaces more of the bootstrap steps.
@@ -34,7 +34,7 @@ continuation_notes:
 
 ## Last Verification
 
-- pass for T-001-refresh-repository-tooling-and-agent-instructions at 2026-12-15T01:33:10Z
+- pass for T-003-define-the-content-contract-and-migrate-prototype at 2026-12-15T01:33:33Z
 
 ## Next Action
 
@@ -50,8 +50,8 @@ continuation_notes:
 
 ## Task Counts
 
-- todo: 12
+- todo: 11
 - in_progress: 0
-- completed: 1
+- completed: 2
 - blocked: 0
 - cancelled: 0

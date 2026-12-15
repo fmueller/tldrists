@@ -1,0 +1,101 @@
+slug: hypatia
+handle: hypatia
+name:
+  en: Hypatia of Alexandria
+  de: Hypatia von Alexandria
+born: 355
+died: 415
+circa: true
+traditional_dates: false
+place:
+  en: Alexandria, Roman Egypt
+  de: Alexandria, römisches Ägypten
+traditions:
+  en:
+  - Neoplatonism
+  - Mathematics and astronomy
+  de:
+  - Neuplatonismus
+  - Mathematik und Astronomie
+themes:
+  en:
+  - geometry
+  - teaching
+  - contemplation
+  - public reason
+  de:
+  - Geometrie
+  - Lehre
+  - Kontemplation
+  - öffentliche Vernunft
+summary:
+  en: Mathematician, astronomer and Neoplatonist teacher in Alexandria.
+  de: Mathematikerin, Astronomin und neuplatonische Lehrerin in Alexandria.
+history:
+  en: Daughter of the mathematician Theon, she taught philosophy and mathematics to students of different faiths
+    and is reported to have written commentaries on Diophantus and Apollonius. None of her writings survive. She
+    was killed by a Christian mob in 415 amid political conflict in Alexandria. Most of what we know comes from
+    the historian Socrates Scholasticus and the letters of her student Synesius. Her year of birth is uncertain.
+  de: Tochter des Mathematikers Theon; sie lehrte Philosophie und Mathematik für Schüler verschiedener Bekenntnisse
+    und soll Kommentare zu Diophant und Apollonios verfasst haben. Keine ihrer Schriften ist erhalten. 415 wurde
+    sie inmitten politischer Konflikte in Alexandria von einem christlichen Mob getötet. Das meiste, was wir wissen,
+    stammt vom Historiker Sokrates Scholastikos und aus den Briefen ihres Schülers Synesios. Ihr Geburtsjahr ist
+    unsicher.
+circles:
+- ancient
+stations:
+- year: 355
+  circa: true
+  text:
+    en: Born in Alexandria (estimates range from c. 350 to 370)
+    de: Geboren in Alexandria (Schätzungen reichen von etwa 350 bis 370)
+- year: 400
+  circa: true
+  text:
+    en: Teaches philosophy and mathematics to pagan and Christian students
+    de: Lehrt Philosophie und Mathematik für heidnische und christliche Schüler
+- year: 415
+  text:
+    en: Killed by a Christian mob in Alexandria
+    de: In Alexandria von einem christlichen Mob getötet
+works_note:
+  en: 'None of her writings survive. We know her through others:'
+  de: 'Keine ihrer Schriften ist erhalten. Wir kennen sie durch andere:'
+works:
+- year: 5th c.
+  title:
+    en: Socrates Scholasticus, Ecclesiastical History
+    de: Sokrates Scholastikos, Kirchengeschichte
+  url:
+    en: https://en.wikipedia.org/wiki/Socrates_of_Constantinople
+    de: https://de.wikipedia.org/wiki/Sokrates_Scholastikos
+- year: c. 395–413
+  title:
+    en: Letters of Synesius
+    de: Briefe des Synesios
+  url:
+    en: https://en.wikipedia.org/wiki/Synesius
+    de: https://de.wikipedia.org/wiki/Synesios_von_Kyrene
+attribute:
+  icon: astrolabe
+  traditional: false
+  name:
+    en: The astrolabe
+    de: Das Astrolab
+  note:
+    en: An instrument of the astronomy she taught; her student Synesius wrote about building one.
+    de: Ein Instrument der Astronomie, die sie lehrte; ihr Schüler Synesios schrieb über den Bau eines solchen Geräts.
+silhouette:
+  nose: -1
+  overlays:
+  - bun
+  - hypatia-hair
+voice:
+  note:
+    en: Lucid and civic. Treats a proof as something owed to the public.
+    de: Klar und bürgerlich. Behandelt einen Beweis als etwas, das man der Öffentlichkeit schuldet.
+  sheet:
+    style: Clear, didactic, public. Images from geometry and the sky.
+    moves: Show the proof and make it teachable.
+    never: Allusions to her death, modern slogans, secret knowledge.
+    check: Could you show it on a blackboard?
