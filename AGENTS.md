@@ -13,7 +13,7 @@ Instructions for coding agents working on TLDRists, a fictional social network o
 
 - `mise run setup` once per checkout: toolchain (Node, pnpm, Python via uv, lefthook, Taskrail), locked dependencies, git hooks.
 - `mise run check` before you finish: generator lint, types and tests, the content contract, `pnpm check` (typecheck, lint, format check, unit tests, build, page budget) and the guard script suites.
-- `mise run check:e2e` (or `pnpm --dir website test:e2e`) when you touched pages, components, styles or copy shown in tests. It builds and serves `website/dist/` itself. Without a downloaded Chromium, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`.
+- `mise run check:e2e` (or `pnpm --dir website test:e2e`) when you touched pages, components, styles or copy shown in tests. It builds and serves `website/dist/` itself, in Chromium and WebKit (layout and silhouettes on iPhone and iPad). Without a downloaded Chromium, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`; without WebKit, run `--project desktop --project mobile` and say so.
 - While iterating: `pnpm --dir website vitest run tests/unit/<file>.test.ts`, `pnpm --dir website exec playwright test -g "<title>"`, `uv run --directory generator pytest -k <name>`.
 - `uv run --directory generator tldrists-gen content validate ../content` checks every content file and reference.
 - `pnpm --dir website build:preview` writes `website/dist-preview/`, a copy with relative links that works from any base path (a private claude.ai artifact or the file system). Artifact hosting reserves names starting with `_`, so `_astro/` becomes `assets/`.

@@ -12,8 +12,8 @@ import { getState, onStateChange, updateState } from './store'
 const language = document.documentElement.lang === 'de' ? 'de' : 'en'
 
 function applyTheme(theme: ThemeChoice) {
-  if (theme === 'system') delete document.documentElement.dataset['theme']
-  else document.documentElement.dataset['theme'] = theme
+  if (theme === 'system') delete document.documentElement.dataset['appearance']
+  else document.documentElement.dataset['appearance'] = theme
   for (const button of document.querySelectorAll<HTMLButtonElement>(
     '[data-theme-choice]',
   )) {

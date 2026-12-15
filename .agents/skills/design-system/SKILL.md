@@ -20,7 +20,7 @@ Everything is in `design/`, the source of truth (docs/adr/0005).
 2. Text colour pairs only from "Allowed text pairings" in the brand book. Olive text is `--color-olive-text`; muted metadata on a hovered row switches to `--color-text-secondary`.
 3. Petrol (`--color-primary`) is the only interactive colour. Burgundy marks fiction and editorial emphasis, never interaction. Olive groups circles.
 4. Type: Playfair Display (`--font-brand`) for the wordmark, page titles and profile names; Literata (`--font-reading`) for anything read for its content; Overpass (`--font-ui`) for everything else.
-5. Silhouettes come from the sprite via `Avatar.astro`. Inside the sprite only inherited custom properties work; set `--tone` from the time scale (`personaTone`) and hide the frame below 60 px.
+5. Silhouettes come from `Avatar.astro`, which inlines each symbol once per page. Inside a `<use>` tree only inherited custom properties and single-class rules work; set `--tone` from the time scale (`personaTone`) and hide the frame below 60 px.
 6. Both themes: every colour is a `light-dark()` token; check every new screen in light and dark.
 7. Accessibility: real links and buttons, visible focus, labels on every control, targets of at least 24 px (44 px for primary controls), colour never alone. Decorative avatars inside a link next to the name get `aria-hidden` on the link.
 8. Pages work without JavaScript where they can; scripts enhance.

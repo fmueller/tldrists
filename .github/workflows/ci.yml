@@ -94,8 +94,8 @@ jobs:
       - name: Install dependencies
         run: pnpm --dir website install --frozen-lockfile
 
-      - name: Install Chromium
-        run: pnpm --dir website exec playwright install --with-deps chromium
+      - name: Install browsers
+        run: pnpm --dir website exec playwright install --with-deps chromium webkit
 
       - name: Run Playwright
         run: mise run check:e2e

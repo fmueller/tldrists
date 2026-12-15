@@ -6,6 +6,7 @@ import { LANGUAGES, type Language } from '../content/schema'
 import { getUi } from '../i18n/ui'
 import { routes, translatePath } from '../domain/routes'
 import { SITE_URL } from '../site'
+import AvatarDefinitions from '../components/AvatarDefinitions.astro'
 import Icon from '../components/Icon.astro'
 import Navigation, { type NavigationKey } from '../components/Navigation.astro'
 import Preferences from '../components/Preferences.astro'
@@ -57,7 +58,7 @@ const clientStrings = JSON.stringify(ui.client).replaceAll('<', '\\u003c')
       try {
         const stored = JSON.parse(localStorage.getItem('tldrists:v1') ?? 'null')
         if (stored && (stored.theme === 'light' || stored.theme === 'dark')) {
-          document.documentElement.dataset.theme = stored.theme
+          document.documentElement.dataset.appearance = stored.theme
         }
       } catch {
         // Storage blocked or corrupt: follow the system setting.
@@ -161,6 +162,7 @@ const clientStrings = JSON.stringify(ui.client).replaceAll('<', '\\u003c')
       role="status"
       aria-live="polite"
     ></div>
+    <AvatarDefinitions />
     <script
       type="application/json"
       id="client-strings"

@@ -7,9 +7,8 @@ import type { Persona, SilhouetteOverlay } from '../content/schema'
  * low-poly facets that mix the Persona's time tone (`--tone`) with ink; a
  * seeded random generator keeps every build identical.
  *
- * The output is one SVG sprite of <symbol>s, served as /avatars.svg and used
- * with <use>. Colours come only from inherited custom properties, because
- * page styles do not reach into a <use> shadow tree.
+ * The output is one <symbol> per Persona, rendered inline into each page that
+ * shows the Persona and used with <use>.
  */
 
 export const OVERLAY_PATHS: Record<SilhouetteOverlay, string> = {
@@ -73,16 +72,141 @@ function shadeAt(x: number, y: number): number {
   return Math.min(1, Math.max(0, (Math.hypot(x - 88, y - 14) - 18) / 85))
 }
 
-function mixStyle(tonePercent: number, other: string): string {
-  const share = Math.round(Math.min(100, Math.max(0, tonePercent)))
-  return `fill:color-mix(in srgb, var(--tone) ${share}%, ${other})`
+/**
+ * Facet tones are mixes of the time tone with ink, in steps of
+ * TONE_STEP percent. Each step is a class (`af72` = 72 % tone) defined in
+ * global.css, so a facet costs a few bytes instead of a style attribute.
+ */
+export const TONE_STEP = 2
+export const TONE_MIN = 30
+export const TONE_MAX = 90
+
+export function toneClass(tonePercent: number): string {
+  const bounded = Math.min(TONE_MAX, Math.max(TONE_MIN, tonePercent))
+  return `af${Math.round(bounded / TONE_STEP) * TONE_STEP}`
 }
 
 type Point = [number, number]
 
+export interface Box {
+  left: number
+  top: number
+  right: number
+  bottom: number
+}
+
+/**
+ * The bounding box of an SVG path, from its points and control points
+ * (absolute and relative M, L, H, V, C and a). Generous on purpose: it only
+ * decides which facets can be skipped because the clip path hides them.
+ */
+export function pathBox(path: string): Box {
+  const tokens = path.match(/[a-zA-Z]|-?\d*\.?\d+(?:e-?\d+)?/g) ?? []
+  const box: Box = {
+    left: Infinity,
+    top: Infinity,
+    right: -Infinity,
+    bottom: -Infinity,
+  }
+  let x = 0
+  let y = 0
+  let command = 'M'
+  let index = 0
+  function include(pointX: number, pointY: number, margin = 0) {
+    box.left = Math.min(box.left, pointX - margin)
+    box.right = Math.max(box.right, pointX + margin)
+    box.top = Math.min(box.top, pointY - margin)
+    box.bottom = Math.max(box.bottom, pointY + margin)
+  }
+  function next(): number {
+    return Number(tokens[index++])
+  }
+  while (index < tokens.length) {
+    const token = tokens[index] ?? ''
+    if (/[a-zA-Z]/.test(token)) {
+      command = token
+      index++
+      if (command === 'Z' || command === 'z') continue
+    }
+    const relative = command === command.toLowerCase()
+    const baseX = relative ? x : 0
+    const baseY = relative ? y : 0
+    switch (command.toUpperCase()) {
+      case 'M':
+      case 'L':
+        x = baseX + next()
+        y = baseY + next()
+        include(x, y)
+        break
+      case 'H':
+        x = baseX + next()
+        include(x, y)
+        break
+      case 'V':
+        y = baseY + next()
+        include(x, y)
+        break
+      case 'C':
+        for (let point = 0; point < 3; point++) {
+          const pointX = baseX + next()
+          const pointY = baseY + next()
+          include(pointX, pointY)
+          if (point === 2) {
+            x = pointX
+            y = pointY
+          }
+        }
+        break
+      case 'A': {
+        const radiusX = next()
+        const radiusY = next()
+        index += 3
+        include(x, y, Math.max(radiusX, radiusY))
+        x = baseX + next()
+        y = baseY + next()
+        include(x, y, Math.max(radiusX, radiusY))
+        break
+      }
+      default:
+        index++
+    }
+  }
+  return box
+}
+
+function unionBox(boxes: Box[]): Box {
+  return {
+    left: Math.min(...boxes.map((box) => box.left)),
+    top: Math.min(...boxes.map((box) => box.top)),
+    right: Math.max(...boxes.map((box) => box.right)),
+    bottom: Math.max(...boxes.map((box) => box.bottom)),
+  }
+}
+
+function triangleTouches(triangle: Point[], box: Box): boolean {
+  const xs = triangle.map((point) => point[0])
+  const ys = triangle.map((point) => point[1])
+  const insideCircle = triangle.some(
+    (point) => Math.hypot(point[0] - 50, point[1] - 50) < 52,
+  )
+  return (
+    insideCircle &&
+    Math.max(...xs) >= box.left &&
+    Math.min(...xs) <= box.right &&
+    Math.max(...ys) >= box.top &&
+    Math.min(...ys) <= box.bottom
+  )
+}
+
+/**
+ * A grid of jittered triangles, clipped to the figure or hair. Triangles
+ * the clip would hide anyway are left out, but every random number is still
+ * drawn, so leaving one out never changes the others.
+ */
 function facets(
   random: () => number,
   clipId: string,
+  visible: Box,
   lightTone: number,
   darkTone: number,
 ): string {
@@ -125,41 +249,56 @@ function facets(
           lightTone +
           (darkTone - lightTone) * shadeAt(centroidX, centroidY) +
           (random() - 0.5) * 5
+        if (!triangleTouches(triangle, visible)) continue
         const pointList = triangle
-          .map((point) => point.map((value) => value.toFixed(1)).join(','))
+          .map((point) =>
+            point.map((value) => Number(value.toFixed(1))).join(','),
+          )
           .join(' ')
         polygons.push(
-          `<polygon points="${pointList}" style="${mixStyle(tone, 'var(--color-avatar-ink)')}"/>`,
+          `<polygon points="${pointList}" class="${toneClass(tone)}"/>`,
         )
       }
     }
   }
-  return `<g clip-path="url(#${clipId})">${polygons.join('')}</g>`
+  return `<g clip-path="url(#${clipId})" stroke-width=".35" stroke-linejoin="round">${polygons.join('')}</g>`
 }
 
 export function avatarSymbolId(slug: string): string {
   return `avatar-${slug}`
 }
 
+/**
+ * One <symbol> per Persona. It must live in the page that uses it: WebKit
+ * ignores clip paths inside an external <use> sprite, and only inline
+ * symbols take their colours from page styles (the af* classes, .avatar-paper,
+ * .avatar-frame and .avatar-glasses in global.css).
+ */
 export function renderAvatarSymbol(persona: Persona): string {
   const { silhouette } = persona
   const id = avatarSymbolId(persona.slug)
   const overlays = silhouette.overlays.map((overlay) => OVERLAY_PATHS[overlay])
+  const base = basePath(silhouette.nose)
+  const figureBox = unionBox([base, ...overlays].map(pathBox))
   const random = createRandom(persona.slug)
   const parts = [
     `<symbol id="${id}" viewBox="0 0 100 100">`,
     '<defs>',
     `<clipPath id="${id}-circle"><circle cx="50" cy="50" r="50"/></clipPath>`,
-    `<clipPath id="${id}-figure"><path d="${basePath(silhouette.nose)}"/>${overlays.map((path) => `<path d="${path}"/>`).join('')}</clipPath>`,
-    `<clipPath id="${id}-hair">${overlays.map((path) => `<path d="${path}"/>`).join('')}</clipPath>`,
+    `<clipPath id="${id}-figure"><path d="${base}"/>${overlays.map((path) => `<path d="${path}"/>`).join('')}</clipPath>`,
+    overlays.length > 0
+      ? `<clipPath id="${id}-hair">${overlays.map((path) => `<path d="${path}"/>`).join('')}</clipPath>`
+      : '',
     '</defs>',
     `<g clip-path="url(#${id}-circle)">`,
-    `<rect width="100" height="100" style="${mixStyle(18, 'var(--color-avatar-paper)')}"/>`,
-    '<ellipse cx="50" cy="50" rx="44" ry="46" fill="none" stroke-width="1.2" style="stroke:color-mix(in srgb, var(--tone) 55%, transparent);opacity:var(--avatar-frame, 1)"/>',
-    facets(random, `${id}-figure`, 82, 56),
-    overlays.length > 0 ? facets(random, `${id}-hair`, 58, 40) : '',
+    '<rect width="100" height="100" class="avatar-paper"/>',
+    '<ellipse cx="50" cy="50" rx="44" ry="46" class="avatar-frame"/>',
+    facets(random, `${id}-figure`, figureBox, 82, 56),
+    overlays.length > 0
+      ? facets(random, `${id}-hair`, unionBox(overlays.map(pathBox)), 58, 40)
+      : '',
     silhouette.glasses
-      ? `<path d="${GLASSES_PATH}" fill="none" stroke-width="1.3" style="stroke:color-mix(in srgb, var(--tone) 22%, var(--color-avatar-paper))"/>`
+      ? `<path d="${GLASSES_PATH}" class="avatar-glasses"/>`
       : '',
     '</g>',
     '</symbol>',
@@ -167,10 +306,13 @@ export function renderAvatarSymbol(persona: Persona): string {
   return parts.join('')
 }
 
-export function renderAvatarSprite(personae: Persona[]): string {
+/** The symbols for the given Personae, in a hidden but renderable <svg>. */
+export function renderAvatarDefinitions(personae: Persona[]): string {
+  if (personae.length === 0) return ''
   const symbols = [...personae]
     .sort((left, right) => left.slug.localeCompare(right.slug))
     .map(renderAvatarSymbol)
-    .join('\n')
-  return `<svg xmlns="http://www.w3.org/2000/svg">\n${symbols}\n</svg>\n`
+    .join('')
+  // display:none would stop clip paths from working in some engines.
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="avatar-definitions" aria-hidden="true" focusable="false">${symbols}</svg>`
 }

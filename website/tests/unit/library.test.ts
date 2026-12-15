@@ -58,9 +58,12 @@ describe('library relations', () => {
     }
   })
 
-  it('leaves reposts out of Contempla', () => {
-    expect(
-      contemplaSequence(library).some((nota) => nota.type === 'repost'),
-    ).toBe(false)
+  it('orders Contempla newest first and leaves reposts out', () => {
+    const sequence = contemplaSequence(library)
+    const originals = library.notae.filter((nota) => nota.type !== 'repost')
+    expect(sequence.some((nota) => nota.type === 'repost')).toBe(false)
+    expect(sequence.map((nota) => nota.id)).toEqual(
+      sortNewestFirst(originals).map((nota) => nota.id),
+    )
   })
 })

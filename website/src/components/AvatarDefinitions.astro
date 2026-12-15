@@ -1,0 +1,17 @@
+---
+import { renderAvatarDefinitions } from '../domain/silhouette'
+import { getSite } from '../site'
+
+/**
+ * Renders the silhouette symbols of every Persona an Avatar on this page
+ * registered. It must come after all avatars in the layout, because Astro
+ * renders a page top to bottom.
+ */
+const slugs = Astro.locals.avatars ?? new Set<string>()
+const { library } = getSite()
+const personae = [...slugs]
+  .map((slug) => library.personaBySlug.get(slug))
+  .filter((persona) => persona !== undefined)
+---
+
+<Fragment set:html={renderAvatarDefinitions(personae)} />

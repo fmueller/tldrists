@@ -73,9 +73,9 @@ test('the language switch keeps the page', async ({ page }) => {
 test('the dark theme persists across pages', async ({ page }) => {
   await page.goto('/')
   await page.locator('.sidenav [data-theme-choice="dark"]').click()
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+  await expect(page.locator('html')).toHaveAttribute('data-appearance', 'dark')
   await page.goto('/about/')
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+  await expect(page.locator('html')).toHaveAttribute('data-appearance', 'dark')
 })
 
 test('profile tabs switch between Notae and context', async ({ page }) => {
@@ -117,4 +117,11 @@ test('no page promises a fixed number of Personae', async ({ page }) => {
     await page.goto(path)
     await expect(page.locator('body')).not.toContainText(/twelve|zwölf/i)
   }
+})
+
+test('Contempla opens on the newest Nota as the first', async ({ page }) => {
+  await page.goto('/contempla/')
+  await expect(page.locator('.contempla-position')).toHaveText(/^1 \/ \d+$/)
+  await page.keyboard.press('ArrowRight')
+  await expect(page.locator('.contempla-position')).toHaveText(/^2 \/ \d+$/)
 })

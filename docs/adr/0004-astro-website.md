@@ -10,7 +10,7 @@ The first website was a Hugo skeleton; the prototype that Felix approved was van
 
 Astro with TypeScript in `website/`. Pages are prerendered. English lives at the root and German under `/de/`; routes come from one module (`src/domain/routes.ts`), and every page knows its counterpart in the other language. Interactive behaviour is a handful of client scripts that enhance rendered HTML: filters, tabs, follow and bookmark buttons, Contempla's keyboard control. There is no client framework.
 
-Content is read from `content/` at build time (0006). Silhouette avatars are generated at build time into one SVG sprite.
+Content is read from `content/` at build time (0006). Silhouette avatars are generated at build time into one SVG sprite. (Amended 2026-12-15: each page now inlines the symbols it uses, because Safari ignores clip paths inside an external sprite.)
 
 ## Considered options
 

@@ -6,7 +6,10 @@ import { fileURLToPath } from 'node:url'
  * Each group has a prefix: the colour token "primary" becomes
  * `--color-primary`, the space token "4" becomes `--space-4`.
  * Colours use light-dark(), so the theme follows `color-scheme`, which the
- * theme setting switches on the root element.
+ * appearance setting switches with `data-appearance` on the root element.
+ * Not `data-theme`: hosts such as the claude.ai viewer set that attribute,
+ * and an inline `color-scheme`, on the page themselves; the rules below win
+ * over both, so the reader's choice holds there too.
  * Run `pnpm tokens` after changing design/tokens.json; a unit test fails when
  * src/styles/tokens.css is stale.
  */
@@ -98,12 +101,13 @@ export function renderTokensCss(tokens: TokensFile): string {
   lines.push(
     '}',
     '',
-    ":root[data-theme='light'] {",
-    '  color-scheme: light;',
+    // !important wins over an inline color-scheme that a host puts on <html>.
+    ":root[data-appearance='light'] {",
+    '  color-scheme: light !important;',
     '}',
     '',
-    ":root[data-theme='dark'] {",
-    '  color-scheme: dark;',
+    ":root[data-appearance='dark'] {",
+    '  color-scheme: dark !important;',
     '}',
     '',
   )

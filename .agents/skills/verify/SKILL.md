@@ -15,7 +15,7 @@ Every committed test runs on every later change, so a test must earn its place (
 | The content shape or a reference rule | Both sides: `generator/tests/test_content.py` (break a copy of `content/`) and `website/tests/unit/content.test.ts`. |
 | Generation logic (prompt assembly, drafts, model selection) | pytest with pydantic-ai's `TestModel`; never a live provider. |
 | A reader journey (new page, new interaction, changed flow) | One Playwright test for the happy path in `website/tests/e2e/journeys.spec.ts`, plus the page in the axe list in `accessibility.spec.ts`. |
-| Phone layout | `website/tests/e2e/mobile.spec.ts`. |
+| Phone and tablet layout, silhouettes | `website/tests/e2e/layout.spec.ts` and `silhouettes.spec.ts`; they run in Chromium and in WebKit (iPhone, iPad), so install WebKit with `pnpm --dir website exec playwright install webkit`. |
 | A design token, brand book rule or site style | `pnpm --dir website design check` (already a unit test); add a broken case to `design-system.test.ts` when you add a check. |
 | A Postgres adapter (review backend, later) | An integration test against a real Postgres from Testcontainers, migrations included. |
 | Copy only | `website/tests/unit/copy.test.ts` already covers keys and rules; no new test. |

@@ -275,9 +275,9 @@ export function salonParticipants(library: Library, salon: Salon): Persona[] {
     .filter((persona): persona is Persona => persona !== undefined)
 }
 
-/** Notae Contempla shows, oldest first; reposts repeat what is already there. */
+/** Notae Contempla shows, newest first like the feed; reposts repeat what is already there. */
 export function contemplaSequence(library: Library): Nota[] {
-  return sortOldestFirst(library.notae.filter((nota) => nota.type !== 'repost'))
+  return sortNewestFirst(library.notae.filter((nota) => nota.type !== 'repost'))
 }
 
 /**

@@ -4,15 +4,13 @@ import { fileURLToPath } from 'node:url'
 
 /**
  * Fails when a built page outgrows its HTML or JavaScript budget. Slim the
- * page instead of raising a budget; the sprite has its own limit because
- * every page shares one cached copy.
+ * page instead of raising a budget.
  */
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url))
 const BUDGETS = {
   htmlBytes: 400_000,
   scriptBytesPerPage: 30_000,
-  spriteBytes: 800_000,
 }
 
 function files(directory: string): string[] {
@@ -41,9 +39,6 @@ for (const path of files(DIST).filter((file) => file.endsWith('.html'))) {
     )
   }
 }
-const sprite = statSync(join(DIST, 'avatars.svg')).size
-if (sprite > BUDGETS.spriteBytes)
-  problems.push(`avatars.svg: ${sprite} bytes > ${BUDGETS.spriteBytes}`)
 
 for (const problem of problems) console.error(problem)
 if (problems.length > 0) process.exit(1)

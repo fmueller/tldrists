@@ -1,24 +1,24 @@
 import { describe, expect, it } from 'vitest'
 import { loadContent } from '../../src/content/load'
 import {
-  renderAvatarSprite,
+  renderAvatarDefinitions,
   renderAvatarSymbol,
 } from '../../src/domain/silhouette'
 
 const personae = loadContent().personae
 
-describe('silhouette sprite', () => {
+describe('silhouette definitions', () => {
   it('is identical on every build', () => {
-    expect(renderAvatarSprite(personae)).toBe(
-      renderAvatarSprite([...personae].reverse()),
+    expect(renderAvatarDefinitions(personae)).toBe(
+      renderAvatarDefinitions([...personae].reverse()),
     )
   })
 
   it('has one symbol per Persona and no colour literals', () => {
-    const sprite = renderAvatarSprite(personae)
+    const definitions = renderAvatarDefinitions(personae)
     for (const persona of personae)
-      expect(sprite).toContain(`id="avatar-${persona.slug}"`)
-    expect(sprite).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(/)
+      expect(definitions).toContain(`id="avatar-${persona.slug}"`)
+    expect(definitions).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(/)
   })
 
   it('differs between Personae', () => {

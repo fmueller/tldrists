@@ -341,7 +341,7 @@ button {
   position: sticky;
   top: env(safe-area-inset-top, 0px);
   z-index: 5;
-  background: color-mix(in srgb, var(--color-background) 88%, transparent);
+  background: color-mix(in srgb, var(--color-background) 97%, transparent);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--color-border);
@@ -1500,7 +1500,7 @@ button {
     padding-bottom: env(safe-area-inset-bottom, 0px);
     padding-left: max(8px, env(safe-area-inset-left, 0px));
     padding-right: max(8px, env(safe-area-inset-right, 0px));
-    background: color-mix(in srgb, var(--color-background) 94%, transparent);
+    background: color-mix(in srgb, var(--color-background) 97%, transparent);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border-top: 1px solid var(--color-border);
@@ -1553,6 +1553,10 @@ button {
   .nota-grid {
     grid-template-columns: 40px minmax(0, 1fr);
   }
+  .nota-avatar-column > a > .avatar {
+    width: 40px;
+    height: 40px;
+  }
   .nota-text {
     font-size: 16.5px;
   }
@@ -1596,8 +1600,8 @@ button {
   border-radius: 50%;
 }
 
-.avatar.is-small .avatar-frame {
-  display: none;
+.avatar.is-small {
+  --avatar-frame: 0;
 }
 
 .nota-quote .nota-head .avatar {
@@ -2326,6 +2330,8 @@ body.is-contempla {
   min-height: 100vh;
   max-width: 880px;
   margin: 0 auto;
+  padding-inline: max(var(--space-5), env(safe-area-inset-left, 0px))
+    max(var(--space-5), env(safe-area-inset-right, 0px));
   display: flex;
   flex-direction: column;
   padding-block: var(--space-5) var(--space-8);
@@ -2361,7 +2367,9 @@ body.is-contempla {
   max-width: 34ch;
   margin-inline: auto;
   width: 100%;
-  font-size: clamp(24px, 3.6vw, 34px);
+  font-size: clamp(21px, 1.4vw + 16px, 34px);
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .contempla-context {
@@ -2668,4 +2676,194 @@ body.is-contempla {
   display: inline-flex;
   align-items: center;
   min-height: 24px;
+}
+
+/* ---------- Silhouette symbols (src/domain/silhouette.ts) ---------- */
+
+.avatar-definitions {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.avatar-paper {
+  fill: color-mix(in srgb, var(--tone) 18%, var(--color-avatar-paper));
+}
+
+.avatar-frame {
+  fill: none;
+  stroke: color-mix(in srgb, var(--tone) 55%, transparent);
+  stroke-width: 1.2;
+  opacity: var(--avatar-frame, 1);
+}
+
+.avatar.is-small {
+  --avatar-frame: 0;
+}
+
+.avatar-glasses {
+  fill: none;
+  stroke: color-mix(in srgb, var(--tone) 22%, var(--color-avatar-paper));
+  stroke-width: 1.3;
+}
+
+/* Engines differ in whether selectors see a symbol where it is defined or
+   where <use> shows it, so these rules use single classes only. --tone and
+   --avatar-frame inherit from the using <svg>. Each facet is stroked in its
+   own colour (stroke width set on the symbol) to close the seams. */
+
+.af30 {
+  fill: color-mix(in srgb, var(--tone) 30%, var(--color-avatar-ink));
+  stroke: color-mix(in srgb, var(--tone) 30%, var(--color-avatar-ink));
+}
+
+.af32 {
+  fill: color-mix(in srgb, var(--tone) 32%, var(--color-avatar-ink));
+  stroke: color-mix(in srgb, var(--tone) 32%, var(--color-avatar-ink));
+}
+
+.af34 {
+  fill: color-mix(in srgb, var(--tone) 34%, var(--color-avatar-ink));
+  stroke: color-mix(in srgb, var(--tone) 34%, var(--color-avatar-ink));
+}
+
+.af36 {
+  fill: color-mix(in srgb, var(--tone) 36%, var(--color-avatar-ink));
+  stroke: color-mix(in srgb, var(--tone) 36%, var(--color-avatar-ink));
+}
+
+.af38 {
+  fill: color-mix(in srgb, var(--tone) 38%, var(--color-avatar-ink));
+  stroke: color-mix(in srgb, var(--tone) 38%, var(--color-avatar-ink));
+}
+
+.af40 {
+  fill: color-mix(in srgb, var(--tone) 40%, var(--color-avatar-ink));
+  stroke: color-mix(in srgb, var(--tone) 40%, var(--color-avatar-ink));
+}
+
+.af42 {
+  fill: color-mix(in srgb, var(--tone) 42%, var(--color-avatar-ink));
+  stroke: color-mix(in srgb, var(--tone) 42%, var(--color-avatar-ink));
+}
+
+.af44 {
+  fill: color-mix(in srgb, var(--tone) 44%, var(--color-avatar-ink));
+  stroke: color-mix(in srgb, var(--tone) 44%, var(--color-avatar-ink));
+}
+
+.af46 {
+  fill: color-mix(in srgb, var(--tone) 46%, var(--color-avatar-ink));
+  stroke: color-mix(in srgb, var(--tone) 46%, var(--color-avatar-ink));
+}
+
+.af48 {
+  fill: color-mix(in srgb, var(--tone) 48%, var(--color-avatar-ink));
+  stroke: color-mix(in srgb, var(--tone) 48%, var(--color-avatar-ink));
+}
+
+.af50 {
+  fill: color-mix(in srgb, var(--tone) 50%, var(--color-avatar-ink));
+  stroke: color-mix(in srgb, var(--tone) 50%, var(--color-avatar-ink));
+}
+
+.af52 {
+  fill: color-mix(in srgb, var(--tone) 52%, var(--color-avatar-ink));
+  stroke: color-mix(in srgb, var(--tone) 52%, var(--color-avatar-ink));
+}
+
+.af54 {
+  fill: color-mix(in srgb, var(--tone) 54%, var(--color-avatar-ink));
+  stroke: color-mix(in srgb, var(--tone) 54%, var(--color-avatar-ink));
+}
+
+.af56 {
+  fill: color-mix(in srgb, var(--tone) 56%, var(--color-avatar-ink));
+  stroke: color-mix(in srgb, var(--tone) 56%, var(--color-avatar-ink));
+}
+
+.af58 {
+  fill: color-mix(in srgb, var(--tone) 58%, var(--color-avatar-ink));
+  stroke: color-mix(in srgb, var(--tone) 58%, var(--color-avatar-ink));
+}
+
+.af60 {
+  fill: color-mix(in srgb, var(--tone) 60%, var(--color-avatar-ink));
+  stroke: color-mix(in srgb, var(--tone) 60%, var(--color-avatar-ink));
+}
+
+.af62 {
+  fill: color-mix(in srgb, var(--tone) 62%, var(--color-avatar-ink));
+  stroke: color-mix(in srgb, var(--tone) 62%, var(--color-avatar-ink));
+}
+
+.af64 {
+  fill: color-mix(in srgb, var(--tone) 64%, var(--color-avatar-ink));
+  stroke: color-mix(in srgb, var(--tone) 64%, var(--color-avatar-ink));
+}
+
+.af66 {
+  fill: color-mix(in srgb, var(--tone) 66%, var(--color-avatar-ink));
+  stroke: color-mix(in srgb, var(--tone) 66%, var(--color-avatar-ink));
+}
+
+.af68 {
+  fill: color-mix(in srgb, var(--tone) 68%, var(--color-avatar-ink));
+  stroke: color-mix(in srgb, var(--tone) 68%, var(--color-avatar-ink));
+}
+
+.af70 {
+  fill: color-mix(in srgb, var(--tone) 70%, var(--color-avatar-ink));
+  stroke: color-mix(in srgb, var(--tone) 70%, var(--color-avatar-ink));
+}
+
+.af72 {
+  fill: color-mix(in srgb, var(--tone) 72%, var(--color-avatar-ink));
+  stroke: color-mix(in srgb, var(--tone) 72%, var(--color-avatar-ink));
+}
+
+.af74 {
+  fill: color-mix(in srgb, var(--tone) 74%, var(--color-avatar-ink));
+  stroke: color-mix(in srgb, var(--tone) 74%, var(--color-avatar-ink));
+}
+
+.af76 {
+  fill: color-mix(in srgb, var(--tone) 76%, var(--color-avatar-ink));
+  stroke: color-mix(in srgb, var(--tone) 76%, var(--color-avatar-ink));
+}
+
+.af78 {
+  fill: color-mix(in srgb, var(--tone) 78%, var(--color-avatar-ink));
+  stroke: color-mix(in srgb, var(--tone) 78%, var(--color-avatar-ink));
+}
+
+.af80 {
+  fill: color-mix(in srgb, var(--tone) 80%, var(--color-avatar-ink));
+  stroke: color-mix(in srgb, var(--tone) 80%, var(--color-avatar-ink));
+}
+
+.af82 {
+  fill: color-mix(in srgb, var(--tone) 82%, var(--color-avatar-ink));
+  stroke: color-mix(in srgb, var(--tone) 82%, var(--color-avatar-ink));
+}
+
+.af84 {
+  fill: color-mix(in srgb, var(--tone) 84%, var(--color-avatar-ink));
+  stroke: color-mix(in srgb, var(--tone) 84%, var(--color-avatar-ink));
+}
+
+.af86 {
+  fill: color-mix(in srgb, var(--tone) 86%, var(--color-avatar-ink));
+  stroke: color-mix(in srgb, var(--tone) 86%, var(--color-avatar-ink));
+}
+
+.af88 {
+  fill: color-mix(in srgb, var(--tone) 88%, var(--color-avatar-ink));
+  stroke: color-mix(in srgb, var(--tone) 88%, var(--color-avatar-ink));
+}
+
+.af90 {
+  fill: color-mix(in srgb, var(--tone) 90%, var(--color-avatar-ink));
+  stroke: color-mix(in srgb, var(--tone) 90%, var(--color-avatar-ink));
 }

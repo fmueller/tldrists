@@ -45,6 +45,15 @@ release workflow refuses to publish otherwise.
 - Prompts and Persona data from the former private repository live here;
   CI no longer needs a personal access token.
 - Copy no longer names a fixed number of Personae.
+- Contempla starts with the newest Nota, like the feed.
+
+### Fixed
+
+- Silhouettes show on iPhones and iPads instead of dark discs.
+- The appearance switch works when the site runs inside another page that
+  sets its own theme.
+- Contempla's title and long Notae stay inside their box on tablets, and
+  avatars in threads fit their column on phones.
 
 ### Removed
 

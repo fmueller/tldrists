@@ -1,6 +1,6 @@
 ---
 schema_version: 1
-updated_at: "2026-12-15T01:42:42Z"
+updated_at: "2026-12-15T18:37:07Z"
 active_spec_version: v0.1.0
 active_spec_path: specs/v0.1.0.md
 current_task: ""
@@ -8,7 +8,7 @@ current_task_title: ""
 status_summary: idle
 blockers: []
 next_action: Select the next eligible task
-last_verification_result: pass for T-012-merge-or-repair-the-open-dependabot-pull-requests at 2026-12-15T01:42:42Z
+last_verification_result: pass for T-017-keep-the-appearance-switch-working-inside-other at 2026-12-15T18:37:07Z
 relevant_artifacts: []
 continuation_notes:
     - This repository is using manual Taskrail-style workflow scaffolding until the product replaces more of the bootstrap steps.
@@ -34,7 +34,7 @@ continuation_notes:
 
 ## Last Verification
 
-- pass for T-012-merge-or-repair-the-open-dependabot-pull-requests at 2026-12-15T01:42:42Z
+- pass for T-017-keep-the-appearance-switch-working-inside-other at 2026-12-15T18:37:07Z
 
 ## Next Action
 
@@ -50,8 +50,8 @@ continuation_notes:
 
 ## Task Counts
 
-- todo: 0
+- todo: 2
 - in_progress: 0
-- completed: 13
+- completed: 17
 - blocked: 0
 - cancelled: 0

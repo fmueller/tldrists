@@ -53,10 +53,10 @@
   --layout-reading-measure: 65ch;
 }
 
-:root[data-theme='light'] {
-  color-scheme: light;
+:root[data-appearance='light'] {
+  color-scheme: light !important;
 }
 
-:root[data-theme='dark'] {
-  color-scheme: dark;
+:root[data-appearance='dark'] {
+  color-scheme: dark !important;
 }

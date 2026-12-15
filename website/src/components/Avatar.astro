@@ -15,20 +15,21 @@ const { persona, language, size = 44, decorative = false } = Astro.props
 const ui = getUi(language)
 const tone = personaTone(getSite(), persona)
 const label = ui.avatarLabel(persona.name[language])
-// Small avatars hide the frame; page styles cannot reach into the <use> tree.
-const style = `--tone:${tone}${size < 60 ? ';--avatar-frame:0' : ''}`
+// The layout renders the symbols of every Persona registered here.
+Astro.locals.avatars ??= new Set()
+Astro.locals.avatars.add(persona.slug)
 ---
 
 <svg
-  class="avatar"
+  class:list={['avatar', { 'is-small': size < 60 }]}
   width={size}
   height={size}
   viewBox="0 0 100 100"
-  style={style}
+  style={`--tone:${tone}`}
   role={decorative ? undefined : 'img'}
   aria-label={decorative ? undefined : label}
   aria-hidden={decorative ? 'true' : undefined}
   focusable="false"
 >
-  <use href={`/avatars.svg#${avatarSymbolId(persona.slug)}`}></use>
+  <use href={`#${avatarSymbolId(persona.slug)}`}></use>
 </svg>

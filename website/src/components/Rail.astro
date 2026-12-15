@@ -16,11 +16,17 @@ const ui = getUi(language)
 const { library } = getSite()
 const salon = library.salons[0]
 const topThemes = themeUsageCounts(library).slice(0, 10)
-const personae = sortChronologically(library.personae)
-const step = Math.max(1, Math.floor(personae.length / 3))
+// Six candidates spread over time; the client shows the first three the
+// reader does not follow yet. Each one adds its silhouette to the page.
+const chronological = sortChronologically(library.personae)
+const candidateStep = Math.max(1, Math.floor(chronological.length / 6))
+const candidates = chronological
+  .filter((_, index) => index % candidateStep === 0)
+  .slice(0, 6)
+const visibleStep = Math.max(1, Math.floor(candidates.length / 3))
 const suggested = new Set(
-  personae
-    .filter((_, index) => index % step === 0)
+  candidates
+    .filter((_, index) => index % visibleStep === 0)
     .slice(0, 3)
     .map((persona) => persona.slug),
 )
@@ -57,7 +63,7 @@ const suggested = new Set(
   <section class="rail-block" data-suggestions>
     <h2>{ui.discoverTitle}</h2>
     <ul class="mini-persona-list">
-      {personae.map((persona) => (
+      {candidates.map((persona) => (
         <MiniPersona
           persona={persona}
           language={language}

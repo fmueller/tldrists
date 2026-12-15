@@ -50,7 +50,7 @@ Each Persona has a tone on a logarithmic time scale from umbra (oldest) through 
 
 ### Themes
 
-Light and dark are both first-class. The site follows the system setting; the settings sheet can force either. `tokens.css` defines every colour with `light-dark()` and the theme switch sets `color-scheme`. Check every screen in both themes.
+Light and dark are both first-class. The site follows the system setting; the settings sheet can force either. `tokens.css` defines every colour with `light-dark()`; the appearance switch sets `data-appearance` on the root element, which sets `color-scheme`. It never uses `data-theme`, because hosts such as the claude.ai viewer set that attribute themselves. Check every screen in both themes.
 
 ### Allowed text pairings
 
