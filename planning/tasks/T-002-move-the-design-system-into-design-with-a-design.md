@@ -1,12 +1,12 @@
 ---
 id: T-002-move-the-design-system-into-design-with-a-design
 title: Move the design system into design/ with a design check
-status: todo
+status: completed
 priority: high
 spec_ref: specs/v0.1.0.md#design-system
 dependencies:
     - T-001-refresh-repository-tooling-and-agent-instructions
-updated_at: "2026-12-15T00:51:41Z"
+updated_at: "2026-12-15T01:34:05Z"
 ---
 
 # T-002-move-the-design-system-into-design-with-a-design Move the design system into design/ with a design check
@@ -27,3 +27,6 @@ Move the design system from the prototype into design/. See specs/v0.1.0.md#desi
 - TODO: record verification evidence paths.
 
 ## Implementation Notes
+
+- 2026-12-15T01:34:05Z: Brand book, tokens, archive manifest, design check, self-hosted fonts
+- 2026-12-15T01:34:05Z: verification pass

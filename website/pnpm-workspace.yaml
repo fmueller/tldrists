@@ -1,0 +1,8 @@
+onlyBuiltDependencies:
+  - esbuild
+
+overrides:
+  # astro > svgo > css-select pins css-what 6, which has stack exhaustion
+  # advisories (GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff). 8.1 keeps the API
+  # css-select uses. Drop this once svgo ships a fixed css-select.
+  css-what: ^8.1.0

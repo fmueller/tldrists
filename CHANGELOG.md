@@ -17,6 +17,10 @@ release workflow refuses to publish otherwise.
   commit messages, author identity, formatting, lint and types, a commit
   policy workflow, tagged releases, Taskrail specs and tasks, architecture
   decision records and skills for coding agents.
+- Design system in `design/`: brand book, tokens with contrast tables
+  checked against both themes, self-hosted brand fonts and a frozen archive
+  of the prototype and design studies. A design check runs as a unit test,
+  a pre-commit hook and in CI.
 - Content contract in `content/`: Personae with historical facts, voice
   notes and voice sheets kept apart, Notae with stable ids, themes,
   circles, a salon, documented connections and editorial picks for the
@@ -29,3 +33,12 @@ release workflow refuses to publish otherwise.
   default model is MiniMax M3.1 Flash. It runs on Python 3.15.
 - Prompts and Persona data from the former private repository live here;
   CI no longer needs a personal access token.
+
+### Removed
+
+- The Hugo site.
+
+### Security
+
+- `css-what` is raised to 8.1 for the stack exhaustion advisories
+  GHSA-2xp8-p559-r942 and GHSA-9j36-46c5-8qff.

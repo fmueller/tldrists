@@ -42,20 +42,20 @@ pre-commit:
       glob: '{content/**,generator/src/**,generator/prompts/**}'
       run: uv run --directory generator tldrists-gen content validate ../content
 
-    # Website (TypeScript). Paths are relative to website/.
+    # Website (TypeScript). With `root`, commands run in website/ and paths are relative to it.
     prettier:
       root: 'website/'
       glob: '*.{ts,mts,mjs,js,astro,css,json,md,yml,yaml}'
-      run: pnpm --dir website exec prettier --check {staged_files}
+      run: pnpm exec prettier --check {staged_files}
     eslint:
       root: 'website/'
       glob: '*.{ts,mts,mjs,js,astro}'
-      run: pnpm --dir website exec eslint {staged_files}
+      run: pnpm exec eslint {staged_files}
     # astro check reads the whole project, so it runs once for any source change.
     typecheck:
       root: 'website/'
       glob: '*.{ts,mts,astro}'
-      run: pnpm --dir website typecheck
+      run: pnpm typecheck
     # The design check compares brand book, tokens, archive and site styles.
     design:
       glob: '{design/**,website/src/**,website/tools/design/**}'

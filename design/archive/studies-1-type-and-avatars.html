@@ -1,0 +1,477 @@
+<title>TLDRists Studien</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Overpass:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap">
+<style>
+/* Layout: a single study sheet, 960px measure; section 1 compares type roles in real UI fragments,
+   section 2 is a style × persona grid of avatar directions at profile and feed size. */
+:root {
+  --bg: #faf9f6;
+  --surface: #fffefb;
+  --surface-muted: #f2efe9;
+  --text: #1a1a1a;
+  --text-2: #5c5751;
+  --muted: #6b6761;
+  --border: #e1ddd5;
+  --border-strong: #c9c4ba;
+  --primary: #1f6f8b;
+  --primary-subtle: #e6f0f3;
+  --olive: #5a6646;
+  --olive-subtle: #edf0e8;
+  --burgundy: #8e3b46;
+  --burgundy-subtle: #f6e9eb;
+  --umbra: #5c4b3b;
+  --ink: #23201c;
+  --paper: #f3eee4;
+  --on-primary: #fff;
+  --era-antiquity: #5c4b3b;
+  --era-medieval: #5a6646;
+  --era-earlymodern: #1f6f8b;
+  --era-modern: #8e3b46;
+  --font-brand: 'Playfair Display', Georgia, serif;
+  --font-heading: 'Overpass', 'Helvetica Neue', Arial, sans-serif;
+  --font-reading: 'Literata', Georgia, serif;
+  --font-ui: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #2e2c28; --surface: #393630; --surface-muted: #403c36; --text: #f4f0e9; --text-2: #cbc5b8;
+    --muted: #a9a397; --border: #514c44; --border-strong: #6b655c; --primary: #7eb8ce; --primary-subtle: #254651;
+    --olive: #b0bd98; --olive-subtle: #3e4938; --burgundy: #d98c9a; --burgundy-subtle: #55343c; --umbra: #c6ab91;
+    --ink: #1c1a17; --paper: #4a453d; --on-primary: #1d2a2f;
+    --era-antiquity: #c6ab91; --era-medieval: #b0bd98; --era-earlymodern: #7eb8ce; --era-modern: #d98c9a;
+  }
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #2e2c28; --surface: #393630; --surface-muted: #403c36; --text: #f4f0e9; --text-2: #cbc5b8;
+  --muted: #a9a397; --border: #514c44; --border-strong: #6b655c; --primary: #7eb8ce; --primary-subtle: #254651;
+  --olive: #b0bd98; --olive-subtle: #3e4938; --burgundy: #d98c9a; --burgundy-subtle: #55343c; --umbra: #c6ab91;
+  --ink: #1c1a17; --paper: #4a453d; --on-primary: #1d2a2f;
+  --era-antiquity: #c6ab91; --era-medieval: #b0bd98; --era-earlymodern: #7eb8ce; --era-modern: #d98c9a;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--text); font-family: var(--font-ui); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 80px;
+}
+.sheet { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+h1 { font-family: var(--font-brand); font-size: clamp(30px, 5vw, 44px); line-height: 1.08; margin: 0; text-wrap: balance; }
+h1 em { font-weight: 400; color: var(--primary); }
+h2 { font-family: var(--font-heading); font-weight: 700; font-size: 22px; margin: 0; }
+h3 { font-family: var(--font-heading); font-weight: 700; font-size: 16px; margin: 0; }
+p { margin: 0; }
+.lede { font-family: var(--font-reading); font-size: 17px; color: var(--text-2); max-width: 62ch; }
+.intro { display: flex; flex-direction: column; gap: 12px; }
+.eyebrow { font-family: var(--font-heading); font-weight: 700; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--burgundy); }
+section { display: flex; flex-direction: column; gap: 20px; }
+.section-head { display: flex; flex-direction: column; gap: 6px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+.section-head p { color: var(--text-2); max-width: 68ch; }
+.note { font-size: 13.5px; color: var(--muted); }
+
+/* ---- Type section ---- */
+.type-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.panel { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.card { padding: 16px 20px 10px; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; }
+.mono-avatar { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font: 700 17px var(--font-brand);
+  color: var(--era-modern); background: color-mix(in srgb, var(--era-modern) 16%, var(--surface)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--era-modern) 45%, transparent); }
+.head { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+.name { font-family: var(--font-reading); font-weight: 600; font-size: 15.5px; }
+.handle { font-family: var(--font-heading); font-weight: 500; font-size: 14px; color: var(--muted); }
+.time { font-family: var(--font-ui); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.reply-to { font-size: 13px; color: var(--muted); }
+.reply-to span { color: var(--primary); }
+.body { font-family: var(--font-reading); font-size: 17px; line-height: 1.55; margin: 6px 0; }
+.tags { display: flex; gap: 12px; flex-wrap: wrap; font-family: var(--font-heading); font-weight: 600; font-size: 12.5px; color: var(--olive); }
+.actions { display: flex; gap: 18px; margin-top: 8px; font-size: 13px; color: var(--muted); }
+.mark { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--burgundy); color: var(--surface);
+  font: 700 11px var(--font-ui); margin-left: 4px; vertical-align: 2px; }
+.role-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.role-table th, .role-table td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--border); vertical-align: baseline; }
+.role-table th { font: 600 12px var(--font-ui); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.role-table tr:last-child td { border-bottom: 0; }
+.role-table .face { white-space: nowrap; color: var(--text-2); }
+.sample-brand { font-family: var(--font-brand); font-weight: 700; font-size: 18px; }
+.sample-reading { font-family: var(--font-reading); font-size: 15px; }
+.sample-heading { font-family: var(--font-heading); font-weight: 600; font-size: 15px; }
+.sample-ui { font-family: var(--font-ui); font-size: 14px; }
+.variants { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.variant { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.variant-label { display: flex; flex-direction: column; gap: 2px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+.variant-label strong { font: 700 15px var(--font-heading); }
+.variant-label span { font-size: 12.5px; color: var(--muted); }
+.v-nav { display: flex; flex-direction: column; gap: 4px; }
+.v-nav div { font-size: 16px; font-weight: 500; color: var(--text-2); }
+.v-nav div.active { color: var(--text); font-weight: 700; }
+.v-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.v-chip { border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px; font-size: 12.5px; font-weight: 500; color: var(--text-2); }
+.v-chip.on { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.v-head { display: flex; flex-wrap: wrap; gap: 5px; align-items: baseline; }
+.v-head .h { font-size: 13.5px; font-weight: 500; color: var(--muted); }
+.v-head .t { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.v-meta { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.v-follow { align-self: flex-start; background: var(--text); color: var(--bg); border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600; }
+.v-section { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.f-over { font-family: var(--font-heading); }
+.f-plex { font-family: var(--font-ui); }
+
+/* ---- Avatar section ---- */
+.style-row { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--border); }
+.style-row:last-of-type { border-bottom: 0; }
+.style-meta { display: flex; flex-direction: column; gap: 8px; }
+.style-letter { font: 700 13px var(--font-heading); letter-spacing: .08em; color: var(--burgundy); }
+.style-meta p { font-size: 14px; color: var(--text-2); }
+.verdict { font-size: 13px; display: flex; flex-direction: column; gap: 3px; }
+.verdict span::before { font-weight: 700; margin-right: 4px; }
+.verdict .pro::before { content: '+'; color: var(--olive); }
+.verdict .con::before { content: '−'; color: var(--burgundy); }
+.style-art { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.avatar-strip { display: flex; flex-wrap: wrap; gap: 14px 18px; }
+.avatar-cell { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 84px; }
+.avatar-cell small { font-size: 11.5px; color: var(--muted); text-align: center; line-height: 1.25; }
+.small-strip { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.small-strip .note { margin-right: 6px; }
+.feed-sample { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); max-width: 460px; }
+.feed-sample .name { font-size: 14.5px; }
+.av { display: block; border-radius: 50%; flex: none; }
+.recommend { border-left: 3px solid var(--primary); background: var(--surface); padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
+.recommend p { font-family: var(--font-reading); font-size: 16px; line-height: 1.6; color: var(--text-2); max-width: 70ch; }
+@media (max-width: 760px) {
+  .type-grid, .variants { grid-template-columns: minmax(0, 1fr); }
+  .style-row { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .avatar-cell { width: 72px; }
+  .role-table th, .role-table td { padding: 8px 10px; }
+}
+</style>
+
+<div class="sheet">
+  <header class="intro">
+    <p class="eyebrow">TLDRists · Studien für das Spec-Review</p>
+    <h1>Schriften und Gesichter, <em>zum Vergleichen.</em></h1>
+    <p class="lede">Zwei offene Entscheidungen, am echten UI gezeigt: Welche Schrift wo sitzt und ob Overpass und IBM Plex beide nötig sind. Dazu fünf Richtungen für die Avatare, jeweils an denselben sechs Personae.</p>
+  </header>
+
+  <section aria-labelledby="type-title">
+    <div class="section-head">
+      <h2 id="type-title">1 · Wo welche Schrift sitzt</h2>
+      <p>Die nummerierten Marken in der Nota zeigen die Rollen. Die Tabelle ordnet sie den vier Familien zu.</p>
+    </div>
+    <div class="type-grid">
+      <div class="panel">
+        <div class="card">
+          <div class="mono-avatar">FN</div>
+          <div>
+            <div class="head"><span class="name">Friedrich Nietzsche<span class="mark">1</span></span><span class="handle">@nietzsche<span class="mark">2</span></span><span class="time">· 25 Oct, 21:30<span class="mark">3</span></span></div>
+            <div class="reply-to">Replying to <span>@spinoza</span><span class="mark">3</span></div>
+            <p class="body">Spinoza, the one philosopher who turned his own serenity into a proof. I admire it, truly.<span class="mark">1</span></p>
+            <div class="tags"><span>§ Faith, Reason &amp; Existence<span class="mark">2</span></span></div>
+            <div class="actions"><span>💬︎ 2</span><span>Follow<span class="mark">3</span></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel" style="overflow-x:auto">
+        <table class="role-table">
+          <thead><tr><th>Schrift</th><th>Rolle</th><th>Muster</th></tr></thead>
+          <tbody>
+            <tr><td class="face">Playfair Display</td><td>Wortmarke, H1</td><td class="sample-brand">TLDR<em style="font-weight:400">ists</em></td></tr>
+            <tr><td class="face">Literata <span class="mark">1</span></td><td>Namen, Nota-Text</td><td class="sample-reading">Friedrich Nietzsche</td></tr>
+            <tr><td class="face">Overpass <span class="mark">2</span></td><td>Handles, Navigation, Cluster, H2–H6</td><td class="sample-heading">@nietzsche · Notae</td></tr>
+            <tr><td class="face">IBM Plex Sans <span class="mark">3</span></td><td>Zeit, Metadaten, Buttons, Filter</td><td class="sample-ui">25 Oct, 21:30 · Follow</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3 style="margin-top:8px">Dasselbe UI-Fragment in drei Varianten</h3>
+    <p class="note" style="margin-top:-12px">Achte auf die Zeile mit Handle und Zeit: Dort stehen 2 und 3 direkt nebeneinander. Links ist der heutige Stand.</p>
+    <div class="variants">
+      <div class="panel variant">
+        <div class="variant-label"><strong>Heute: Overpass + Plex</strong><span>4 Familien, 10 Schnitte</span></div>
+        <div class="v-nav f-over"><div class="active">Notae</div><div>Personae</div></div>
+        <div class="v-chips f-plex"><span class="v-chip on">Following only</span><span class="v-chip">Power, Freedom</span></div>
+        <div class="v-head"><span class="name">Hannah Arendt</span><span class="h f-over">@arendt</span><span class="t f-plex">· 25 Oct, 10:05</span></div>
+        <div class="v-section f-over">Documented connections</div>
+        <div class="v-meta f-plex">1906–1975 · Hanover, Königsberg, New York</div>
+        <span class="v-follow f-plex">Follow</span>
+      </div>
+      <div class="panel variant">
+        <div class="variant-label"><strong>Nur Overpass</strong><span>3 Familien, 8 Schnitte</span></div>
+        <div class="v-nav f-over"><div class="active">Notae</div><div>Personae</div></div>
+        <div class="v-chips f-over"><span class="v-chip on">Following only</span><span class="v-chip">Power, Freedom</span></div>
+        <div class="v-head"><span class="name">Hannah Arendt</span><span class="h f-over">@arendt</span><span class="t f-over">· 25 Oct, 10:05</span></div>
+        <div class="v-section f-over">Documented connections</div>
+        <div class="v-meta f-over">1906–1975 · Hanover, Königsberg, New York</div>
+        <span class="v-follow f-over">Follow</span>
+      </div>
+      <div class="panel variant">
+        <div class="variant-label"><strong>Nur IBM Plex</strong><span>3 Familien, 8 Schnitte</span></div>
+        <div class="v-nav f-plex"><div class="active">Notae</div><div>Personae</div></div>
+        <div class="v-chips f-plex"><span class="v-chip on">Following only</span><span class="v-chip">Power, Freedom</span></div>
+        <div class="v-head"><span class="name">Hannah Arendt</span><span class="h f-plex">@arendt</span><span class="t f-plex">· 25 Oct, 10:05</span></div>
+        <div class="v-section f-plex">Documented connections</div>
+        <div class="v-meta f-plex">1906–1975 · Hanover, Königsberg, New York</div>
+        <span class="v-follow f-plex">Follow</span>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="avatar-title">
+    <div class="section-head">
+      <h2 id="avatar-title">2 · Fünf Richtungen für die Avatare</h2>
+      <p>Alle fünf sind im Browser gezeichnet und erfinden kein Gesicht. Unterscheidbar werden die Personae durch Epochenfarbe, Kopfbedeckung, Haar und Bart. Jede Zeile zeigt Profilgröße, Feedgröße (40 px) und eine Feedzeile.</p>
+    </div>
+    <div id="styles"></div>
+    <div class="recommend">
+      <h3>Meine Einschätzung</h3>
+      <p>Low-Poly würde ich nicht nehmen. Facetten lesen sich als Tech- und Generative-Ästhetik der 2010er, genau das „AI-Futurism“, das der Brand-Guide ausschließt. Am stärksten finde ich D, den Scherenschnitt: Die Silhouette ist die Porträtform der Aufklärung, sie ist erkennbar stilisiert und deshalb ehrlich, und sie hält bei 40 px. Die Attribute aus E würde ich auf der Profilseite als zweites Zeichen ergänzen, nicht als Avatar.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+const PERSONAE = [
+  { slug: 'augustine', name: 'Augustinus', era: 'antiquity', mono: 'Au', nose: 0, overlays: ['augustineHair', 'shortBeard'], emblem: 'heart', emblemNote: 'Flammendes Herz' },
+  { slug: 'hypatia', name: 'Hypatia', era: 'antiquity', mono: 'Hy', nose: -1, overlays: ['bun', 'hypatiaHair'], emblem: 'astrolabe', emblemNote: 'Astrolab' },
+  { slug: 'confucius', name: 'Konfuzius', era: 'antiquity', mono: '孔', nose: 0, overlays: ['guan', 'longBeard'], emblem: 'slips', emblemNote: 'Bambusstreifen' },
+  { slug: 'ibnrushd', name: 'Ibn Rushd', era: 'medieval', mono: 'IR', nose: 1, overlays: ['turban', 'fullBeard'], emblem: 'scales', emblemNote: 'Waage des Qadi' },
+  { slug: 'nietzsche', name: 'Nietzsche', era: 'modern', mono: 'FN', nose: 0, overlays: ['sweptHair', 'moustache'], emblem: 'hammer', emblemNote: 'Hammer' },
+  { slug: 'arendt', name: 'Arendt', era: 'modern', mono: 'HA', nose: 0, overlays: ['bob'], emblem: 'table', emblemNote: 'Tisch der Welt' },
+]
+
+const OVERLAY_PATHS = {
+  augustineHair: 'M32 44C27 30 37 14 56 14C67 14 74 21 75 30C70 26 62 22 54 23C44 24 37 32 36 44Z',
+  shortBeard: 'M61 58C69 58 75 60 74.5 64C73.5 71 68 74 61 73C59 68 59 62 61 58Z',
+  bun: 'M20 38a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z',
+  hypatiaHair: 'M30 46C26 30 38 15 57 15C67 15 73 21 74 29C68 24 60 22 52 23C42 25 35 33 34 46Z',
+  guan: 'M45 21L46 5L64 5L66 19Z M36 9.5h37v3h-37Z',
+  longBeard: 'M62 58C70 58 75 61 74 66C73 80 67 92 58 97C58 85 57 72 60 63Z',
+  turban: 'M27 46C20 30 29 8 54 7C73 6 82 19 78 35C71 31 61 30 51 31C40 32 33 38 32 47Z',
+  fullBeard: 'M60 57C70 57 76 60 75 66C75 75 69 82 60 82C55 79 54 71 57 64Z',
+  sweptHair: 'M30 48C22 28 38 9 59 10C70 11 76 18 75 27L71 25C61 18 44 20 37 33C35 38 34 43 34 48Z',
+  moustache: 'M69 50C76 50 80 53 79.5 58C76 56 72 56 68 56Z',
+  bob: 'M28 60C20 42 27 13 56 12C71 12 78 22 76 33C71 27 64 24 57 24C47 26 40 36 41 51C40 57 35 61 28 60Z',
+}
+
+function basePath(noseOffset) {
+  const n = noseOffset
+  return `M12 100C14 84 27 78 42 75C44 72 45 69 45 66C36 62 31 53 31 43C31 27 43 17 57 17C67 17 73 24 74 33C74 36 75 38 76 40L${77 + n} 49C${76 + n} 51 74.5 51 73.5 51L74.5 54L72.5 56L74 58.5C74 63 70 66 65 66C63 68 62 70 62 72C70 75 84 78 90 84L93 100Z`
+}
+
+const EMBLEM_PATHS = {
+  heart: 'M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.4-7 10-7 10M12 6c0-1.5.8-2.7 2-3.5M9.5 5.5C9 4.3 9.2 3 10 2',
+  astrolabe: 'M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17M12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9M4 16l16-8M12 3.5V2',
+  slips: 'M6 4v16M9.5 4v16M13 4v16M16.5 4v16M4.5 8h14M4.5 16h14',
+  scales: 'M12 3v17M7 20h10M5 7h14M5 7l-2.5 6h5zM19 7l-2.5 6h5zM2.5 13a2.5 1.6 0 0 0 5 0M16.5 13a2.5 1.6 0 0 0 5 0',
+  hammer: 'M4 7.5 9.5 3l3 3.2-5.6 4.5zM9.7 8.3 20 19.5',
+  table: 'M3 9h18M5 9v10M19 9v10M7 9l1.5-3h7L17 9',
+}
+
+const SVG_NAMESPACE = 'http://www.w3.org/2000/svg'
+let uniqueCounter = 0
+
+function createRandom(seedText) {
+  let seed = 2166136261
+  for (const character of seedText) seed = Math.imul(seed ^ character.charCodeAt(0), 16777619)
+  return function nextRandom() {
+    seed = Math.imul(seed ^ (seed >>> 15), 2246822507)
+    seed = Math.imul(seed ^ (seed >>> 13), 3266489909)
+    seed ^= seed >>> 16
+    return (seed >>> 0) / 4294967296
+  }
+}
+
+function svgElement(tagName, attributes = {}) {
+  const element = document.createElementNS(SVG_NAMESPACE, tagName)
+  for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, String(value))
+  return element
+}
+
+function createAvatarFrame(persona, size) {
+  const svg = svgElement('svg', { viewBox: '0 0 100 100', width: size, height: size, class: 'av', role: 'img', 'aria-label': persona.name })
+  svg.style.setProperty('--tone', `var(--era-${persona.era})`)
+  const clipId = `circle-${uniqueCounter++}`
+  const defs = svgElement('defs')
+  const circleClip = svgElement('clipPath', { id: clipId })
+  circleClip.append(svgElement('circle', { cx: 50, cy: 50, r: 50 }))
+  defs.append(circleClip)
+  svg.append(defs)
+  const group = svgElement('g', { 'clip-path': `url(#${clipId})` })
+  svg.append(group)
+  return { svg, defs, group }
+}
+
+function addSilhouetteClip(defs, persona, includeBase, includeOverlays) {
+  const clipId = `sil-${uniqueCounter++}`
+  const clip = svgElement('clipPath', { id: clipId })
+  if (includeBase) clip.append(svgElement('path', { d: basePath(persona.nose) }))
+  if (includeOverlays) for (const overlayName of persona.overlays) clip.append(svgElement('path', { d: OVERLAY_PATHS[overlayName] }))
+  defs.append(clip)
+  return clipId
+}
+
+function mixStyle(tonePercent, other) {
+  return `fill:color-mix(in srgb, var(--tone) ${Math.round(tonePercent)}%, ${other})`
+}
+
+function drawMonogram(persona, size) {
+  const { svg, group } = createAvatarFrame(persona, size)
+  group.append(svgElement('rect', { width: 100, height: 100, style: mixStyle(16, 'var(--surface)') }))
+  group.append(svgElement('circle', { cx: 50, cy: 50, r: 48.5, fill: 'none', style: 'stroke:color-mix(in srgb, var(--tone) 45%, transparent)', 'stroke-width': 3 }))
+  const label = svgElement('text', { x: 50, y: 50, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: 'fill:var(--tone)',
+    'font-family': /[㐀-鿿]/.test(persona.mono) ? "'Noto Serif SC', 'Songti SC', serif" : "'Playfair Display', Georgia, serif",
+    'font-weight': 700, 'font-size': /[㐀-鿿]/.test(persona.mono) ? 46 : 38 })
+  label.textContent = persona.mono
+  group.append(label)
+  return svg
+}
+
+function appendLowPolyField(group, random, clipId, lightness, darkness) {
+  const cellSize = 8
+  const points = []
+  for (let row = -1; row <= 14; row++) {
+    points.push([])
+    for (let column = -1; column <= 14; column++) {
+      points[row + 1].push([column * cellSize + (random() - 0.5) * cellSize * 0.85, row * cellSize + (random() - 0.5) * cellSize * 0.85])
+    }
+  }
+  const field = svgElement('g', { 'clip-path': `url(#${clipId})` })
+  for (let row = 0; row < points.length - 1; row++) {
+    for (let column = 0; column < points[row].length - 1; column++) {
+      const topLeft = points[row][column], topRight = points[row][column + 1]
+      const bottomLeft = points[row + 1][column], bottomRight = points[row + 1][column + 1]
+      for (const triangle of [[topLeft, topRight, bottomLeft], [topRight, bottomRight, bottomLeft]]) {
+        const centroidX = (triangle[0][0] + triangle[1][0] + triangle[2][0]) / 3
+        const centroidY = (triangle[0][1] + triangle[1][1] + triangle[2][1]) / 3
+        const light = Math.max(0, 1 - Math.hypot(centroidX - 82, centroidY - 18) / 110)
+        const tone = lightness - light * (lightness - darkness) + (random() - 0.5) * 12
+        field.append(svgElement('polygon', { points: triangle.map((point) => point.join(',')).join(' '), style: mixStyle(Math.min(100, Math.max(0, tone)), 'var(--ink)') }))
+      }
+    }
+  }
+  group.append(field)
+}
+
+function drawLowPoly(persona, size) {
+  const { svg, defs, group } = createAvatarFrame(persona, size)
+  const random = createRandom(persona.slug)
+  group.append(svgElement('rect', { width: 100, height: 100, style: mixStyle(14, 'var(--surface)') }))
+  appendLowPolyField(group, random, addSilhouetteClip(defs, persona, true, true), 95, 45)
+  appendLowPolyField(group, random, addSilhouetteClip(defs, persona, false, true), 45, 15)
+  return svg
+}
+
+function drawEngraving(persona, size) {
+  const { svg, defs, group } = createAvatarFrame(persona, size)
+  const lineSpacing = size < 60 ? 5 : 2.8
+  const hatchId = `hatch-${uniqueCounter++}`, crossId = `cross-${uniqueCounter++}`, maskId = `shade-${uniqueCounter++}`, gradientId = `grad-${uniqueCounter++}`
+  const hatch = svgElement('pattern', { id: hatchId, width: 100, height: lineSpacing, patternUnits: 'userSpaceOnUse' })
+  hatch.append(svgElement('line', { x1: 0, y1: lineSpacing / 2, x2: 100, y2: lineSpacing / 2, style: 'stroke:var(--tone)', 'stroke-width': size < 60 ? 1.8 : 0.9 }))
+  const cross = svgElement('pattern', { id: crossId, width: lineSpacing, height: lineSpacing, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' })
+  cross.append(svgElement('line', { x1: lineSpacing / 2, y1: 0, x2: lineSpacing / 2, y2: lineSpacing, style: 'stroke:var(--tone)', 'stroke-width': size < 60 ? 1.6 : 0.8 }))
+  const gradient = svgElement('linearGradient', { id: gradientId, x1: 0, y1: 0, x2: 1, y2: 0.4 })
+  gradient.append(svgElement('stop', { offset: 0.25, 'stop-color': '#fff' }), svgElement('stop', { offset: 0.7, 'stop-color': '#000' }))
+  const mask = svgElement('mask', { id: maskId })
+  mask.append(svgElement('rect', { width: 100, height: 100, fill: `url(#${gradientId})` }))
+  defs.append(hatch, cross, gradient, mask)
+  group.append(svgElement('rect', { width: 100, height: 100, style: 'fill:var(--paper)' }))
+  const silhouetteClip = addSilhouetteClip(defs, persona, true, true)
+  const overlayClip = addSilhouetteClip(defs, persona, false, true)
+  group.append(svgElement('rect', { width: 100, height: 100, fill: `url(#${hatchId})`, 'clip-path': `url(#${silhouetteClip})` }))
+  const shaded = svgElement('g', { mask: `url(#${maskId})` })
+  shaded.append(svgElement('rect', { width: 100, height: 100, fill: `url(#${crossId})`, 'clip-path': `url(#${silhouetteClip})` }))
+  group.append(shaded)
+  group.append(svgElement('rect', { width: 100, height: 100, fill: `url(#${crossId})`, 'clip-path': `url(#${overlayClip})` }))
+  return svg
+}
+
+function drawSilhouette(persona, size) {
+  const { svg, group } = createAvatarFrame(persona, size)
+  group.append(svgElement('rect', { width: 100, height: 100, style: mixStyle(18, 'var(--paper)') }))
+  group.append(svgElement('ellipse', { cx: 50, cy: 50, rx: 44, ry: 46, fill: 'none', style: 'stroke:color-mix(in srgb, var(--tone) 55%, transparent)', 'stroke-width': size < 60 ? 0 : 1.2 }))
+  const figure = svgElement('g', { style: mixStyle(62, 'var(--ink)') })
+  figure.append(svgElement('path', { d: basePath(persona.nose) }))
+  for (const overlayName of persona.overlays) figure.append(svgElement('path', { d: OVERLAY_PATHS[overlayName] }))
+  group.append(figure)
+  return svg
+}
+
+function drawEmblem(persona, size) {
+  const { svg, group } = createAvatarFrame(persona, size)
+  group.append(svgElement('rect', { width: 100, height: 100, style: mixStyle(16, 'var(--surface)') }))
+  group.append(svgElement('circle', { cx: 50, cy: 50, r: 48.5, fill: 'none', style: 'stroke:color-mix(in srgb, var(--tone) 45%, transparent)', 'stroke-width': 3 }))
+  const icon = svgElement('g', { transform: 'translate(20 20) scale(2.5)', fill: 'none', style: 'stroke:var(--tone)', 'stroke-width': size < 60 ? 1.9 : 1.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })
+  icon.append(svgElement('path', { d: EMBLEM_PATHS[persona.emblem] }))
+  group.append(icon)
+  return svg
+}
+
+const STYLES = [
+  { letter: 'A', title: 'Monogramm (heute)', draw: drawMonogram, text: 'Initialen in Playfair, Ring und Grund in Epochenfarbe.',
+    pros: ['Ruhig, sofort lesbar', 'Null Erfindung'], cons: ['Wirkt wie ein Platzhalter', 'Kein „Gesicht“ im Feed'] },
+  { letter: 'B', title: 'Low-Poly-Büste', draw: drawLowPoly, text: 'Facettiertes Profil, Licht von rechts oben, Haar dunkler.',
+    pros: ['Wirkt wie ein Gesicht', 'Generierbar, konsistent'], cons: ['Tech-Ästhetik, gegen den Brand-Guide', 'Unruhig bei 40 px'] },
+  { letter: 'C', title: 'Kupferstich-Schraffur', draw: drawEngraving, text: 'Linienschraffur mit Kreuzschraffur im Schatten.',
+    pros: ['Literarisch, zeitlos', 'Passt zu Literata'], cons: ['Klein nur Streifen', 'Kippt Richtung Antiquariat'] },
+  { letter: 'D', title: 'Scherenschnitt', draw: drawSilhouette, text: 'Profil-Silhouette der Aufklärung, farbiges Papier, feiner Ovalrahmen.',
+    pros: ['Hält bei 40 px', 'Erkennbar stilisiert, also ehrlich'], cons: ['Silhouetten ähneln sich', 'Braucht gute Kopfbedeckungen'] },
+  { letter: 'E', title: 'Attribut', draw: drawEmblem, text: 'Ikonografisches Attribut wie bei Heiligen: Gegenstand statt Gesicht.',
+    pros: ['Witzig, gelehrt, kein Gesicht nötig', 'Erzählt etwas über die Person'], cons: ['Rätselhaft ohne Erklärung', 'Fühlt sich weniger nach Person an'] },
+]
+
+function buildStyleRow(style) {
+  const row = document.createElement('article')
+  row.className = 'style-row'
+  const meta = document.createElement('div')
+  meta.className = 'style-meta'
+  const letter = document.createElement('span')
+  letter.className = 'style-letter'
+  letter.textContent = `RICHTUNG ${style.letter}`
+  const title = document.createElement('h3')
+  title.textContent = style.title
+  const description = document.createElement('p')
+  description.textContent = style.text
+  const verdict = document.createElement('div')
+  verdict.className = 'verdict'
+  for (const pro of style.pros) { const line = document.createElement('span'); line.className = 'pro'; line.textContent = pro; verdict.append(line) }
+  for (const con of style.cons) { const line = document.createElement('span'); line.className = 'con'; line.textContent = con; verdict.append(line) }
+  meta.append(letter, title, description, verdict)
+
+  const art = document.createElement('div')
+  art.className = 'style-art'
+  const largeStrip = document.createElement('div')
+  largeStrip.className = 'avatar-strip'
+  for (const persona of PERSONAE) {
+    const cell = document.createElement('div')
+    cell.className = 'avatar-cell'
+    const caption = document.createElement('small')
+    caption.textContent = style.letter === 'E' ? `${persona.name}: ${persona.emblemNote}` : persona.name
+    cell.append(style.draw(persona, 72), caption)
+    largeStrip.append(cell)
+  }
+  const smallStrip = document.createElement('div')
+  smallStrip.className = 'small-strip'
+  const smallLabel = document.createElement('span')
+  smallLabel.className = 'note'
+  smallLabel.textContent = 'Feedgröße'
+  smallStrip.append(smallLabel, ...PERSONAE.map((persona) => style.draw(persona, 40)))
+  const feedSample = document.createElement('div')
+  feedSample.className = 'feed-sample'
+  const sampleText = document.createElement('div')
+  const sampleName = document.createElement('span')
+  sampleName.className = 'name'
+  sampleName.textContent = 'Ibn Rushd (Averroes) '
+  const sampleHandle = document.createElement('span')
+  sampleHandle.className = 'handle'
+  sampleHandle.textContent = '@ibnrushd · 23 Oct'
+  sampleText.append(sampleName, sampleHandle)
+  feedSample.append(style.draw(PERSONAE[3], 44), sampleText)
+  art.append(largeStrip, smallStrip, feedSample)
+  row.append(meta, art)
+  return row
+}
+
+document.getElementById('styles').append(...STYLES.map(buildStyleRow))
+</script>

@@ -1,0 +1,30 @@
+{
+  "description": "Frozen records of how the design was found. Files are kept byte for byte; `pnpm --dir website design check` fails when one changes.",
+  "files": {
+    "brand-spec-2026-10.md": {
+      "sha256": "ebc04ac3381e14d5792eaeb90b9b1e87396971ac461a93291591ea137e71816e",
+      "source": "Original brand and visual design brief, October 2026.",
+      "archivedAt": "2026-12-15"
+    },
+    "product-spec-2026-10.md": {
+      "sha256": "6a0bdd0915cd81d0977bdf0c24c1f749471c8da07b5f21974369c5eb24f23887",
+      "source": "Original product brief for the full-experience prototype, October 2026.",
+      "archivedAt": "2026-12-15"
+    },
+    "studies-1-type-and-avatars.html": {
+      "sha256": "f6d0b2c9889ce58cfa5e5d5fe829bc808964e2914a9a7f3381af3fca55da5123",
+      "source": "Design study, round 1: type roles and avatar directions (claude.ai artifact).",
+      "archivedAt": "2026-12-15"
+    },
+    "studies-2-overpass-and-silhouettes.html": {
+      "sha256": "46dfceae39f999ebd6b564dda238fe7b631af8f126279ff8da78038d23e86dd7",
+      "source": "Design study, round 2: Overpass metrics and scherenschnitt silhouettes (claude.ai artifact).",
+      "archivedAt": "2026-12-15"
+    },
+    "prototype-v2.html": {
+      "sha256": "50bc1c33dd34bc47c051e52c2834c90d7d97c9c4ec488dd4a13a62ac1f00062b",
+      "source": "Clickable prototype, version 2 (claude.ai artifact). The Astro site was ported from it.",
+      "archivedAt": "2026-12-15"
+    }
+  }
+}
