@@ -11,7 +11,6 @@ fail() {
 
 assert_accepts() {
   local identity="$1"
-  local output
   if ! output="$(bash "$checker" "$identity" 2>&1)"; then
     fail "$identity was rejected: $output"
   fi
@@ -19,7 +18,6 @@ assert_accepts() {
 
 assert_rejects() {
   local identity="$1"
-  local output
   if output="$(bash "$checker" "$identity" 2>&1)"; then
     fail "$identity was accepted"
   fi

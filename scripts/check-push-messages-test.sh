@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Inside a git hook, git exports the hooked repository's index and directory.
+# The fixture repository must not inherit them, or its `git add` writes into
+# the real index and breaks the commit that triggered the hook.
+unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE GIT_OBJECT_DIRECTORY \
+  GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_PREFIX
+
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 scanner="$script_dir/check-push-messages.sh"
 tmp_dir="$(mktemp -d)"
@@ -11,6 +17,8 @@ fail() {
   exit 1
 }
 
+# The fixture repository is built without hooks, which is exactly the history a
+# `--no-verify` commit or a rebase produces.
 repo="$tmp_dir/repo"
 git init -q "$repo"
 cd "$repo"
@@ -39,6 +47,8 @@ if [[ "$output" != *"automated-attribution"* ]]; then
   fail "the scanner did not name the policy: $output"
 fi
 
+# git hands the pre-push hook `<local ref> <local sha> <remote ref> <remote sha>`
+# on stdin; the scanner reads that shape rather than guessing a range.
 if printf 'refs/heads/main %s refs/heads/main %s\n' "$(git rev-parse HEAD)" "$clean_head" | bash "$scanner" >/dev/null 2>&1; then
   fail "the stdin range accepted a session link"
 fi
@@ -46,8 +56,11 @@ if ! printf 'refs/heads/main %s refs/heads/main %s\n' "$clean_head" "$clean_head
   fail "the stdin range rejected an empty push"
 fi
 
+# An agent identity in the author header makes the same claim the forbidden
+# trailers make, so the push gate refuses it as well.
 commit $'feat: add the third fact\n\nExplain the change.' three
 agent_parent="$(git rev-parse HEAD~1)"
+# --amend keeps the recorded author, so the identity is restated explicitly.
 git commit -q --amend --no-verify --no-edit --author='Amp <amp@ampcode.com>'
 if output="$(bash "$scanner" "$agent_parent..HEAD" 2>&1)"; then
   fail "an agent author was accepted"

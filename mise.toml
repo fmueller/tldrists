@@ -1,29 +1,70 @@
-# Pinned developer tools and the local quality gate.
+# Pinned developer and CI toolchain, and the task runner for the monorepo.
 #
-# `mise run setup` installs the locked tools, syncs the generator environment,
-# and installs the opt-in Lefthook hooks. CI remains authoritative.
+# `mise run setup` is the single entry point for a working checkout: it installs
+# the pinned tools, the locked dependencies of both workspaces and the local git
+# hooks. The hooks are opt-in, so a fresh clone has none until setup runs.
+# Mise orchestrates both stacks (pnpm for website/, uv for generator/); see
+# docs/adr/0002-mise-orchestrates-the-monorepo.md.
 
 [tools]
-uv = "0.12.17"
+node = "24"
+pnpm = "10.34.7"
+uv = "0.13.15"
 lefthook = "2.1.14"
+go = "1.26"
+# Taskrail tracks specs and tasks in specs/ and planning/ (docs/adr/0003).
+"go:github.com/tessariq/taskrail/cmd/taskrail" = "0.4.0"
 
 [tasks.setup]
-description = "Install the toolchain, sync dependencies, and install git hooks"
+description = "Install the toolchain, dependencies and git hooks"
 run = [
-  "mise install --locked --yes",
+  "mise install",
+  "pnpm --dir website install --frozen-lockfile",
   "uv sync --directory generator --locked --dev",
   "git config --local core.hooksPath \"$(git rev-parse --path-format=absolute --git-common-dir)/hooks\"",
+  # Commits are unsigned: cloud sessions sign with a key GitHub cannot match
+  # to the author's account and mark as "Unverified".
+  "git config --local commit.gpgsign false",
   "lefthook install --force",
 ]
 
-[tasks.check]
-description = "Run the local quality gate"
+[tasks."check:generator"]
+description = "Lint, type-check and test the Python generator"
+dir = "generator"
 run = [
-  "uv run --directory generator ruff check",
-  "uv run --directory generator ruff format --check",
-  "uv run --directory generator mypy",
-  "uv run --directory generator pytest -v",
+  "uv run ruff check",
+  "uv run ruff format --check",
+  "uv run mypy",
+  "uv run pytest -q",
+]
+
+[tasks."check:content"]
+description = "Validate content/ against the generator's models"
+dir = "generator"
+run = "uv run tldrists-gen content validate ../content"
+
+[tasks."check:website"]
+description = "Type-check, lint, test and build the website"
+dir = "website"
+run = "pnpm check"
+
+[tasks."check:guards"]
+description = "Run the commit guard suites and the Taskrail ledger check"
+run = [
   "bash scripts/check-commit-msg-test.sh",
   "bash scripts/check-push-messages-test.sh",
   "bash scripts/check-author-test.sh",
+  "bash scripts/changelog-release-notes-test.sh",
+  "taskrail validate",
+  # Every active-spec area needs a linked task.
+  "taskrail coverage --min 100",
 ]
+
+[tasks.check]
+description = "Run the local gate that mirrors CI (without e2e)"
+depends = ["check:generator", "check:content", "check:website", "check:guards"]
+
+[tasks."check:e2e"]
+description = "Build the website and run the Playwright journeys"
+dir = "website"
+run = "pnpm test:e2e"

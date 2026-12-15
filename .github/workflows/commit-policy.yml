@@ -1,0 +1,97 @@
+name: Commit policy
+
+# Server-side mirror of the pre-push attribution and author-identity guard. The
+# local hooks are opt-in and skipped by --no-verify, so this is the gate that
+# actually holds. Deliberately no path filters: a doc-only push carries commits
+# too.
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: commit-policy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  commits:
+    name: Attribution and author identity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The range endpoints must be present locally for git rev-list.
+          fetch-depth: 0
+
+      # Event values arrive through env rather than inline ${{ }} interpolation,
+      # so nothing from the event payload is spliced into the script text.
+      - name: Check the pushed or proposed commits
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_AFTER: ${{ github.sha }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            range="$PR_BASE..$PR_HEAD"
+          elif [ -z "$PUSH_BEFORE" ] || [ "$PUSH_BEFORE" = "0000000000000000000000000000000000000000" ] \
+            || ! git cat-file -e "$PUSH_BEFORE^{commit}" 2>/dev/null; then
+            range="$PUSH_AFTER"
+          else
+            range="$PUSH_BEFORE..$PUSH_AFTER"
+          fi
+          echo "checking $range"
+          bash scripts/check-push-messages.sh "$range"
+
+  subjects:
+    name: Conventional Commit messages
+    # Dependabot writes release notes into its bodies, which the 72-column
+    # rule would reject; its subjects already follow Conventional Commits.
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Check every proposed message
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          status=0
+          message_file="$(mktemp)"
+          for commit in $(git rev-list --no-merges "$PR_BASE..$PR_HEAD"); do
+            git log -1 --format='%B' "$commit" >"$message_file"
+            if ! bash scripts/check-commit-msg.sh "$message_file"; then
+              git log -1 --format='  in %h %s' "$commit" >&2
+              status=1
+            fi
+          done
+          exit "$status"
+
+  guards:
+    name: Guard script suites
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The commit hooks are local and opt-in, so their own suites run here.
+      - run: bash scripts/check-commit-msg-test.sh
+      - run: bash scripts/check-push-messages-test.sh
+      - run: bash scripts/check-author-test.sh
+      - run: bash scripts/changelog-release-notes-test.sh

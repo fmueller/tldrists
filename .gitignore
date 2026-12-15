@@ -1,12 +1,12 @@
-# Hugo build output
-website/public/
-website/_vendor/
+# Website
+node_modules/
+website/dist/
+website/.astro/
+website/test-results/
+website/playwright-report/
 
-# Amp orb portals
-.amp/portals/*
-
-# Hugo cache
-.hugo_build.lock
+# Evaluation runs (copy reports that decisions rest on to docs/reviews/)
+eval-runs/
 
 .idea/
 
@@ -206,3 +206,6 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# Taskrail verification and manual-test artifacts
+planning/artifacts/

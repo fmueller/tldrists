@@ -1,5 +1,19 @@
 #!/usr/bin/env bash
-# Refuse to push commits carrying automated attribution or agent identities.
+# Refuse to push commits that carry agent attribution, in the message or in the
+# author header.
+#
+# The commit-msg hook is the first gate, but it is skipped by `--no-verify`, by
+# a rebase, and by an amend that reuses a message. This is the last gate before
+# history leaves the machine, so a trailer that slipped in locally is caught
+# while rewriting it is still cheap.
+#
+# Only the attribution policy and the author identity are applied here,
+# deliberately: the remaining message rules describe how a message is written
+# and would fail a push that merely carries older history forward, which is not
+# what this guard is for.
+#
+# Ranges come from git's pre-push protocol on stdin when git supplies it, from
+# an explicit argument otherwise, and from the tracked upstream as the fallback.
 set -euo pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -32,6 +46,8 @@ collect_ranges() {
 ranges="$(collect_ranges "$@")"
 [ -z "$ranges" ] && exit 0
 
+# A push with no upstream would otherwise scan the whole history; the bound
+# keeps the guard fast and still covers every realistic local branch.
 commits="$(printf '%s\n' "$ranges" | while read -r range; do
   [ -z "$range" ] && continue
   git rev-list --max-count=200 "$range"

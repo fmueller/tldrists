@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Enforce Conventional Commit subjects, descriptive bodies, and the repository's
+# Enforce Conventional Commit subjects, descriptive bodies and the repository's
 # no-automated-attribution policy.
 set -euo pipefail
 
@@ -53,6 +53,8 @@ if [[ "$require_body" == true ]]; then
   fi
 fi
 
+# The attribution policy lives in one script, so the pre-push scan refuses
+# exactly what this hook refuses.
 if ! bash "$(dirname "${BASH_SOURCE[0]}")/check-attribution.sh" "$msg_file"; then
   echo "check-commit-msg: remove automated-attribution lines" >&2
   exit 1
