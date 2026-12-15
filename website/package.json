@@ -20,7 +20,8 @@
     "tokens": "tsx tools/design/tokens-css.ts",
     "design": "tsx tools/design/cli.ts",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm build && pnpm budget",
-    "budget": "tsx tools/budget.ts"
+    "budget": "tsx tools/budget.ts",
+    "build:preview": "pnpm build && tsx tools/preview.ts"
   },
   "dependencies": {
     "astro": "7.4.14"

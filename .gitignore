@@ -1,6 +1,7 @@
 # Website
 node_modules/
 website/dist/
+website/dist-preview/
 website/.astro/
 website/test-results/
 website/playwright-report/
