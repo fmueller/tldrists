@@ -1,0 +1,19 @@
+---
+import type { Language, Salon } from '../../../content/schema'
+import { getSite, languagePaths } from '../../../site'
+import View from '../../../views/SalonView.astro'
+
+export function getStaticPaths() {
+  const { library } = getSite()
+  return languagePaths(() =>
+    library.salons.map((salon) => ({
+      params: { id: salon.id },
+      props: { salon },
+    })),
+  )
+}
+
+const { language, salon } = Astro.props as { language: Language; salon: Salon }
+---
+
+<View language={language} salon={salon} />

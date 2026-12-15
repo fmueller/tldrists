@@ -1,0 +1,92 @@
+---
+import type { Language, Nota } from '../content/schema'
+import { getUi } from '../i18n/ui'
+import {
+  displayedNota,
+  findAncestors,
+  findDescendants,
+  findQuotesOf,
+  findRepostsOf,
+} from '../domain/library'
+import { excerpt, localize } from '../domain/format'
+import { routes } from '../domain/routes'
+import { getSite } from '../site'
+import MiniPersona from '../components/MiniPersona.astro'
+import NotaCard from '../components/NotaCard.astro'
+import PageHeader from '../components/PageHeader.astro'
+import Layout from '../layouts/Layout.astro'
+
+interface Props {
+  language: Language
+  nota: Nota
+}
+
+const { language, nota } = Astro.props
+const ui = getUi(language)
+const { library } = getSite()
+const shown = displayedNota(library, nota) ?? nota
+const author = library.personaBySlug.get(shown.author)
+const ancestors = findAncestors(library, shown)
+const descendants = findDescendants(library, shown.id)
+const quotes = findQuotesOf(library, shown.id)
+const reposts = findRepostsOf(library, shown.id)
+const reposters = reposts
+  .map((repost) => library.personaBySlug.get(repost.author))
+  .filter((persona) => persona !== undefined)
+const title = author
+  ? `${author.name[language]}: ${excerpt(localize(shown.text, language).value, 60)}`
+  : ui.notaTitle
+---
+
+<Layout
+  language={language}
+  title={title}
+  description={excerpt(localize(shown.text, language).value, 160)}
+  active="feed"
+>
+  <PageHeader
+    title={ui.notaTitle}
+    language={language}
+    backHref={routes.feed(language)}
+    withFictionStrip
+  />
+  {ancestors.map((ancestor) => (
+    <NotaCard entry={ancestor} language={language} variant="ancestor" />
+  ))}
+  <NotaCard entry={shown} language={language} variant="focal" />
+  <h2 class="section-heading">{ui.repliesHeading}</h2>
+  {descendants.length === 0 ? (
+    <div class="empty-state is-compact">
+      <p>{ui.noReplies}</p>
+    </div>
+  ) : (
+    descendants.map((entry) => (
+      <NotaCard
+        entry={entry.nota}
+        language={language}
+        variant="reply"
+        depth={Math.min(entry.depth, 2)}
+      />
+    ))
+  )}
+  {(quotes.length > 0 || reposts.length > 0) && (
+    <>
+      <h2 class="section-heading" id="echo-section" tabindex="-1">
+        {ui.echoHeading}
+      </h2>
+      {quotes.map((quote) => (
+        <NotaCard entry={quote} language={language} />
+      ))}
+      {reposters.length > 0 && (
+        <div class="list-block">
+          <h3 class="overline">{ui.repostedByLabel}</h3>
+          <ul class="mini-persona-list">
+            {reposters.map((persona) => (
+              <MiniPersona persona={persona} language={language} />
+            ))}
+          </ul>
+        </div>
+      )}
+    </>
+  )}
+</Layout>

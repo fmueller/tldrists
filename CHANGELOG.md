@@ -26,6 +26,14 @@ release workflow refuses to publish otherwise.
   circles, a salon, documented connections and editorial picks for the
   home page. Both the generator and the website validate every file and
   reference.
+- Astro website in English and German: home page, feed with filters kept
+  in the URL, Nota threads, Persona directory with the time strip,
+  profiles with works and historical context, themes, salons, Contempla,
+  saved items and an about page. Silhouettes are cut at build time and
+  coloured by a logarithmic time scale.
+- Follows, bookmarks and appearance stay in the browser, survive corrupt
+  stored data and apply before the first paint.
+- Copying a Nota copies a citation labelled as fiction with its permalink.
 
 ### Changed
 

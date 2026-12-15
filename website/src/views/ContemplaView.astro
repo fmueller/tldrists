@@ -1,0 +1,171 @@
+---
+import type { Language, Nota } from '../content/schema'
+import { getUi } from '../i18n/ui'
+import { contemplaSequence } from '../domain/library'
+import {
+  formatLifespan,
+  localize,
+  paragraphs,
+  themeHashtag,
+} from '../domain/format'
+import { routes } from '../domain/routes'
+import { getSite, personaTone } from '../site'
+import Avatar from '../components/Avatar.astro'
+import Icon from '../components/Icon.astro'
+import Layout from '../layouts/Layout.astro'
+
+interface Props {
+  language: Language
+  nota: Nota
+}
+
+const { language, nota } = Astro.props
+const ui = getUi(language)
+const site = getSite()
+const { library } = site
+const sequence = contemplaSequence(library)
+const index = Math.max(
+  0,
+  sequence.findIndex((candidate) => candidate.id === nota.id),
+)
+const total = sequence.length
+const previous = sequence[(index - 1 + total) % total] ?? nota
+const next = sequence[(index + 1) % total] ?? nota
+const author = library.personaBySlug.get(nota.author)
+const localized = localize(nota.text, language)
+const targetId =
+  nota.type === 'reply'
+    ? nota.parent
+    : nota.type === 'quote'
+      ? nota.ref
+      : undefined
+const target = targetId ? library.notaById.get(targetId) : undefined
+const targetAuthor = target
+  ? library.personaBySlug.get(target.author)
+  : undefined
+const themes = nota.themes
+  .map((id) => library.themeById.get(id))
+  .filter((theme) => theme !== undefined)
+const sequencePaths = sequence.map((entry) =>
+  routes.contemplaNota(language, entry.id),
+)
+---
+
+<Layout
+  language={language}
+  title={
+    author
+      ? `${ui.contemplaTitle}: ${author.name[language]}`
+      : ui.contemplaTitle
+  }
+  active="contempla"
+  contempla
+>
+  {author && (
+    <div class="contempla" style={`--tone:${personaTone(site, author)}`}>
+      <div class="contempla-top">
+        <span class="contempla-brand">{ui.contemplaTitle}</span>
+        <span class="contempla-position">
+          {ui.contemplaPosition(index + 1, total)}
+        </span>
+        <a
+          class="icon-button"
+          href={routes.feed(language)}
+          aria-label={ui.contemplaClose}
+          data-contempla-close
+        >
+          <Icon name="close" />
+        </a>
+      </div>
+      <article class="contempla-stage contempla-enter">
+        {targetAuthor && (
+          <p class="contempla-context">
+            {`${nota.type === 'reply' ? ui.replyingTo : '↻'} ${targetAuthor.name[language]}`}
+          </p>
+        )}
+        <h1 class="visually-hidden" id="page-title">
+          {`${ui.contemplaTitle}: ${author.name[language]}`}
+        </h1>
+        <blockquote class="contempla-text" lang={localized.language}>
+          {paragraphs(localized.value).map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </blockquote>
+        {localized.isFallback && (
+          <p class="nota-fallback">
+            {ui.fallbackLabel(ui.languageNames[localized.language])}
+          </p>
+        )}
+        <footer class="contempla-author">
+          <Avatar persona={author} language={language} size={48} decorative />
+          <div>
+            <a
+              class="contempla-name"
+              href={routes.persona(language, author.slug)}
+            >
+              {author.name[language]}
+            </a>
+            <span class="contempla-meta">
+              {`${formatLifespan(author, language)} · ${ui.fictionStrip}`}
+            </span>
+          </div>
+        </footer>
+      </article>
+      <nav class="contempla-controls" aria-label={ui.contemplaTitle}>
+        <a
+          class="button button-secondary"
+          href={routes.contemplaNota(language, previous.id)}
+          data-contempla-previous
+        >
+          <Icon name="back" />
+          <span class="control-label">{ui.contemplaPrevious}</span>
+        </a>
+        <button
+          type="button"
+          class="button button-secondary"
+          data-contempla-random
+        >
+          <Icon name="shuffle" />
+          <span class="control-label">{ui.contemplaRandom}</span>
+        </button>
+        <a
+          class="button button-primary"
+          href={routes.contemplaNota(language, next.id)}
+          data-contempla-next
+        >
+          <span class="control-label">{ui.contemplaNext}</span>
+          <Icon name="next" />
+        </a>
+      </nav>
+      {themes.length > 0 && (
+        <div
+          class="contempla-themes"
+          aria-label={ui.contemplaThemes}
+          role="group"
+        >
+          {themes.map((theme) => (
+            <a class="theme-tag" href={routes.theme(language, theme.id)}>
+              {themeHashtag(theme, language)}
+            </a>
+          ))}
+        </div>
+      )}
+      <div class="contempla-links">
+        <a href={routes.nota(language, nota.id)}>{ui.contemplaOpenNota}</a>
+        <a href={routes.persona(language, author.slug)}>
+          {ui.contemplaOpenPersona}
+        </a>
+        <span class="contempla-hint">{ui.contemplaHint}</span>
+      </div>
+    </div>
+  )}
+  <script
+    type="application/json"
+    id="contempla-sequence"
+    set:html={JSON.stringify(sequencePaths)}
+  />
+</Layout>
+
+<script>
+  import '../scripts/contempla'
+</script>

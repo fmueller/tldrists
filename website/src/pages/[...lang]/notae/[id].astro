@@ -1,0 +1,19 @@
+---
+import type { Language, Nota } from '../../../content/schema'
+import { getSite, languagePaths } from '../../../site'
+import View from '../../../views/NotaView.astro'
+
+export function getStaticPaths() {
+  const { library } = getSite()
+  return languagePaths(() =>
+    library.notae.map((nota) => ({
+      params: { id: nota.id.toLowerCase() },
+      props: { nota },
+    })),
+  )
+}
+
+const { language, nota } = Astro.props as { language: Language; nota: Nota }
+---
+
+<View language={language} nota={nota} />

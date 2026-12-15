@@ -1,0 +1,122 @@
+---
+import type { Language } from '../content/schema'
+import { getUi } from '../i18n/ui'
+import { sortChronologically } from '../domain/library'
+import { formatLifespan } from '../domain/format'
+import { routes } from '../domain/routes'
+import { getSite } from '../site'
+import Avatar from '../components/Avatar.astro'
+import FollowButton from '../components/FollowButton.astro'
+import Icon from '../components/Icon.astro'
+import PageHeader from '../components/PageHeader.astro'
+import TimeStrip from '../components/TimeStrip.astro'
+import Layout from '../layouts/Layout.astro'
+
+interface Props {
+  language: Language
+}
+
+const { language } = Astro.props
+const ui = getUi(language)
+const { library } = getSite()
+const personae = sortChronologically(library.personae)
+const circleOptions = [
+  { id: '', label: ui.allCircles },
+  ...library.circles.map((circle) => ({
+    id: circle.id,
+    label: circle.name[language],
+  })),
+]
+function searchText(slug: string): string {
+  const persona = library.personaBySlug.get(slug)
+  if (!persona) return ''
+  return [
+    persona.name[language],
+    persona.handle,
+    ...persona.traditions[language],
+    ...persona.themes[language],
+  ]
+    .join(' ')
+    .toLocaleLowerCase(language)
+}
+---
+
+<Layout language={language} title={ui.personaeTitle} active="personae">
+  <PageHeader title={ui.personaeTitle} language={language}>
+    <label class="search-field">
+      <Icon name="search" />
+      <input
+        type="search"
+        placeholder={ui.searchPersonae}
+        aria-label={ui.searchPersonae}
+        autocomplete="off"
+        data-persona-search
+      />
+    </label>
+    <div class="filter-bar" role="group" aria-label={ui.filterByCircle}>
+      {circleOptions.map((option) => (
+        <button
+          type="button"
+          class="chip"
+          data-circle-chip={option.id}
+          aria-pressed={option.id === '' ? 'true' : 'false'}
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
+  </PageHeader>
+  <div class="list-block">
+    <TimeStrip
+      personae={library.personae}
+      language={language}
+      caption={ui.timelineCaption}
+    />
+  </div>
+  <div aria-live="polite">
+    <div class="empty-state" data-personae-empty hidden>
+      <h2>{ui.emptyPersonaeTitle}</h2>
+      <p>{ui.emptyPersonaeBody}</p>
+    </div>
+    <ul class="persona-list">
+      {personae.map((persona) => (
+        <li
+          class="persona-row"
+          data-card-href={routes.persona(language, persona.slug)}
+          data-search={searchText(persona.slug)}
+          data-circles={persona.circles.join(' ')}
+        >
+          <a
+            href={routes.persona(language, persona.slug)}
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <Avatar
+              persona={persona}
+              language={language}
+              size={52}
+              decorative
+            />
+          </a>
+          <div class="persona-row-text">
+            <a
+              class="persona-row-name"
+              href={routes.persona(language, persona.slug)}
+            >
+              {persona.name[language]}
+            </a>
+            <div class="persona-row-meta">
+              @{persona.handle} · {formatLifespan(persona, language)}
+            </div>
+            <p class="persona-row-summary">{persona.summary[language]}</p>
+          </div>
+          <FollowButton persona={persona} language={language} />
+        </li>
+      ))}
+    </ul>
+  </div>
+</Layout>
+
+<script>
+  import '../scripts/personae-filter'
+</script>

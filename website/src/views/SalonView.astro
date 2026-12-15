@@ -1,0 +1,195 @@
+---
+import type { Language, Salon } from '../content/schema'
+import { getUi } from '../i18n/ui'
+import { requireNota, salonParticipants } from '../domain/library'
+import {
+  formatLifespan,
+  localize,
+  paragraphs,
+  themeHashtag,
+} from '../domain/format'
+import { routes } from '../domain/routes'
+import { getSite, personaTone } from '../site'
+import Avatar from '../components/Avatar.astro'
+import Icon from '../components/Icon.astro'
+import PageHeader from '../components/PageHeader.astro'
+import TimeStrip from '../components/TimeStrip.astro'
+import Layout from '../layouts/Layout.astro'
+
+interface Props {
+  language: Language
+  salon: Salon
+}
+
+const { language, salon } = Astro.props
+const ui = getUi(language)
+const site = getSite()
+const { library } = site
+const contributions = salon.contributions.map((id) => {
+  const nota = requireNota(library, id)
+  return { nota, author: library.personaBySlug.get(nota.author) }
+})
+const total = contributions.length
+const participants = salonParticipants(library, salon)
+const themes = salon.themes
+  .map((id) => library.themeById.get(id))
+  .filter((theme) => theme !== undefined)
+const firstContribution = contributions[0]
+---
+
+<Layout
+  language={language}
+  title={salon.question[language]}
+  description={salon.intro[language]}
+  active="salons"
+>
+  <PageHeader
+    title={ui.salonEyebrow}
+    language={language}
+    backHref={routes.salons(language)}
+    titleIsDecorative
+  />
+  <section class="salon-head">
+    <p class="eyebrow">{ui.salonEyebrow}</p>
+    <h1 class="salon-question" id="page-title">
+      {salon.question[language]}
+    </h1>
+    <p class="salon-intro">{salon.intro[language]}</p>
+    <p class="fiction-strip">
+      <Icon name="quill" />
+      {ui.salonFictionNote}
+    </p>
+    <h2 class="overline">{ui.salonParticipants}</h2>
+    <TimeStrip
+      personae={participants}
+      language={language}
+      dotSize={34}
+      compact
+    />
+    <div class="nota-theme-row">
+      {themes.map((theme) => (
+        <a class="theme-tag" href={routes.theme(language, theme.id)}>
+          {themeHashtag(theme, language)}
+        </a>
+      ))}
+    </div>
+    {firstContribution && (
+      <a
+        class="link-arrow"
+        href={routes.contemplaNota(language, firstContribution.nota.id)}
+      >
+        {ui.salonReadSlowly}
+      </a>
+    )}
+  </section>
+  <nav class="salon-progress" aria-label={ui.salonProgress} data-salon-progress>
+    <button
+      type="button"
+      class="icon-button"
+      aria-label={ui.salonPrevious}
+      data-salon-step="-1"
+    >
+      <Icon name="back" />
+    </button>
+    <ol class="salon-progress-list">
+      {contributions.map(
+        ({ author }, index) =>
+          author && (
+            <li>
+              <a
+                href={`#contribution-${index + 1}`}
+                class="salon-progress-dot"
+                data-salon-index={index}
+                aria-label={`${index + 1}. ${author.name[language]}`}
+                aria-current={index === 0 ? 'step' : undefined}
+              >
+                <Avatar
+                  persona={author}
+                  language={language}
+                  size={28}
+                  decorative
+                />
+              </a>
+            </li>
+          ),
+      )}
+    </ol>
+    <button
+      type="button"
+      class="icon-button"
+      aria-label={ui.salonNext}
+      data-salon-step="1"
+    >
+      <Icon name="next" />
+    </button>
+  </nav>
+  <ol class="salon-contributions">
+    {contributions.map(({ nota, author }, index) => {
+      if (!author) return null
+      const role =
+        index === 0
+          ? ui.salonOpening
+          : index === total - 1
+            ? ui.salonClosing
+            : undefined
+      const localized = localize(nota.text, language)
+      return (
+        <li
+          class="salon-contribution"
+          id={`contribution-${index + 1}`}
+          data-salon-index={index}
+          tabindex="-1"
+          style={`--tone:${personaTone(site, author)}`}
+        >
+          <div class="salon-number" aria-hidden="true">
+            {index + 1}
+          </div>
+          <div class="salon-speaker">
+            <a
+              href={routes.persona(language, author.slug)}
+              tabindex="-1"
+              aria-hidden="true"
+            >
+              <Avatar
+                persona={author}
+                language={language}
+                size={56}
+                decorative
+              />
+            </a>
+            <div>
+              <a
+                class="salon-speaker-name"
+                href={routes.persona(language, author.slug)}
+              >
+                {author.name[language]}
+              </a>
+              <span class="salon-speaker-meta">
+                {[formatLifespan(author, language), role]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </span>
+            </div>
+          </div>
+          <div class="salon-text" lang={localized.language}>
+            {paragraphs(localized.value).map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </div>
+          <div class="salon-contribution-footer">
+            <span class="small-print">
+              {ui.contributionOf(index + 1, total)}
+            </span>
+            <a class="link-arrow" href={routes.nota(language, nota.id)}>
+              {ui.openAsNota}
+            </a>
+          </div>
+        </li>
+      )
+    })}
+  </ol>
+</Layout>
+
+<script>
+  import '../scripts/salon'
+</script>

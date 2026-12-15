@@ -1,0 +1,19 @@
+---
+import type { Language, Theme } from '../../../content/schema'
+import { getSite, languagePaths } from '../../../site'
+import View from '../../../views/ThemeView.astro'
+
+export function getStaticPaths() {
+  const { library } = getSite()
+  return languagePaths(() =>
+    library.themes.map((theme) => ({
+      params: { id: theme.id },
+      props: { theme },
+    })),
+  )
+}
+
+const { language, theme } = Astro.props as { language: Language; theme: Theme }
+---
+
+<View language={language} theme={theme} />

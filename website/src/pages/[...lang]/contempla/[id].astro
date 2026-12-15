@@ -1,0 +1,20 @@
+---
+import type { Language, Nota } from '../../../content/schema'
+import { contemplaSequence } from '../../../domain/library'
+import { getSite, languagePaths } from '../../../site'
+import View from '../../../views/ContemplaView.astro'
+
+export function getStaticPaths() {
+  const sequence = contemplaSequence(getSite().library)
+  return languagePaths(() =>
+    sequence.map((nota) => ({
+      params: { id: nota.id.toLowerCase() },
+      props: { nota },
+    })),
+  )
+}
+
+const { language, nota } = Astro.props as { language: Language; nota: Nota }
+---
+
+<View language={language} nota={nota} />

@@ -1,0 +1,36 @@
+---
+import type { Language } from '../content/schema'
+import { getUi } from '../i18n/ui'
+import { themeUsageCounts } from '../domain/library'
+import { routes } from '../domain/routes'
+import { getSite } from '../site'
+import PageHeader from '../components/PageHeader.astro'
+import Layout from '../layouts/Layout.astro'
+
+interface Props {
+  language: Language
+}
+
+const { language } = Astro.props
+const ui = getUi(language)
+const usage = themeUsageCounts(getSite().library)
+---
+
+<Layout language={language} title={ui.themesIndexTitle} active="feed">
+  <PageHeader title={ui.themesIndexTitle} language={language}>
+    <p class="small-print">{ui.themesIndexLede}</p>
+  </PageHeader>
+  <ul class="theme-index">
+    {usage.map(({ theme, count }) => (
+      <li>
+        <a href={routes.theme(language, theme.id)}>
+          <span class="theme-index-name">#{theme.name[language]}</span>
+          <span class="theme-index-count">{count}</span>
+          <span class="theme-index-description">
+            {theme.description[language]}
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Layout>

@@ -1,0 +1,27 @@
+---
+import type { Language } from '../content/schema'
+import { getUi } from '../i18n/ui'
+import { getSite } from '../site'
+import PageHeader from '../components/PageHeader.astro'
+import SalonTeaser from '../components/SalonTeaser.astro'
+import Layout from '../layouts/Layout.astro'
+
+interface Props {
+  language: Language
+}
+
+const { language } = Astro.props
+const ui = getUi(language)
+const { library } = getSite()
+---
+
+<Layout language={language} title={ui.salonsTitle} active="salons">
+  <PageHeader title={ui.salonsTitle} language={language}>
+    <p class="small-print">{ui.salonsLede}</p>
+  </PageHeader>
+  <div class="list-block salon-list">
+    {library.salons.map((salon) => (
+      <SalonTeaser salon={salon} language={language} large />
+    ))}
+  </div>
+</Layout>

@@ -1,0 +1,89 @@
+---
+import type { Language } from '../content/schema'
+import { getUi } from '../i18n/ui'
+import { sortChronologically, sortNewestFirst } from '../domain/library'
+import { routes } from '../domain/routes'
+import { getSite } from '../site'
+import Icon from '../components/Icon.astro'
+import NotaCard from '../components/NotaCard.astro'
+import PageHeader from '../components/PageHeader.astro'
+import Layout from '../layouts/Layout.astro'
+
+interface Props {
+  language: Language
+}
+
+const { language } = Astro.props
+const ui = getUi(language)
+const { library } = getSite()
+const entries = sortNewestFirst(library.notae)
+const personae = sortChronologically(library.personae)
+const themes = [...library.themes].sort((left, right) =>
+  left.name[language].localeCompare(right.name[language], language),
+)
+---
+
+<Layout language={language} title={ui.feedTitle} active="feed">
+  <PageHeader title={ui.feedTitle} language={language} withFictionStrip>
+    <a
+      slot="action"
+      class="button button-secondary header-action"
+      href={routes.contempla(language)}
+    >
+      <Icon name="contempla" />
+      <span class="header-action-label">{ui.navContempla}</span>
+    </a>
+    <form class="filter-area" data-feed-filters method="get">
+      <div class="filter-bar">
+        <span class="select-wrap">
+          <select name="persona" aria-label={ui.filterByPersona}>
+            <option value="">{ui.allPersonae}</option>
+            {personae.map((persona) => (
+              <option value={persona.slug}>{persona.name[language]}</option>
+            ))}
+          </select>
+        </span>
+        <span class="select-wrap">
+          <select name="theme" aria-label={ui.filterByTheme}>
+            <option value="">{ui.allThemesOption}</option>
+            {themes.map((theme) => (
+              <option value={theme.id}>#{theme.name[language]}</option>
+            ))}
+          </select>
+        </span>
+        <button
+          type="button"
+          class="chip"
+          aria-pressed="false"
+          data-following-only
+        >
+          {ui.followingOnly}
+        </button>
+      </div>
+      <div class="filter-summary" aria-live="polite">
+        <span data-feed-count></span>
+        <button type="button" class="text-button" data-clear-filters hidden>
+          {ui.clearFilters}
+        </button>
+      </div>
+    </form>
+  </PageHeader>
+  <div class="empty-state" data-feed-empty hidden>
+    <h2>{ui.emptyFeedTitle}</h2>
+    <p>{ui.emptyFeedBody}</p>
+    <a class="button button-secondary" href={routes.personae(language)}>
+      {ui.meetPersonae}
+    </a>
+  </div>
+  <ol class="feed" aria-label={ui.feedTitle}>
+    {entries.map((nota) => (
+      <li data-feed-entry>
+        <NotaCard entry={nota} language={language} />
+      </li>
+    ))}
+  </ol>
+</Layout>
+
+<script>
+  import '../scripts/feed-filters'
+</script>

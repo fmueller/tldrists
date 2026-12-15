@@ -1,0 +1,86 @@
+---
+import type { Language, Theme } from '../content/schema'
+import { getUi } from '../i18n/ui'
+import {
+  notaeWithTheme,
+  personaeForTheme,
+  relatedThemes,
+  sortNewestFirst,
+  threadsForTheme,
+} from '../domain/library'
+import { routes } from '../domain/routes'
+import { getSite } from '../site'
+import NotaCard from '../components/NotaCard.astro'
+import PageHeader from '../components/PageHeader.astro'
+import ThreadPreview from '../components/ThreadPreview.astro'
+import TimeStrip from '../components/TimeStrip.astro'
+import Layout from '../layouts/Layout.astro'
+
+interface Props {
+  language: Language
+  theme: Theme
+}
+
+const { language, theme } = Astro.props
+const ui = getUi(language)
+const { library } = getSite()
+const themeNotae = sortNewestFirst(notaeWithTheme(library, theme.id))
+const voices = personaeForTheme(library, theme.id)
+const threads = threadsForTheme(library, theme.id)
+const related = relatedThemes(library, theme.id)
+const name = `#${theme.name[language]}`
+---
+
+<Layout
+  language={language}
+  title={name}
+  description={theme.description[language]}
+  active="feed"
+>
+  <PageHeader
+    title={name}
+    language={language}
+    backHref={routes.themes(language)}
+    titleIsDecorative
+  />
+  <section class="theme-head">
+    <p class="eyebrow">{ui.themeEyebrow}</p>
+    <h1 class="theme-title" id="page-title">
+      {name}
+    </h1>
+    <p class="theme-description">{theme.description[language]}</p>
+    <p class="small-print">{ui.themeStats(themeNotae.length, voices.length)}</p>
+  </section>
+  <h2 class="section-heading">{ui.themeVoices}</h2>
+  <div class="list-block">
+    <TimeStrip personae={voices} language={language} dotSize={30} compact />
+  </div>
+  <h2 class="section-heading">{ui.themeConversations}</h2>
+  {threads.length === 0 ? (
+    <div class="empty-state is-compact">
+      <p>{ui.themeNoConversations}</p>
+    </div>
+  ) : (
+    threads.map((root) => <ThreadPreview root={root} language={language} />)
+  )}
+  <h2 class="section-heading">{ui.themeAllNotae}</h2>
+  <ol class="feed">
+    {themeNotae.map((nota) => (
+      <li>
+        <NotaCard entry={nota} language={language} />
+      </li>
+    ))}
+  </ol>
+  {related.length > 0 && (
+    <>
+      <h2 class="section-heading">{ui.themeRelated}</h2>
+      <div class="list-block chip-cloud">
+        {related.map((other) => (
+          <a class="chip" href={routes.theme(language, other.id)}>
+            #{other.name[language]}
+          </a>
+        ))}
+      </div>
+    </>
+  )}
+</Layout>

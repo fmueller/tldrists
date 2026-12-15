@@ -1,0 +1,19 @@
+---
+import type { Language, Nota } from '../../../content/schema'
+import { contemplaSequence } from '../../../domain/library'
+import { getSite, languagePaths } from '../../../site'
+import View from '../../../views/ContemplaView.astro'
+
+/** Contempla opens on the newest Nota; each Nota also has its own page. */
+export function getStaticPaths() {
+  const sequence = contemplaSequence(getSite().library)
+  const newest = sequence[sequence.length - 1]
+  return languagePaths(() =>
+    newest ? [{ params: {}, props: { nota: newest } }] : [],
+  )
+}
+
+const { language, nota } = Astro.props as { language: Language; nota: Nota }
+---
+
+<View language={language} nota={nota} />

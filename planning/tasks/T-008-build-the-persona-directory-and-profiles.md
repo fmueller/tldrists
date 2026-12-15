@@ -1,12 +1,12 @@
 ---
 id: T-008-build-the-persona-directory-and-profiles
 title: Build the Persona directory and profiles
-status: todo
+status: completed
 priority: high
 spec_ref: specs/v0.1.0.md#personae-and-profiles
 dependencies:
     - T-004-build-the-astro-website-shell-and-silhouettes
-updated_at: "2026-12-15T01:08:47Z"
+updated_at: "2026-12-15T01:34:57Z"
 ---
 
 # T-008-build-the-persona-directory-and-profiles Build the Persona directory and profiles
@@ -26,3 +26,6 @@ Port the Persona directory and the profile pages. See specs/v0.1.0.md#personae-a
 - TODO: record verification evidence paths.
 
 ## Implementation Notes
+
+- 2026-12-15T01:34:57Z: Directory with search, circles and time strip; profiles with dossier and context tab
+- 2026-12-15T01:34:57Z: verification pass

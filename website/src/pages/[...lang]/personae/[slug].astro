@@ -1,0 +1,22 @@
+---
+import type { Language, Persona } from '../../../content/schema'
+import { getSite, languagePaths } from '../../../site'
+import View from '../../../views/PersonaView.astro'
+
+export function getStaticPaths() {
+  const { library } = getSite()
+  return languagePaths(() =>
+    library.personae.map((persona) => ({
+      params: { slug: persona.slug },
+      props: { persona },
+    })),
+  )
+}
+
+const { language, persona } = Astro.props as {
+  language: Language
+  persona: Persona
+}
+---
+
+<View language={language} persona={persona} />

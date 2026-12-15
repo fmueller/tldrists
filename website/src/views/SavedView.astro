@@ -1,0 +1,58 @@
+---
+import type { Language } from '../content/schema'
+import { getUi } from '../i18n/ui'
+import { sortChronologically } from '../domain/library'
+import { routes } from '../domain/routes'
+import { getSite } from '../site'
+import Icon from '../components/Icon.astro'
+import MiniPersona from '../components/MiniPersona.astro'
+import NotaCard from '../components/NotaCard.astro'
+import PageHeader from '../components/PageHeader.astro'
+import Layout from '../layouts/Layout.astro'
+
+interface Props {
+  language: Language
+}
+
+const { language } = Astro.props
+const ui = getUi(language)
+const { library } = getSite()
+const notae = library.notae.filter((nota) => nota.type !== 'repost')
+---
+
+<Layout language={language} title={ui.savedTitle} active="saved">
+  <PageHeader title={ui.savedTitle} language={language}>
+    <p class="small-print">{ui.localNote}</p>
+  </PageHeader>
+  <h2 class="section-heading">{ui.savedNotaeHeading}</h2>
+  <div class="empty-state" data-saved-empty>
+    <Icon name="bookmark" />
+    <h3>{ui.savedEmptyTitle}</h3>
+    <p>{ui.savedEmptyBody}</p>
+    <a class="button button-secondary" href={routes.feed(language)}>
+      {ui.openFeed}
+    </a>
+  </div>
+  <ol class="feed" data-saved-notae>
+    {notae.map((nota) => (
+      <li data-saved-nota={nota.id} hidden>
+        <NotaCard entry={nota} language={language} />
+      </li>
+    ))}
+  </ol>
+  <h2 class="section-heading">{ui.followingHeading}</h2>
+  <div class="empty-state is-compact" data-following-empty>
+    <p>{ui.followingEmpty}</p>
+  </div>
+  <div class="list-block">
+    <ul class="mini-persona-list" data-saved-personae>
+      {sortChronologically(library.personae).map((persona) => (
+        <MiniPersona persona={persona} language={language} hidden />
+      ))}
+    </ul>
+  </div>
+</Layout>
+
+<script>
+  import '../scripts/saved'
+</script>

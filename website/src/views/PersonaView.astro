@@ -1,0 +1,315 @@
+---
+import type { Language, Persona } from '../content/schema'
+import { getUi } from '../i18n/ui'
+import {
+  connectionsOf,
+  conversationPartnersOf,
+  sortNewestFirst,
+} from '../domain/library'
+import { formatLifespan, formatYear } from '../domain/format'
+import { routes } from '../domain/routes'
+import { getSite, personaTone } from '../site'
+import Avatar from '../components/Avatar.astro'
+import FollowButton from '../components/FollowButton.astro'
+import Icon from '../components/Icon.astro'
+import MiniPersona from '../components/MiniPersona.astro'
+import NotaCard from '../components/NotaCard.astro'
+import PageHeader from '../components/PageHeader.astro'
+import TimeStrip from '../components/TimeStrip.astro'
+import Layout from '../layouts/Layout.astro'
+
+interface Props {
+  language: Language
+  persona: Persona
+}
+
+const { language, persona } = Astro.props
+const ui = getUi(language)
+const site = getSite()
+const { library } = site
+const name = persona.name[language]
+const authored = sortNewestFirst(
+  library.notae.filter((nota) => nota.author === persona.slug),
+)
+const connections = connectionsOf(library, persona.slug).map((connection) => {
+  const isSource = connection.from === persona.slug
+  const other = library.personaBySlug.get(
+    isSource ? connection.to : connection.from,
+  )
+  return { connection, isSource, other }
+})
+const partners = conversationPartnersOf(library, persona.slug)
+  .map((partner) => ({
+    persona: library.personaBySlug.get(partner.slug),
+    count: partner.count,
+  }))
+  .filter((partner) => partner.persona !== undefined)
+const { attribute } = persona
+---
+
+<Layout
+  language={language}
+  title={name}
+  description={persona.summary[language]}
+  active="personae"
+>
+  <PageHeader
+    title={name}
+    language={language}
+    backHref={routes.personae(language)}
+    titleIsDecorative
+  />
+  <section class="profile-head">
+    <div class="profile-top">
+      <Avatar persona={persona} language={language} size={104} />
+      <FollowButton persona={persona} language={language} />
+    </div>
+    <div>
+      <h1 class="profile-name" id="page-title">
+        {name}
+      </h1>
+      <span class="profile-handle">@{persona.handle}</span>
+    </div>
+    <p class="profile-summary">{persona.summary[language]}</p>
+    <ul class="profile-facts">
+      <li>
+        <Icon name="calendar" />
+        {formatLifespan(persona, language)}
+      </li>
+      <li>
+        <Icon name="place" />
+        {persona.place[language]}
+      </li>
+    </ul>
+    <TimeStrip
+      personae={[persona]}
+      language={language}
+      dotSize={26}
+      compact
+      highlight={persona}
+      label={ui.lifespanOnScale}
+    />
+    <div class="profile-dossier">
+      <section class="dossier-block">
+        <h2 class="overline">{ui.worksHeading}</h2>
+        {persona.works_note && (
+          <p class="small-print">{persona.works_note[language]}</p>
+        )}
+        <ul class="work-list">
+          {persona.works.map((work) => {
+            const preferred = work.url[language]
+            const href = preferred ?? work.url.en
+            const isFallback =
+              !preferred && Boolean(work.url.en) && language !== 'en'
+            return (
+              <li class="work">
+                <span class="work-year">{work.year}</span>
+                {href ? (
+                  <a class="work-title" href={href} rel="noopener noreferrer">
+                    {work.title[language]}
+                    {isFallback && ` ${ui.englishPageMarker}`}
+                    <Icon name="external" />
+                  </a>
+                ) : (
+                  <span class="work-title">{work.title[language]}</span>
+                )}
+              </li>
+            )
+          })}
+        </ul>
+      </section>
+      <section class="dossier-block">
+        <h2 class="overline">{ui.attributeHeading}</h2>
+        <div class="attribute">
+          <span
+            class="attribute-icon"
+            style={`--tone:${personaTone(site, persona)}`}
+          >
+            <Icon emblem={attribute.icon} />
+          </span>
+          <div>
+            <p class="attribute-name">{attribute.name[language]}</p>
+            <p class="attribute-note">{attribute.note[language]}</p>
+            <p class="attribute-source">
+              {attribute.traditional
+                ? ui.attributeTraditional
+                : ui.attributeChosen}
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <div class="profile-tabs" role="tablist" data-profile-tabs hidden>
+    <button
+      type="button"
+      role="tab"
+      class="profile-tab"
+      id="profile-tab-notae"
+      aria-controls="profile-panel-notae"
+      aria-selected="true"
+    >{`${ui.profileTabNotae} · ${authored.length}`}</button>
+    <button
+      type="button"
+      role="tab"
+      class="profile-tab"
+      id="profile-tab-context"
+      aria-controls="profile-panel-context"
+      aria-selected="false"
+    >
+      {ui.profileTabContext}
+    </button>
+  </div>
+
+  <div
+    id="profile-panel-notae"
+    data-profile-panel="notae"
+    aria-labelledby="profile-tab-notae"
+  >
+    {authored.length === 0 ? (
+      <div class="empty-state">
+        <p>{ui.profileNotaeEmpty}</p>
+      </div>
+    ) : (
+      <ol class="feed">
+        {authored.map((nota) => (
+          <li>
+            <NotaCard entry={nota} language={language} />
+          </li>
+        ))}
+      </ol>
+    )}
+  </div>
+
+  <div
+    id="profile-panel-context"
+    data-profile-panel="context"
+    aria-labelledby="profile-tab-context"
+  >
+    <div class="context-panel">
+      <section class="context-section">
+        <h3>{ui.historyHeading}</h3>
+        <p>{persona.history[language]}</p>
+      </section>
+      {persona.stations.length > 0 && (
+        <section class="context-section">
+          <h3>{ui.stationsHeading}</h3>
+          <ol class="station-list">
+            {persona.stations.map((station) => (
+              <li>
+                <span class="station-year">
+                  {formatYear(station.year, language, station.circa)}
+                </span>
+                <span>{station.text[language]}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+      <section class="context-section">
+        <h3>{ui.traditionsHeading}</h3>
+        <ul class="tag-list">
+          {persona.traditions[language].map((tradition) => (
+            <li class="tag">{tradition}</li>
+          ))}
+        </ul>
+      </section>
+      <section class="context-section">
+        <h3>{ui.themesHeading}</h3>
+        <ul class="tag-list">
+          {persona.themes[language].map((theme) => (
+            <li class="tag">{theme}</li>
+          ))}
+        </ul>
+      </section>
+      <section class="context-section">
+        <h3>{ui.circlesHeading}</h3>
+        <ul class="tag-list">
+          {persona.circles.map((circleId) => {
+            const circle = library.circleById.get(circleId)
+            return (
+              circle && (
+                <li>
+                  <a
+                    class="tag is-circle"
+                    href={`${routes.personae(language)}?circle=${circle.id}`}
+                  >
+                    {circle.name[language]}
+                  </a>
+                </li>
+              )
+            )
+          })}
+        </ul>
+      </section>
+      <section class="context-section">
+        <h3>{ui.connectionsHeading}</h3>
+        {connections.length === 0 ? (
+          <p class="muted-copy">{ui.connectionsNone}</p>
+        ) : (
+          <ul class="connection-list">
+            {connections.map(
+              ({ connection, isSource, other }) =>
+                other && (
+                  <li class="connection-item">
+                    <a
+                      href={routes.persona(language, other.slug)}
+                      tabindex="-1"
+                      aria-hidden="true"
+                    >
+                      <Avatar
+                        persona={other}
+                        language={language}
+                        size={36}
+                        decorative
+                      />
+                    </a>
+                    <div>
+                      <strong>
+                        <span aria-hidden="true">{isSource ? '→ ' : '← '}</span>
+                        <a href={routes.persona(language, other.slug)}>
+                          {other.name[language]}
+                        </a>
+                      </strong>
+                      <div class="connection-kind">
+                        {ui.connectionKinds[connection.kind]}
+                      </div>
+                      <p>{connection.note[language]}</p>
+                    </div>
+                  </li>
+                ),
+            )}
+          </ul>
+        )}
+      </section>
+      <section class="context-section fiction-section">
+        <h3>{ui.partnersHeading}</h3>
+        <p class="small-print">{ui.partnersNote}</p>
+        {partners.length === 0 ? (
+          <p class="muted-copy">{ui.partnersNone}</p>
+        ) : (
+          <ul class="mini-persona-list">
+            {partners.map(
+              (partner) =>
+                partner.persona && (
+                  <MiniPersona
+                    persona={partner.persona}
+                    language={language}
+                    meta={ui.partnersCount(partner.count)}
+                  />
+                ),
+            )}
+          </ul>
+        )}
+        <h3>{ui.voiceHeading}</h3>
+        <p class="voice-copy">{persona.voice.note[language]}</p>
+      </section>
+      <p class="small-print">{ui.avatarNote}</p>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import '../scripts/profile-tabs'
+</script>

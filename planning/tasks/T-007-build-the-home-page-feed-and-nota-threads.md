@@ -1,12 +1,12 @@
 ---
 id: T-007-build-the-home-page-feed-and-nota-threads
 title: Build the home page, feed and Nota threads
-status: todo
+status: completed
 priority: high
 spec_ref: specs/v0.1.0.md#feed-and-threads
 dependencies:
     - T-004-build-the-astro-website-shell-and-silhouettes
-updated_at: "2026-12-15T01:08:47Z"
+updated_at: "2026-12-15T01:34:57Z"
 ---
 
 # T-007-build-the-home-page-feed-and-nota-threads Build the home page, feed and Nota threads
@@ -28,3 +28,6 @@ Port the prototype's home page, feed and Nota permalinks to Astro in both langua
 - TODO: record verification evidence paths.
 
 ## Implementation Notes
+
+- 2026-12-15T01:34:57Z: Home picks, feed with URL filters, threads, citations
+- 2026-12-15T01:34:57Z: verification pass

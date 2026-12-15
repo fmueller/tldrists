@@ -1,0 +1,102 @@
+---
+import type { Language } from '../content/schema'
+import { getUi } from '../i18n/ui'
+import { requireNota } from '../domain/library'
+import { routes } from '../domain/routes'
+import { getSite } from '../site'
+import Icon from '../components/Icon.astro'
+import NotaCard from '../components/NotaCard.astro'
+import SalonTeaser from '../components/SalonTeaser.astro'
+import TimeStrip from '../components/TimeStrip.astro'
+import Layout from '../layouts/Layout.astro'
+
+interface Props {
+  language: Language
+}
+
+const { language } = Astro.props
+const ui = getUi(language)
+const { library } = getSite()
+const { conversation, quotes } = library.featured
+const conversationNotae = conversation.notae.map((id) =>
+  requireNota(library, id),
+)
+const quoteNotae = quotes.notae.map((id) => requireNota(library, id))
+const firstOfConversation = conversationNotae[0]
+const salon = library.salons[0]
+---
+
+<Layout language={language} active="home">
+  <section class="home-hero" aria-labelledby="page-title">
+    <p class="eyebrow">{ui.homeEyebrow}</p>
+    <h1 class="home-title" id="page-title">
+      {ui.homeTitleStart}
+      <em>{ui.homeTitleEmphasis}</em>
+    </h1>
+    <p class="home-lede">{ui.homeLede}</p>
+    <TimeStrip personae={library.personae} language={language} dotSize={34} />
+    <div class="button-row">
+      <a class="button button-primary" href={routes.feed(language)}>
+        {ui.openFeed}
+        <Icon name="arrow" />
+      </a>
+      <a class="button button-secondary" href={routes.contempla(language)}>
+        <Icon name="contempla" />
+        {ui.enterContempla}
+      </a>
+    </div>
+  </section>
+
+  <div class="home-section-head">
+    <div>
+      <h2>{ui.featuredThreadTitle}</h2>
+      <p>{conversation.note[language]}</p>
+    </div>
+    {firstOfConversation && (
+      <a
+        class="link-arrow"
+        href={routes.nota(language, firstOfConversation.id)}
+      >
+        {ui.openThread}
+      </a>
+    )}
+  </div>
+  <div>
+    {conversationNotae.map((nota, index) => (
+      <NotaCard
+        entry={nota}
+        language={language}
+        variant={index === conversationNotae.length - 1 ? 'reply' : 'ancestor'}
+      />
+    ))}
+  </div>
+
+  {salon && (
+    <div class="list-block">
+      <SalonTeaser salon={salon} language={language} large />
+    </div>
+  )}
+
+  <div class="home-section-head">
+    <div>
+      <h2>{ui.featuredQuotesTitle}</h2>
+      <p>{quotes.note[language]}</p>
+    </div>
+    <a class="link-arrow" href={routes.feed(language)}>
+      {ui.seeAll}
+    </a>
+  </div>
+  <div>
+    {quoteNotae.map((nota) => (
+      <NotaCard entry={nota} language={language} />
+    ))}
+  </div>
+
+  <aside class="explainer">
+    <h2>{ui.explainerTitle}</h2>
+    <p>{ui.explainerBody}</p>
+    <a class="link-arrow" href={routes.about(language)}>
+      {ui.readMore}
+    </a>
+  </aside>
+</Layout>
