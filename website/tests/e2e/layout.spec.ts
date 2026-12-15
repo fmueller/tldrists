@@ -77,3 +77,35 @@ test('nothing runs past its box', async ({ page }) => {
     expect(problems, path).toEqual([])
   }
 })
+
+// Overpass gives the middle dot no width, so it drew over the next space and
+// stuck to the following word; src/styles/fonts.css takes it from Literata.
+test('middle dots take up room between words', async ({ page }) => {
+  await page.goto('/contempla/')
+  await page.evaluate(() => document.fonts.ready)
+  const widths = await page.evaluate(() => {
+    const found: { text: string; width: number }[] = []
+    const walker = document.createTreeWalker(
+      document.body,
+      NodeFilter.SHOW_TEXT,
+    )
+    while (walker.nextNode()) {
+      const node = walker.currentNode as Text
+      const index = node.data.indexOf(' · ')
+      if (index < 1) continue
+      const range = document.createRange()
+      range.setStart(node, index + 1)
+      range.setEnd(node, index + 2)
+      const rect = range.getBoundingClientRect()
+      // Hidden text (the keyboard hint on phones) has no box at all.
+      if (rect.height === 0) continue
+      found.push({
+        text: node.data.slice(index - 4, index + 6),
+        width: rect.width,
+      })
+    }
+    return found
+  })
+  expect(widths.length).toBeGreaterThan(0)
+  for (const { text, width } of widths) expect(width, text).toBeGreaterThan(2)
+})

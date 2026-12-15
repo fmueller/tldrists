@@ -59,6 +59,7 @@ release workflow refuses to publish otherwise.
   sets its own theme.
 - Contempla's title and long Notae stay inside their box on tablets, and
   avatars in threads fit their column on phones.
+- Middle dots between words have even space on both sides again.
 
 ### Removed
 
