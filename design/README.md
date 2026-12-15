@@ -138,7 +138,7 @@ Three families, all served from the site's own domain:
 
 ## Silhouettes
 
-Personae appear as scherenschnitt silhouettes: a cut-paper profile in ink, filled with muted low-poly facets in the Persona's time tone, on `--color-avatar-paper`. The silhouette is interpretive on purpose; it does not claim to show what anyone looked like. Small avatars hide the frame; profile headers show it. Every silhouette has a text alternative naming the Persona.
+Personae appear as scherenschnitt silhouettes: a cut-paper profile in ink, filled with muted low-poly facets in the Persona's time tone, on `--color-avatar-paper`. In light mode a faint paper line separates the facets, because the dark tone and the ink alone barely differ there; dark mode needs no line. The silhouette is interpretive on purpose; it does not claim to show what anyone looked like. Small avatars hide the frame; profile headers show it. Every silhouette has a text alternative naming the Persona.
 
 The attribute line under a silhouette (an object or symbol linked to the Persona) says in words what it stands for; the profile explains whether the attribute is traditional or our invention.
 

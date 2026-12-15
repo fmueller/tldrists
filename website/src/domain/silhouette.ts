@@ -261,7 +261,7 @@ function facets(
       }
     }
   }
-  return `<g clip-path="url(#${clipId})" stroke-width=".35" stroke-linejoin="round">${polygons.join('')}</g>`
+  return `<g class="avatar-facets" clip-path="url(#${clipId})">${polygons.join('')}</g>`
 }
 
 export function avatarSymbolId(slug: string): string {
