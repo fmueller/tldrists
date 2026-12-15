@@ -1,12 +1,12 @@
 ---
 id: T-005-update-the-generator-for-model-agnostic-generation
 title: Update the generator for model-agnostic generation with MiniMax
-status: todo
+status: completed
 priority: medium
 spec_ref: specs/v0.1.0.md#generator
 dependencies:
     - T-003-define-the-content-contract-and-migrate-prototype
-updated_at: "2026-12-15T00:51:41Z"
+updated_at: "2026-12-15T01:33:53Z"
 ---
 
 # T-005-update-the-generator-for-model-agnostic-generation Update the generator for model-agnostic generation with MiniMax
@@ -27,3 +27,6 @@ Make the generator model-agnostic with MiniMax M3.1 Flash as default. See specs/
 - TODO: record verification evidence paths.
 
 ## Implementation Notes
+
+- 2026-12-15T01:33:53Z: pydantic-ai drafting with MiniMax default, provider-agnostic model references
+- 2026-12-15T01:33:53Z: verification pass

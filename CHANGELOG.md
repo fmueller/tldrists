@@ -25,5 +25,7 @@ release workflow refuses to publish otherwise.
 
 ### Changed
 
+- The generator drafts Notae through pydantic-ai with any provider; the
+  default model is MiniMax M3.1 Flash. It runs on Python 3.15.
 - Prompts and Persona data from the former private repository live here;
   CI no longer needs a personal access token.
