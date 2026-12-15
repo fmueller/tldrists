@@ -1,0 +1,40 @@
+---
+import type { Language, Salon } from '../content/schema'
+import { getUi } from '../i18n/ui'
+import { salonParticipants } from '../domain/library'
+import { routes } from '../domain/routes'
+import { getSite } from '../site'
+import Avatar from './Avatar.astro'
+
+interface Props {
+  salon: Salon
+  language: Language
+  large?: boolean
+}
+
+const { salon, language, large = false } = Astro.props
+const ui = getUi(language)
+const participants = salonParticipants(getSite().library, salon)
+---
+
+<a
+  class:list={['salon-teaser', { 'is-large': large }]}
+  href={routes.salon(language, salon.id)}
+>
+  <span class="eyebrow">{ui.salonEyebrow}</span>
+  <span class="salon-teaser-question">{salon.question[language]}</span>
+  <span class="avatar-stack">
+    {participants.map((persona) => (
+      <Avatar
+        persona={persona}
+        language={language}
+        size={large ? 32 : 26}
+        decorative
+      />
+    ))}
+  </span>
+  <span class="salon-teaser-meta">
+    {ui.salonContributions(salon.contributions.length)}
+    {large && <span class="link-arrow">{ui.salonCta}</span>}
+  </span>
+</a>

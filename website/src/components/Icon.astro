@@ -1,0 +1,20 @@
+---
+import { EMBLEM_PATHS, ICON_PATHS, type IconName } from './icons'
+import type { AttributeIcon } from '../content/schema'
+
+type Props =
+  | { name: IconName; emblem?: never; filled?: boolean }
+  | { emblem: AttributeIcon; name?: never; filled?: boolean }
+
+const { name, emblem, filled = false } = Astro.props
+const path = name ? ICON_PATHS[name] : emblem ? EMBLEM_PATHS[emblem] : ''
+---
+
+<svg
+  class:list={['icon', { 'is-filled': filled }]}
+  viewBox="0 0 24 24"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path d={path}></path>
+</svg>

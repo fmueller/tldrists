@@ -1,0 +1,34 @@
+---
+import type { Language, Persona } from '../content/schema'
+import { getUi } from '../i18n/ui'
+import { avatarSymbolId } from '../domain/silhouette'
+import { getSite, personaTone } from '../site'
+
+interface Props {
+  persona: Persona
+  language: Language
+  size?: number
+  decorative?: boolean
+}
+
+const { persona, language, size = 44, decorative = false } = Astro.props
+const ui = getUi(language)
+const tone = personaTone(getSite(), persona)
+const label = ui.avatarLabel(persona.name[language])
+// Small avatars hide the frame; page styles cannot reach into the <use> tree.
+const style = `--tone:${tone}${size < 60 ? ';--avatar-frame:0' : ''}`
+---
+
+<svg
+  class="avatar"
+  width={size}
+  height={size}
+  viewBox="0 0 100 100"
+  style={style}
+  role={decorative ? undefined : 'img'}
+  aria-label={decorative ? undefined : label}
+  aria-hidden={decorative ? 'true' : undefined}
+  focusable="false"
+>
+  <use href={`/avatars.svg#${avatarSymbolId(persona.slug)}`}></use>
+</svg>

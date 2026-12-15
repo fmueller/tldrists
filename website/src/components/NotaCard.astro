@@ -1,0 +1,193 @@
+---
+import type { Language, Nota } from '../content/schema'
+import { getUi } from '../i18n/ui'
+import {
+  countThreadReplies,
+  displayedNota,
+  findQuotesOf,
+  findRepostsOf,
+} from '../domain/library'
+import { formatAbsoluteTimestamp, themeHashtag } from '../domain/format'
+import { routes } from '../domain/routes'
+import { SITE_URL, getSite } from '../site'
+import Avatar from './Avatar.astro'
+import Icon from './Icon.astro'
+import NotaHead from './NotaHead.astro'
+import NotaText from './NotaText.astro'
+
+export type NotaVariant = 'feed' | 'ancestor' | 'focal' | 'reply'
+
+interface Props {
+  entry: Nota
+  language: Language
+  variant?: NotaVariant
+  depth?: number
+}
+
+const { entry, language, variant = 'feed', depth } = Astro.props
+const ui = getUi(language)
+const { library } = getSite()
+const shown = displayedNota(library, entry)
+const author = shown ? library.personaBySlug.get(shown.author) : undefined
+const reposter =
+  entry.type === 'repost' ? library.personaBySlug.get(entry.author) : undefined
+const salon = shown?.salon ? library.salonById.get(shown.salon) : undefined
+const parent =
+  shown?.type === 'reply' && shown.parent && variant === 'feed'
+    ? library.notaById.get(shown.parent)
+    : undefined
+const parentAuthor = parent
+  ? library.personaBySlug.get(parent.author)
+  : undefined
+const quoted =
+  shown?.type === 'quote' && shown.ref
+    ? library.notaById.get(shown.ref)
+    : undefined
+const quotedAuthor = quoted
+  ? library.personaBySlug.get(quoted.author)
+  : undefined
+const threadCount = shown ? countThreadReplies(library, shown.id) : 0
+const echoCount = shown
+  ? findQuotesOf(library, shown.id).length +
+    findRepostsOf(library, shown.id).length
+  : 0
+const themes = (shown?.themes ?? [])
+  .map((id) => library.themeById.get(id))
+  .filter((theme) => theme !== undefined)
+const isFocal = variant === 'focal'
+const permalink = shown
+  ? new URL(routes.nota(language, shown.id), SITE_URL).href
+  : ''
+---
+
+{shown && author && (
+  <article
+    class:list={[
+      'nota-card',
+      { 'is-focal': isFocal, 'is-ancestor': variant === 'ancestor' },
+    ]}
+    data-nota-id={shown.id}
+    data-author={entry.author}
+    data-themes={shown.themes.join(' ')}
+    data-depth={depth}
+    data-card-href={isFocal ? undefined : routes.nota(language, shown.id)}
+    aria-label={`${author.name[language]}, ${formatAbsoluteTimestamp(shown.published_at, language)}`}
+  >
+    {reposter && (
+      <div class="nota-context">
+        <Icon name="repost" />
+        <a href={routes.persona(language, reposter.slug)}>
+          {ui.repostedBy(reposter.name[language])}
+        </a>
+      </div>
+    )}
+    {salon && (
+      <div class="nota-context is-salon">
+        <Icon name="salon" />
+        <a href={routes.salon(language, salon.id)}>
+          {`${ui.fromSalon}: ${salon.question[language]}`}
+        </a>
+      </div>
+    )}
+    <div class="nota-grid">
+      <div class="nota-avatar-column">
+        <a
+          href={routes.persona(language, author.slug)}
+          tabindex="-1"
+          aria-hidden="true"
+        >
+          <Avatar persona={author} language={language} size={44} />
+        </a>
+        {variant === 'ancestor' && (
+          <span class="thread-connector" aria-hidden="true" />
+        )}
+      </div>
+      <div class="nota-body">
+        <NotaHead persona={author} nota={shown} language={language} />
+        {parent && parentAuthor && (
+          <p class="nota-reply-to">
+            {`${ui.replyingTo} `}
+            <a href={routes.nota(language, parent.id)}>
+              @{parentAuthor.handle}
+            </a>
+          </p>
+        )}
+        <NotaText nota={shown} language={language} />
+        {quoted && quotedAuthor && (
+          <div
+            class="nota-quote"
+            role="link"
+            tabindex="0"
+            data-card-href={routes.nota(language, quoted.id)}
+          >
+            <NotaHead
+              persona={quotedAuthor}
+              nota={quoted}
+              language={language}
+              withInlineAvatar
+              linked={false}
+            />
+            <NotaText nota={quoted} language={language} />
+          </div>
+        )}
+        {isFocal && (
+          <p class="focal-meta">
+            {`${formatAbsoluteTimestamp(shown.published_at, language, true)} · ${ui.fictionalTimestamp}`}
+          </p>
+        )}
+        {themes.length > 0 && (
+          <div class="nota-theme-row">
+            {themes.map((theme) => (
+              <a class="theme-tag" href={routes.theme(language, theme.id)}>
+                {themeHashtag(theme, language)}
+              </a>
+            ))}
+          </div>
+        )}
+        <div class="nota-actions">
+          <a
+            class="action-button"
+            href={routes.nota(language, shown.id)}
+            aria-label={ui.threadAria(threadCount)}
+            title={ui.threadAria(threadCount)}
+          >
+            <Icon name="thread" />
+            {threadCount > 0 && <span aria-hidden="true">{threadCount}</span>}
+          </a>
+          {echoCount > 0 && (
+            <a
+              class="action-button"
+              href={`${routes.nota(language, shown.id)}#echo-section`}
+              aria-label={ui.echoAria(echoCount)}
+              title={ui.echoAria(echoCount)}
+            >
+              <Icon name="repost" />
+              <span aria-hidden="true">{echoCount}</span>
+            </a>
+          )}
+          <button
+            type="button"
+            class="action-button"
+            data-bookmark-id={shown.id}
+            aria-pressed="false"
+            aria-label={ui.bookmarkAria}
+            title={ui.bookmarkAria}
+          >
+            <Icon name="bookmark" />
+          </button>
+          <button
+            type="button"
+            class="action-button"
+            data-copy-citation
+            data-permalink={permalink}
+            data-author-name={author.name[language]}
+            aria-label={ui.copyAria}
+            title={ui.copyAria}
+          >
+            <Icon name="copy" />
+          </button>
+        </div>
+      </div>
+    </div>
+  </article>
+)}

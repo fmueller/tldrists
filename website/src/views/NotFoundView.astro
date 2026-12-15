@@ -1,0 +1,24 @@
+---
+import type { Language } from '../content/schema'
+import { getUi } from '../i18n/ui'
+import { routes } from '../domain/routes'
+import PageHeader from '../components/PageHeader.astro'
+import Layout from '../layouts/Layout.astro'
+
+interface Props {
+  language: Language
+}
+
+const { language } = Astro.props
+const ui = getUi(language)
+---
+
+<Layout language={language} title={ui.notFoundTitle}>
+  <PageHeader title={ui.notFoundTitle} language={language} />
+  <div class="empty-state">
+    <p>{ui.notFoundBody}</p>
+    <a class="button button-secondary" href={routes.feed(language)}>
+      {ui.openFeed}
+    </a>
+  </div>
+</Layout>

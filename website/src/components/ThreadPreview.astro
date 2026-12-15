@@ -1,0 +1,37 @@
+---
+import type { Language, Nota } from '../content/schema'
+import { getUi } from '../i18n/ui'
+import { countThreadReplies, participantsOfThread } from '../domain/library'
+import { routes } from '../domain/routes'
+import { getSite } from '../site'
+import Avatar from './Avatar.astro'
+import NotaCard from './NotaCard.astro'
+
+interface Props {
+  root: Nota
+  language: Language
+}
+
+const { root, language } = Astro.props
+const ui = getUi(language)
+const { library } = getSite()
+const participants = participantsOfThread(library, root.id)
+---
+
+<div class="thread-preview">
+  <NotaCard entry={root} language={language} />
+  <a class="thread-preview-footer" href={routes.nota(language, root.id)}>
+    <span class="avatar-stack">
+      {participants.map((persona) => (
+        <Avatar persona={persona} language={language} size={24} decorative />
+      ))}
+    </span>
+    <span>
+      {ui.threadSummary(
+        countThreadReplies(library, root.id),
+        participants.length,
+      )}
+    </span>
+    <span class="link-arrow">{ui.openThread}</span>
+  </a>
+</div>

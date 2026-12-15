@@ -1,0 +1,173 @@
+---
+import '../styles/fonts.css'
+import '../styles/tokens.css'
+import '../styles/global.css'
+import { LANGUAGES, type Language } from '../content/schema'
+import { getUi } from '../i18n/ui'
+import { routes, translatePath } from '../domain/routes'
+import { SITE_URL } from '../site'
+import Icon from '../components/Icon.astro'
+import Navigation, { type NavigationKey } from '../components/Navigation.astro'
+import Preferences from '../components/Preferences.astro'
+import Rail from '../components/Rail.astro'
+
+interface Props {
+  language: Language
+  title?: string
+  description?: string
+  active?: NavigationKey
+  contempla?: boolean
+}
+
+const { language, title, description, active, contempla = false } = Astro.props
+const ui = getUi(language)
+const pageTitle = title ? `${title} · ${ui.siteName}` : ui.siteName
+const pageDescription = description ?? ui.fictionStrip
+const path = Astro.url.pathname
+const canonical = new URL(path, SITE_URL).href
+const clientStrings = JSON.stringify(ui.client).replaceAll('<', '\\u003c')
+---
+
+<!doctype html>
+<html lang={language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonical} />
+    {LANGUAGES.map((other) => (
+      <link
+        rel="alternate"
+        hreflang={other}
+        href={new URL(translatePath(path, language, other), SITE_URL).href}
+      />
+    ))}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      // Applies the stored appearance before first paint, so dark mode never flashes light.
+      try {
+        const stored = JSON.parse(localStorage.getItem('tldrists:v1') ?? 'null')
+        if (stored && (stored.theme === 'light' || stored.theme === 'dark')) {
+          document.documentElement.dataset.theme = stored.theme
+        }
+      } catch {
+        // Storage blocked or corrupt: follow the system setting.
+      }
+    </script>
+  </head>
+  <body class:list={{ 'is-contempla': contempla }}>
+    <a class="skip-link" href="#main">
+      {ui.skipToContent}
+    </a>
+    <header class="topbar" id="topbar">
+      <a href={routes.home(language)} class="wordmark" aria-label={ui.siteName}>
+        TLDR<span class="wordmark-tail">ists</span>
+      </a>
+      <button
+        type="button"
+        class="icon-button"
+        aria-label={ui.settings}
+        aria-haspopup="dialog"
+        data-open-settings
+      >
+        <Icon name="gear" />
+      </button>
+    </header>
+    <div class="app">
+      <aside class="sidenav" id="sidenav">
+        <a
+          href={routes.home(language)}
+          aria-label={ui.siteName}
+          class="wordmark-link"
+        >
+          <span class="wordmark wordmark-full">
+            TLDR<span class="wordmark-tail">ists</span>
+          </span>
+          <span class="wordmark wordmark-compact">
+            T<span class="wordmark-tail">r</span>
+          </span>
+        </a>
+        <nav aria-label={ui.mainNavigation}>
+          <Navigation language={language} active={active} />
+        </nav>
+        <div class="sidenav-footer">
+          <div class="preference-row">
+            <Preferences language={language} show="language" />
+            <Preferences language={language} show="theme" />
+          </div>
+          <p class="small-print">{ui.localNote}</p>
+        </div>
+      </aside>
+      <main class="main" id="main" tabindex="-1">
+        <div class="view-enter">
+          <slot />
+        </div>
+      </main>
+      <Rail language={language} />
+    </div>
+    <nav class="bottomnav" id="bottomnav" aria-label={ui.mainNavigation}>
+      <Navigation language={language} active={active} bottom />
+    </nav>
+    <dialog
+      class="settings-sheet"
+      id="settings-sheet"
+      aria-labelledby="settings-title"
+    >
+      <div class="sheet-body">
+        <div class="sheet-head">
+          <h2 id="settings-title">{ui.settings}</h2>
+          <button
+            type="button"
+            class="icon-button"
+            aria-label={ui.closeSettings}
+            data-close-settings
+          >
+            <Icon name="close" />
+          </button>
+        </div>
+        <div class="sheet-row">
+          <span class="overline">{ui.languageSwitch}</span>
+          <Preferences language={language} show="language" />
+        </div>
+        <div class="sheet-row">
+          <span class="overline">{ui.themeSwitch}</span>
+          <Preferences language={language} show="theme" />
+        </div>
+        <p class="small-print">{ui.localNote}</p>
+        <div class="sheet-links">
+          <a href={routes.contempla(language)}>
+            <Icon name="contempla" />
+            {ui.navContempla}
+          </a>
+          <a href={routes.about(language)}>
+            <Icon name="info" />
+            {ui.navAbout}
+          </a>
+        </div>
+      </div>
+    </dialog>
+    <div
+      class="toast-region"
+      id="toast-region"
+      role="status"
+      aria-live="polite"
+    ></div>
+    <script
+      type="application/json"
+      id="client-strings"
+      set:html={clientStrings}
+    />
+    <script>
+      import '../scripts/app'
+    </script>
+  </body>
+</html>

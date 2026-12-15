@@ -1,0 +1,35 @@
+---
+import type { Language, Persona } from '../content/schema'
+import { formatLifespan } from '../domain/format'
+import { routes } from '../domain/routes'
+import Avatar from './Avatar.astro'
+import FollowButton from './FollowButton.astro'
+
+interface Props {
+  persona: Persona
+  language: Language
+  meta?: string
+  hidden?: boolean
+}
+
+const { persona, language, meta, hidden = false } = Astro.props
+---
+
+<li class="mini-persona" data-persona-slug={persona.slug} hidden={hidden}>
+  <a
+    href={routes.persona(language, persona.slug)}
+    tabindex="-1"
+    aria-hidden="true"
+  >
+    <Avatar persona={persona} language={language} size={36} decorative />
+  </a>
+  <div class="mini-persona-text">
+    <a class="mini-persona-name" href={routes.persona(language, persona.slug)}>
+      {persona.name[language]}
+    </a>
+    <span class="mini-persona-meta">
+      {meta ?? formatLifespan(persona, language)}
+    </span>
+  </div>
+  <FollowButton persona={persona} language={language} />
+</li>

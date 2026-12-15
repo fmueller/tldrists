@@ -1,0 +1,49 @@
+---
+import type { Language } from '../content/schema'
+import { getUi } from '../i18n/ui'
+import Icon from './Icon.astro'
+
+interface Props {
+  title: string
+  language: Language
+  backHref?: string
+  titleIsDecorative?: boolean
+  withFictionStrip?: boolean
+}
+
+const {
+  title,
+  language,
+  backHref,
+  titleIsDecorative = false,
+  withFictionStrip = false,
+} = Astro.props
+const ui = getUi(language)
+---
+
+<header class="page-header">
+  <div class="page-title-row">
+    {backHref && (
+      <a class="back-link" href={backHref} aria-label={ui.back} data-back-link>
+        <Icon name="back" />
+      </a>
+    )}
+    {titleIsDecorative ? (
+      <span class="page-title" aria-hidden="true">
+        {title}
+      </span>
+    ) : (
+      <h1 class="page-title" id="page-title">
+        {title}
+      </h1>
+    )}
+    <slot name="action" />
+  </div>
+  {withFictionStrip && (
+    <p class="fiction-strip">
+      <Icon name="quill" />
+      {ui.fictionStrip}
+    </p>
+  )}
+  <slot />
+</header>

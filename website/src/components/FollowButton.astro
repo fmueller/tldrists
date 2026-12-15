@@ -1,0 +1,23 @@
+---
+import type { Language, Persona } from '../content/schema'
+import { getUi } from '../i18n/ui'
+
+interface Props {
+  persona: Persona
+  language: Language
+}
+
+const { persona, language } = Astro.props
+const ui = getUi(language)
+---
+
+<button
+  type="button"
+  class="button follow-button"
+  data-follow-slug={persona.slug}
+  data-name={persona.name[language]}
+  aria-pressed="false"
+  aria-label={ui.followAria(persona.name[language])}
+>
+  {ui.follow}
+</button>

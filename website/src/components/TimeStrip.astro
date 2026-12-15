@@ -1,0 +1,65 @@
+---
+import type { Language, Persona } from '../content/schema'
+import { getUi } from '../i18n/ui'
+import { formatLifespan, formatYear } from '../domain/format'
+import { routes } from '../domain/routes'
+import { STRIP_TICK_YEARS, placeOnStrip, timePosition } from '../domain/time'
+import { getSite } from '../site'
+import Avatar from './Avatar.astro'
+
+interface Props {
+  personae: Persona[]
+  language: Language
+  dotSize?: number
+  compact?: boolean
+  highlight?: Persona
+  label?: string
+  caption?: string
+}
+
+const {
+  personae,
+  language,
+  dotSize = 30,
+  compact = false,
+  highlight,
+  label,
+  caption,
+} = Astro.props
+const ui = getUi(language)
+const { timeScale } = getSite()
+const placed = placeOnStrip(timeScale, personae)
+const rowCount = Math.max(1, ...placed.map((entry) => entry.row + 1))
+const percent = (year: number) => timePosition(timeScale, year) * 100
+const lifeStyle = highlight
+  ? `left:${percent(highlight.born)}%;width:${Math.max(1.5, percent(highlight.died) - percent(highlight.born))}%`
+  : undefined
+---
+
+<figure
+  class:list={['time-strip', { 'is-compact': compact }]}
+  aria-label={label ?? ui.timelineLabel}
+>
+  <div class="time-strip-track" style={`--rows:${rowCount};--dot:${dotSize}px`}>
+    {lifeStyle && (
+      <span class="time-strip-life" aria-hidden="true" style={lifeStyle} />
+    )}
+    {placed.map(({ persona, position, row }) => (
+      <a
+        class="time-strip-dot"
+        href={routes.persona(language, persona.slug)}
+        title={`${persona.name[language]}, ${formatLifespan(persona, language)}`}
+        style={`left:${position}%;--row:${row}`}
+      >
+        <Avatar persona={persona} language={language} size={dotSize} />
+      </a>
+    ))}
+  </div>
+  <div class="time-strip-bar" aria-hidden="true"></div>
+  <div class="time-strip-ticks" aria-hidden="true">
+    {STRIP_TICK_YEARS.map((year) => (
+      <span style={`left:${percent(year)}%`}>{formatYear(year, language)}</span>
+    ))}
+  </div>
+  {caption && <figcaption class="small-print">{caption}</figcaption>}
+</figure>

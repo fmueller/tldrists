@@ -1,0 +1,53 @@
+---
+import type { Language } from '../content/schema'
+import { getUi } from '../i18n/ui'
+import { getSite, REPOSITORY_URL } from '../site'
+import PageHeader from '../components/PageHeader.astro'
+import Layout from '../layouts/Layout.astro'
+
+interface Props {
+  language: Language
+}
+
+const { language } = Astro.props
+const ui = getUi(language)
+const { library } = getSite()
+const untranslated = library.notae.filter(
+  (nota) => nota.text && !nota.text.de,
+).length
+---
+
+<Layout language={language} title={ui.aboutTitle} active="about">
+  <PageHeader title={ui.aboutTitle} language={language} />
+  <div class="prose">
+    {ui.aboutSections.map(([heading, body]) => (
+      <section>
+        <h2>{heading}</h2>
+        <p>{body}</p>
+      </section>
+    ))}
+    <section>
+      <h2>{ui.statusHeading}</h2>
+      <p>{ui.statusBody}</p>
+      <p>
+        {ui.contentCounts(
+          library.notae.length,
+          library.personae.length,
+          library.themes.length,
+        )}
+      </p>
+      {language === 'de' && untranslated > 0 && (
+        <p>{ui.translationGaps(untranslated)}</p>
+      )}
+    </section>
+    <section>
+      <h2>{ui.sourceHeading}</h2>
+      <p>{ui.sourceBody}</p>
+      <p>
+        <a class="link-arrow" href={REPOSITORY_URL}>
+          {ui.sourceLink}
+        </a>
+      </p>
+    </section>
+  </div>
+</Layout>

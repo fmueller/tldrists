@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    rect { fill: #faf9f6; }
+    text { fill: #1a1a1a; }
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #2e2c28; }
+      text { fill: #f4f0e9; }
+    }
+  </style>
+  <rect width="32" height="32" rx="7" />
+  <text x="16" y="24" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-weight="700" font-size="24">T</text>
+</svg>

@@ -1,0 +1,26 @@
+---
+import type { Language, Nota } from '../content/schema'
+import { getUi } from '../i18n/ui'
+import { localize, paragraphs } from '../domain/format'
+
+interface Props {
+  nota: Nota
+  language: Language
+  className?: string
+}
+
+const { nota, language, className = 'nota-text' } = Astro.props
+const ui = getUi(language)
+const localized = localize(nota.text, language)
+---
+
+<div class={className} lang={localized.language} data-nota-text>
+  {paragraphs(localized.value).map((paragraph) => (
+    <p>{paragraph}</p>
+  ))}
+</div>
+{localized.isFallback && (
+  <p class="nota-fallback">
+    {ui.fallbackLabel(ui.languageNames[localized.language])}
+  </p>
+)}

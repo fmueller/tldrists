@@ -1,0 +1,52 @@
+---
+import type { Language, Nota, Persona } from '../content/schema'
+import { getUi } from '../i18n/ui'
+import { formatAbsoluteTimestamp } from '../domain/format'
+import { routes } from '../domain/routes'
+import Avatar from './Avatar.astro'
+
+interface Props {
+  persona: Persona
+  nota: Nota
+  language: Language
+  withInlineAvatar?: boolean
+  /** Quoted Notae are one link as a whole, so their name and time are plain text. */
+  linked?: boolean
+}
+
+const {
+  persona,
+  nota,
+  language,
+  withInlineAvatar = false,
+  linked = true,
+} = Astro.props
+const NameTag = linked ? 'a' : 'span'
+const ui = getUi(language)
+const absolute = formatAbsoluteTimestamp(nota.published_at, language, true)
+---
+
+<div class="nota-head">
+  {withInlineAvatar && (
+    <Avatar persona={persona} language={language} size={22} decorative />
+  )}
+  <NameTag
+    class="nota-name"
+    href={linked ? routes.persona(language, persona.slug) : undefined}
+  >
+    {persona.name[language]}
+  </NameTag>
+  <span class="nota-handle">@{persona.handle}</span>
+  <span class="nota-separator" aria-hidden="true">
+    ·
+  </span>
+  <NameTag
+    class="nota-time"
+    href={linked ? routes.nota(language, nota.id) : undefined}
+    title={`${absolute} · ${ui.fictionalTimestamp}`}
+  >
+    <time datetime={nota.published_at} data-relative>
+      {formatAbsoluteTimestamp(nota.published_at, language)}
+    </time>
+  </NameTag>
+</div>

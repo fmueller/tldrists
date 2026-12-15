@@ -1,0 +1,52 @@
+---
+import { LANGUAGES, type Language } from '../content/schema'
+import { getUi } from '../i18n/ui'
+import { translatePath } from '../domain/routes'
+import Icon from './Icon.astro'
+
+interface Props {
+  language: Language
+  show: 'language' | 'theme'
+}
+
+const { language, show } = Astro.props
+const ui = getUi(language)
+const path = Astro.url.pathname
+const themeChoices = [
+  { value: 'system', icon: 'system', label: ui.themeSystem },
+  { value: 'light', icon: 'sun', label: ui.themeLight },
+  { value: 'dark', icon: 'moon', label: ui.themeDark },
+] as const
+---
+
+{show === 'language' ? (
+  <div class="segmented" role="group" aria-label={ui.languageSwitch}>
+    {LANGUAGES.map((other) => (
+      <a
+        href={translatePath(path, language, other)}
+        lang={other}
+        hreflang={other}
+        data-language-link={other}
+        aria-current={other === language ? 'true' : undefined}
+        title={getUi(other).languageNames[other]}
+      >
+        {other.toUpperCase()}
+      </a>
+    ))}
+  </div>
+) : (
+  <div class="segmented" role="group" aria-label={ui.themeSwitch}>
+    {themeChoices.map((choice) => (
+      <button
+        type="button"
+        data-theme-choice={choice.value}
+        aria-pressed={choice.value === 'system' ? 'true' : 'false'}
+        aria-label={choice.label}
+        title={choice.label}
+      >
+        <Icon name={choice.icon} />
+        <span class="segmented-label">{choice.label}</span>
+      </button>
+    ))}
+  </div>
+)}

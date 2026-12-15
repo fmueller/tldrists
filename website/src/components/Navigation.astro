@@ -1,0 +1,100 @@
+---
+import type { Language } from '../content/schema'
+import { getUi } from '../i18n/ui'
+import { routes } from '../domain/routes'
+import Icon from './Icon.astro'
+import type { IconName } from './icons'
+
+export type NavigationKey =
+  'home' | 'feed' | 'personae' | 'salons' | 'contempla' | 'saved' | 'about'
+
+interface Props {
+  language: Language
+  active?: NavigationKey | undefined
+  bottom?: boolean
+}
+
+const { language, active, bottom = false } = Astro.props
+const ui = getUi(language)
+
+const items: {
+  key: NavigationKey
+  icon: IconName
+  label: string
+  shortLabel?: string
+  href: string
+  inBottomNav: boolean
+}[] = [
+  {
+    key: 'home',
+    icon: 'home',
+    label: ui.navHome,
+    href: routes.home(language),
+    inBottomNav: true,
+  },
+  {
+    key: 'feed',
+    icon: 'feed',
+    label: ui.navFeed,
+    href: routes.feed(language),
+    inBottomNav: true,
+  },
+  {
+    key: 'personae',
+    icon: 'personae',
+    label: ui.navPersonae,
+    href: routes.personae(language),
+    inBottomNav: true,
+  },
+  {
+    key: 'salons',
+    icon: 'salon',
+    label: ui.navSalons,
+    shortLabel: ui.navSalonShort,
+    href: routes.salons(language),
+    inBottomNav: true,
+  },
+  {
+    key: 'contempla',
+    icon: 'contempla',
+    label: ui.navContempla,
+    href: routes.contempla(language),
+    inBottomNav: false,
+  },
+  {
+    key: 'saved',
+    icon: 'bookmark',
+    label: ui.navSaved,
+    href: routes.saved(language),
+    inBottomNav: true,
+  },
+  {
+    key: 'about',
+    icon: 'info',
+    label: ui.navAbout,
+    href: routes.about(language),
+    inBottomNav: false,
+  },
+]
+const shown = items.filter((item) => !bottom || item.inBottomNav)
+---
+
+<ul class="nav-list">
+  {shown.map((item) => (
+    <li>
+      <a
+        class="nav-link"
+        href={item.href}
+        aria-current={active === item.key ? 'page' : undefined}
+      >
+        <Icon
+          name={item.icon}
+          filled={active === item.key && item.icon === 'bookmark'}
+        />
+        <span class="nav-label">
+          {bottom && item.shortLabel ? item.shortLabel : item.label}
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>

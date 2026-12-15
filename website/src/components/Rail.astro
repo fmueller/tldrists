@@ -1,0 +1,69 @@
+---
+import type { Language } from '../content/schema'
+import { getUi } from '../i18n/ui'
+import { sortChronologically, themeUsageCounts } from '../domain/library'
+import { routes } from '../domain/routes'
+import { getSite } from '../site'
+import MiniPersona from './MiniPersona.astro'
+import SalonTeaser from './SalonTeaser.astro'
+
+interface Props {
+  language: Language
+}
+
+const { language } = Astro.props
+const ui = getUi(language)
+const { library } = getSite()
+const salon = library.salons[0]
+const topThemes = themeUsageCounts(library).slice(0, 10)
+const personae = sortChronologically(library.personae)
+const step = Math.max(1, Math.floor(personae.length / 3))
+const suggested = new Set(
+  personae
+    .filter((_, index) => index % step === 0)
+    .slice(0, 3)
+    .map((persona) => persona.slug),
+)
+---
+
+<aside class="rail" id="rail" aria-label={ui.railLabel}>
+  <section class="rail-block fiction-block">
+    <h2>{ui.fictionTitle}</h2>
+    <p>{ui.fictionBody}</p>
+    <a class="link-arrow" href={routes.about(language)}>
+      {ui.readMore}
+    </a>
+  </section>
+  {salon && (
+    <section class="rail-block">
+      <h2>{ui.salonTeaserTitle}</h2>
+      <SalonTeaser salon={salon} language={language} />
+    </section>
+  )}
+  <section class="rail-block">
+    <h2>{ui.themesTitle}</h2>
+    <div class="chip-cloud">
+      {topThemes.map(({ theme, count }) => (
+        <a class="chip is-small" href={routes.theme(language, theme.id)}>
+          #{theme.name[language]}
+          <span class="chip-count">{count}</span>
+        </a>
+      ))}
+    </div>
+    <a class="link-arrow" href={routes.themes(language)}>
+      {ui.allThemesLink}
+    </a>
+  </section>
+  <section class="rail-block" data-suggestions>
+    <h2>{ui.discoverTitle}</h2>
+    <ul class="mini-persona-list">
+      {personae.map((persona) => (
+        <MiniPersona
+          persona={persona}
+          language={language}
+          hidden={!suggested.has(persona.slug)}
+        />
+      ))}
+    </ul>
+  </section>
+</aside>

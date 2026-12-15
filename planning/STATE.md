@@ -1,6 +1,6 @@
 ---
 schema_version: 1
-updated_at: "2026-12-15T01:34:05Z"
+updated_at: "2026-12-15T01:34:40Z"
 active_spec_version: v0.1.0
 active_spec_path: specs/v0.1.0.md
 current_task: ""
@@ -8,7 +8,7 @@ current_task_title: ""
 status_summary: idle
 blockers: []
 next_action: Select the next eligible task
-last_verification_result: pass for T-002-move-the-design-system-into-design-with-a-design at 2026-12-15T01:34:05Z
+last_verification_result: pass for T-004-build-the-astro-website-shell-and-silhouettes at 2026-12-15T01:34:40Z
 relevant_artifacts: []
 continuation_notes:
     - This repository is using manual Taskrail-style workflow scaffolding until the product replaces more of the bootstrap steps.
@@ -34,7 +34,7 @@ continuation_notes:
 
 ## Last Verification
 
-- pass for T-002-move-the-design-system-into-design-with-a-design at 2026-12-15T01:34:05Z
+- pass for T-004-build-the-astro-website-shell-and-silhouettes at 2026-12-15T01:34:40Z
 
 ## Next Action
 
@@ -50,8 +50,8 @@ continuation_notes:
 
 ## Task Counts
 
-- todo: 9
+- todo: 8
 - in_progress: 0
-- completed: 4
+- completed: 5
 - blocked: 0
 - cancelled: 0
