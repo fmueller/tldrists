@@ -1,12 +1,12 @@
 ---
 id: T-018-animate-page-changes-with-view-transitions
 title: Animate page changes with view transitions
-status: todo
+status: completed
 priority: medium
 spec_ref: specs/v0.1.0.md#app-feel-and-installation
 dependencies:
     - T-015-fix-the-phone-and-tablet-layout
-updated_at: "2026-12-15T18:23:12Z"
+updated_at: "2026-12-15T18:42:14Z"
 ---
 
 # T-018-animate-page-changes-with-view-transitions Animate page changes with view transitions
@@ -26,3 +26,6 @@ Page changes cut hard. Add cross-document view transitions so the site feels lik
 - TODO: record verification evidence paths.
 
 ## Implementation Notes
+
+- 2026-12-15T18:42:14Z: Cross-document view transitions keep navigation, top bar and rail in place and fade the main column; older browsers keep the load fade; reduced motion turns both off.
+- 2026-12-15T18:42:14Z: verification pass

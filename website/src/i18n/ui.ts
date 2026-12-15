@@ -182,6 +182,10 @@ const en = {
     'Use the bookmark on any Nota. It is stored only in this browser.',
   followingEmpty: 'You don’t follow any Persona yet.',
 
+  offlineTitle: 'You are offline',
+  offlineBody:
+    'This page is not saved on this device yet. Pages you have opened before still work without a connection.',
+  offlineRetry: 'Try again',
   notFoundTitle: 'Page not found',
   notFoundBody:
     'This page does not exist, or not any more. The feed is a good place to start again.',
@@ -437,6 +441,10 @@ const de: UiStrings = {
     'Nutze das Lesezeichen an einer Nota. Es wird nur in diesem Browser gespeichert.',
   followingEmpty: 'Du folgst noch keiner Persona.',
 
+  offlineTitle: 'Du bist offline',
+  offlineBody:
+    'Diese Seite ist auf diesem Gerät noch nicht gespeichert. Seiten, die du schon geöffnet hast, funktionieren auch ohne Verbindung.',
+  offlineRetry: 'Erneut versuchen',
   notFoundTitle: 'Seite nicht gefunden',
   notFoundBody:
     'Diese Seite gibt es nicht oder nicht mehr. Der Feed ist ein guter Ort für einen neuen Anfang.',

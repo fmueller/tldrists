@@ -34,6 +34,11 @@ release workflow refuses to publish otherwise.
 - Follows, bookmarks and appearance stay in the browser, survive corrupt
   stored data and apply before the first paint.
 - Copying a Nota copies a citation labelled as fiction with its permalink.
+- The site can be installed as an app on phones and desktops and opens
+  pages already visited without a connection; other pages show an offline
+  notice.
+- Pages change with a short fade while the navigation stays in place,
+  unless the reader asks for reduced motion.
 - CI for the generator, the website, Playwright journeys with axe in light
   and dark, the guard suites, and a security workflow that audits
   dependencies and workflows.

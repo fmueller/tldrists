@@ -17,7 +17,7 @@ Instructions for coding agents working on TLDRists, a fictional social network o
 - While iterating: `pnpm --dir website vitest run tests/unit/<file>.test.ts`, `pnpm --dir website exec playwright test -g "<title>"`, `uv run --directory generator pytest -k <name>`.
 - `uv run --directory generator tldrists-gen content validate ../content` checks every content file and reference.
 - `pnpm --dir website build:preview` writes `website/dist-preview/`, a copy with relative links that works from any base path (a private claude.ai artifact or the file system). Artifact hosting reserves names starting with `_`, so `_astro/` becomes `assets/`.
-- `pnpm --dir website tokens` regenerates `website/src/styles/tokens.css` from `design/tokens.json`; `pnpm --dir website design check` checks the design system for drift.
+- `pnpm --dir website tokens` regenerates `website/src/styles/tokens.css` from `design/tokens.json`; `pnpm --dir website design check` checks the design system for drift. `pnpm --dir website icons` renders the app icons in `website/public/icons/` from the brand font.
 - Format with the tools, not by hand: `pnpm --dir website exec prettier --write <files>` (no semicolons, single quotes) and `uv run --directory generator ruff format`.
 
 ## Architecture rules

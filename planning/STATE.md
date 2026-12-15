@@ -1,6 +1,6 @@
 ---
 schema_version: 1
-updated_at: "2026-12-15T18:37:07Z"
+updated_at: "2026-12-15T18:42:14Z"
 active_spec_version: v0.1.0
 active_spec_path: specs/v0.1.0.md
 current_task: ""
@@ -8,7 +8,7 @@ current_task_title: ""
 status_summary: idle
 blockers: []
 next_action: Select the next eligible task
-last_verification_result: pass for T-017-keep-the-appearance-switch-working-inside-other at 2026-12-15T18:37:07Z
+last_verification_result: pass for T-019-make-the-site-an-installable-progressive-web-app at 2026-12-15T18:42:14Z
 relevant_artifacts: []
 continuation_notes:
     - This repository is using manual Taskrail-style workflow scaffolding until the product replaces more of the bootstrap steps.
@@ -34,7 +34,7 @@ continuation_notes:
 
 ## Last Verification
 
-- pass for T-017-keep-the-appearance-switch-working-inside-other at 2026-12-15T18:37:07Z
+- pass for T-019-make-the-site-an-installable-progressive-web-app at 2026-12-15T18:42:14Z
 
 ## Next Action
 
@@ -50,8 +50,8 @@ continuation_notes:
 
 ## Task Counts
 
-- todo: 2
+- todo: 0
 - in_progress: 0
-- completed: 17
+- completed: 19
 - blocked: 0
 - cancelled: 0

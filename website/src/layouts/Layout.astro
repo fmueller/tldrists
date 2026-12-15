@@ -6,6 +6,7 @@ import { LANGUAGES, type Language } from '../content/schema'
 import { getUi } from '../i18n/ui'
 import { routes, translatePath } from '../domain/routes'
 import { SITE_URL } from '../site'
+import { tokenColour } from '../pwa/manifest'
 import AvatarDefinitions from '../components/AvatarDefinitions.astro'
 import Icon from '../components/Icon.astro'
 import Navigation, { type NavigationKey } from '../components/Navigation.astro'
@@ -18,9 +19,17 @@ interface Props {
   description?: string
   active?: NavigationKey
   contempla?: boolean
+  noindex?: boolean
 }
 
-const { language, title, description, active, contempla = false } = Astro.props
+const {
+  language,
+  title,
+  description,
+  active,
+  contempla = false,
+  noindex = false,
+} = Astro.props
 const ui = getUi(language)
 const pageTitle = title ? `${title} · ${ui.siteName}` : ui.siteName
 const pageDescription = description ?? ui.fictionStrip
@@ -48,6 +57,23 @@ const clientStrings = JSON.stringify(ui.client).replaceAll('<', '\\u003c')
       />
     ))}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="TLDRists" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: light)"
+      content={tokenColour('background', 'light')}
+    />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: dark)"
+      content={tokenColour('background', 'dark')}
+    />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonical} />

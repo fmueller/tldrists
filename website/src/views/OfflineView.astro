@@ -1,0 +1,28 @@
+---
+import type { Language } from '../content/schema'
+import { getUi } from '../i18n/ui'
+import { routes } from '../domain/routes'
+import PageHeader from '../components/PageHeader.astro'
+import Layout from '../layouts/Layout.astro'
+
+interface Props {
+  language: Language
+}
+
+const { language } = Astro.props
+const ui = getUi(language)
+---
+
+<Layout language={language} title={ui.offlineTitle} noindex>
+  <PageHeader title={ui.offlineTitle} language={language} />
+  <div class="empty-state">
+    <p>{ui.offlineBody}</p>
+    <a
+      class="button button-secondary"
+      href={routes.home(language)}
+      data-offline-retry
+    >
+      {ui.offlineRetry}
+    </a>
+  </div>
+</Layout>

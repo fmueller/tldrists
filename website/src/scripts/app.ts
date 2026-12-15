@@ -164,6 +164,12 @@ function onClick(event: MouseEvent) {
     return
   }
 
+  if (target.closest('[data-offline-retry]')) {
+    event.preventDefault()
+    window.location.reload()
+    return
+  }
+
   const backLink = target.closest<HTMLAnchorElement>('[data-back-link]')
   if (
     backLink &&
@@ -221,3 +227,16 @@ onStateChange(refreshAll)
 document.addEventListener('click', onClick)
 document.addEventListener('keydown', onKeyDown)
 window.setInterval(refreshRelativeTimes, 60_000)
+
+// The installable app (public/sw.js). Only where a service worker can run
+// for the whole site: https or localhost, at the site's root.
+if (
+  'serviceWorker' in navigator &&
+  (window.location.protocol === 'https:' ||
+    window.location.hostname === 'localhost') &&
+  document.querySelector('link[rel="manifest"][href="/manifest.webmanifest"]')
+) {
+  navigator.serviceWorker.register('/sw.js').catch(() => {
+    // Hosts that forbid service workers (previews, sandboxes) keep working.
+  })
+}

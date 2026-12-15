@@ -151,6 +151,7 @@ The attribute line under a silhouette (an object or symbol linked to the Persona
 ## Motion
 
 - Durations: `--duration-small` for hovers, `--duration-component` for menus and sheets, `--duration-view` for view changes.
+- Page changes use cross-document view transitions so the site feels like an app: navigation, top bar and rail stay in place, the main column fades out quickly and fades in while lifting 8 px over `--duration-view`. Browsers without view transitions show a short fade on load instead.
 - No bouncing, parallax or constantly moving decoration.
 - With `prefers-reduced-motion: reduce`, transitions drop to none; everything stays usable.
 

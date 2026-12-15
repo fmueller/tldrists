@@ -1,0 +1,13 @@
+---
+import type { Language } from '../../../content/schema'
+import { languagePaths } from '../../../site'
+import View from '../../../views/OfflineView.astro'
+
+export function getStaticPaths() {
+  return languagePaths(() => [{ params: {}, props: {} }])
+}
+
+const { language } = Astro.props as { language: Language }
+---
+
+<View language={language} />

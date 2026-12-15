@@ -1358,8 +1358,12 @@ button {
   }
 }
 
-.view-enter {
-  animation: view-in 240ms ease-out;
+/* Browsers with cross-document view transitions animate page changes there
+   (see "Page transitions"); the others get this short fade on load. */
+@supports not (view-transition-name: none) {
+  .view-enter {
+    animation: view-in 240ms ease-out;
+  }
 }
 
 @keyframes view-in {
@@ -2456,8 +2460,10 @@ body.is-contempla {
   text-decoration: underline;
 }
 
-.contempla-enter .contempla-stage {
-  animation: contempla-in 420ms ease-out;
+@supports not (view-transition-name: none) {
+  .contempla-enter .contempla-stage {
+    animation: contempla-in 420ms ease-out;
+  }
 }
 
 @keyframes contempla-in {
@@ -2866,4 +2872,64 @@ body.is-contempla {
 .af90 {
   fill: color-mix(in srgb, var(--tone) 90%, var(--color-avatar-ink));
   stroke: color-mix(in srgb, var(--tone) 90%, var(--color-avatar-ink));
+}
+
+/* ---------- Page transitions ---------- */
+
+/* Same-origin navigations cross-fade like an app: the chrome (navigation,
+   top bar, rail) stays put, the main column fades and lifts slightly. */
+@view-transition {
+  navigation: auto;
+}
+
+.sidenav {
+  view-transition-name: sidenav;
+}
+
+.topbar {
+  view-transition-name: topbar;
+}
+
+.bottomnav {
+  view-transition-name: bottomnav;
+}
+
+.rail {
+  view-transition-name: rail;
+}
+
+.main {
+  view-transition-name: main;
+}
+
+::view-transition-group(*) {
+  animation-duration: var(--duration-view);
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+::view-transition-old(main) {
+  animation: page-out 140ms ease-in both;
+}
+
+::view-transition-new(main) {
+  animation: page-in var(--duration-view) cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
 }

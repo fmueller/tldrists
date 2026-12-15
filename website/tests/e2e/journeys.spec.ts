@@ -125,3 +125,39 @@ test('Contempla opens on the newest Nota as the first', async ({ page }) => {
   await page.keyboard.press('ArrowRight')
   await expect(page.locator('.contempla-position')).toHaveText(/^2 \/ \d+$/)
 })
+
+test('the site can be installed and works offline', async ({
+  page,
+  context,
+}) => {
+  await page.goto('/')
+  const href = await page.locator('link[rel="manifest"]').getAttribute('href')
+  const manifest = await (await page.request.get(href ?? '')).json()
+  expect(manifest).toMatchObject({
+    name: 'TLDRists',
+    display: 'standalone',
+    start_url: '/',
+  })
+  for (const icon of manifest.icons as { src: string }[]) {
+    expect((await page.request.get(icon.src)).ok(), icon.src).toBe(true)
+  }
+  expect(
+    manifest.icons.some(
+      (icon: { purpose: string }) => icon.purpose === 'maskable',
+    ),
+  ).toBe(true)
+
+  await page.evaluate(() => navigator.serviceWorker.ready)
+  await page.reload()
+  await page.goto('/about/')
+  await context.setOffline(true)
+  await page.goto('/about/')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'About TLDRists',
+  )
+  await page.goto('/themes/crowd/')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'You are offline',
+  )
+  await context.setOffline(false)
+})

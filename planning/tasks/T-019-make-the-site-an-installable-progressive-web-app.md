@@ -1,12 +1,12 @@
 ---
 id: T-019-make-the-site-an-installable-progressive-web-app
 title: Make the site an installable progressive web app
-status: todo
+status: completed
 priority: medium
 spec_ref: specs/v0.1.0.md#app-feel-and-installation
 dependencies:
     - T-014-render-silhouettes-on-iphone-and-in-every-engine
-updated_at: "2026-12-15T18:23:12Z"
+updated_at: "2026-12-15T18:42:14Z"
 ---
 
 # T-019-make-the-site-an-installable-progressive-web-app Make the site an installable progressive web app
@@ -27,3 +27,6 @@ Make the site installable: manifest, icons, theme colour, standalone display and
 - TODO: record verification evidence paths.
 
 ## Implementation Notes
+
+- 2026-12-15T18:42:14Z: Manifest from tokens, PNG icons rendered from the brand font (pnpm icons), service worker with network-first pages, cached assets and an offline page per language; e2e checks manifest, icons and offline behaviour.
+- 2026-12-15T18:42:14Z: verification pass
