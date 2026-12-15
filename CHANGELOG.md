@@ -52,5 +52,7 @@ release workflow refuses to publish otherwise.
 
 ### Security
 
+- Actions are pinned to commit SHAs and check out without persisted
+  credentials. Dependabot waits seven days before proposing a new release.
 - `css-what` is raised to 8.1 for the stack exhaustion advisories
   GHSA-2xp8-p559-r942 and GHSA-9j36-46c5-8qff.

@@ -1,12 +1,12 @@
 ---
 id: T-013-fix-known-dependency-and-workflow-security
 title: Fix known dependency and workflow security findings
-status: todo
+status: completed
 priority: high
 spec_ref: specs/v0.1.0.md#dependency-and-security-upkeep
 dependencies:
     - T-006-set-up-ci-for-website-generator-and-content
-updated_at: "2026-12-15T01:08:47Z"
+updated_at: "2026-12-15T01:35:30Z"
 ---
 
 # T-013-fix-known-dependency-and-workflow-security Fix known dependency and workflow security findings
@@ -26,3 +26,6 @@ Fix known vulnerabilities in dependencies and findings in the workflows. See spe
 - TODO: record verification evidence paths.
 
 ## Implementation Notes
+
+- 2026-12-15T01:35:30Z: Security workflow (pnpm audit, pip-audit, zizmor); css-what override; persist-credentials off everywhere
+- 2026-12-15T01:35:30Z: verification pass

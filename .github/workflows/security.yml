@@ -1,0 +1,71 @@
+name: Security
+
+# Known vulnerabilities in locked dependencies and risky patterns in the
+# workflows themselves. Runs on changes to lockfiles or workflows and weekly,
+# because new advisories appear without any change here.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * 1'
+  pull_request:
+    paths:
+      - '.github/**'
+      - 'website/package.json'
+      - 'website/pnpm-lock.yaml'
+      - 'generator/pyproject.toml'
+      - 'generator/uv.lock'
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/**'
+      - 'website/package.json'
+      - 'website/pnpm-lock.yaml'
+      - 'generator/pyproject.toml'
+      - 'generator/uv.lock'
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  dependencies:
+    name: Dependency audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup toolchain
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+
+      - name: Audit npm dependencies
+        run: pnpm --dir website audit --prod --audit-level moderate
+
+      - name: Audit Python dependencies
+        working-directory: generator
+        run: |
+          uv export --locked --no-hashes --no-emit-project --format requirements-txt > "$RUNNER_TEMP/requirements.txt"
+          uvx pip-audit --strict --disable-pip -r "$RUNNER_TEMP/requirements.txt"
+
+  workflows:
+    name: Workflow audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup toolchain
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+
+      - name: Audit workflows with zizmor
+        run: uvx zizmor --persona regular --min-severity medium .github/workflows
