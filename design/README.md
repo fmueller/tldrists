@@ -115,7 +115,7 @@ Three families, all served from the site's own domain:
 
 ## Wordmark
 
-"TLDRists" set in Playfair Display 700, `--color-text` on `--color-background`. No symbol, no robot, no crest. The favicon is the letter T in the same face.
+"TLDRists" set in Playfair Display 700, `--color-text` on `--color-background`. No symbol, no robot, no crest. The favicon is the letter T in the same face. The app icon (home screen, installed app) is "Tr": the "T" in 700 and an italic "r" in `--color-primary` on `--color-background`, in the light colours for both themes (approved by Felix, 2026-12-15). `pnpm --dir website icons` renders it.
 
 ## Layout
 
