@@ -2,12 +2,12 @@
 import '../styles/fonts.css'
 import '../styles/tokens.css'
 import '../styles/global.css'
+import '../generated/avatars/avatars.css'
 import { LANGUAGES, type Language } from '../content/schema'
 import { getUi } from '../i18n/ui'
 import { routes, translatePath } from '../domain/routes'
 import { SITE_URL } from '../site'
 import { tokenColour } from '../pwa/manifest'
-import AvatarDefinitions from '../components/AvatarDefinitions.astro'
 import Icon from '../components/Icon.astro'
 import Navigation, { type NavigationKey } from '../components/Navigation.astro'
 import Preferences from '../components/Preferences.astro'
@@ -188,7 +188,6 @@ const clientStrings = JSON.stringify(ui.client).replaceAll('<', '\\u003c')
       role="status"
       aria-live="polite"
     ></div>
-    <AvatarDefinitions />
     <script
       type="application/json"
       id="client-strings"

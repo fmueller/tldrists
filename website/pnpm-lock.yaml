@@ -45,6 +45,9 @@ importers:
       prettier-plugin-astro:
         specifier: ^1.1.2
         version: 1.1.2(prettier@3.10.3)
+      sharp:
+        specifier: 0.35.6
+        version: 0.35.6(@types/node@24.19.5)
       tsx:
         specifier: ^4.23.15
         version: 4.23.16
@@ -2357,22 +2360,16 @@ packages:
     resolution: {integrity: sha512-9K2k72s4n7rV9s4bX0MyjbX9iBribvKZbBJKuEmTCZfeWJXs6Yh7bGpY4eoc7UufAjvpheBqwyZCOIPBvxCv0A==}
     peerDependencies:
       '@volar/language-service': ~2.4.0
-      typescript: '*'
     peerDependenciesMeta:
       '@volar/language-service':
-        optional: true
-      typescript:
         optional: true
 
   volar-service-typescript@0.0.71:
     resolution: {integrity: sha512-yTtM/BVT6hoyEYnDtaCyAtNhdNeS/mhTTABlBOdw3NNiRBUin3IznFJpgfjer4c6RYopiPjjQjc9VFhxVl1mLw==}
     peerDependencies:
       '@volar/language-service': ~2.4.0
-      typescript: '*'
     peerDependenciesMeta:
       '@volar/language-service':
-        optional: true
-      typescript:
         optional: true
 
   volar-service-yaml@0.0.71:
@@ -2636,8 +2633,8 @@ snapshots:
       volar-service-emmet: 0.0.71(@volar/language-service@2.4.33(typescript@6.0.3))
       volar-service-html: 0.0.71(@volar/language-service@2.4.33(typescript@6.0.3))
       volar-service-prettier: 0.0.71(@volar/language-service@2.4.33(typescript@6.0.3))(prettier@3.10.3)
-      volar-service-typescript: 0.0.71(@volar/language-service@2.4.33(typescript@6.0.3))(typescript@6.0.3)
-      volar-service-typescript-twoslash-queries: 0.0.71(@volar/language-service@2.4.33(typescript@6.0.3))(typescript@6.0.3)
+      volar-service-typescript: 0.0.71(@volar/language-service@2.4.33(typescript@6.0.3))
+      volar-service-typescript-twoslash-queries: 0.0.71(@volar/language-service@2.4.33(typescript@6.0.3))
       volar-service-yaml: 0.0.71(@volar/language-service@2.4.33(typescript@6.0.3))
       vscode-html-languageservice: 5.6.2
       vscode-uri: 3.2.0
@@ -2971,8 +2968,7 @@ snapshots:
 
   '@humanwhocodes/retry@0.4.3': {}
 
-  '@img/colour@1.1.0':
-    optional: true
+  '@img/colour@1.1.0': {}
 
   '@img/sharp-darwin-arm64@0.35.6':
     optionalDependencies:
@@ -4370,7 +4366,6 @@ snapshots:
       '@img/sharp-win32-ia32': 0.35.6
       '@img/sharp-win32-x64': 0.35.6
       '@types/node': 24.19.5
-    optional: true
 
   shebang-command@2.0.0:
     dependencies:
@@ -4643,14 +4638,13 @@ snapshots:
       '@volar/language-service': 2.4.33(typescript@6.0.3)
       prettier: 3.10.3
 
-  volar-service-typescript-twoslash-queries@0.0.71(@volar/language-service@2.4.33(typescript@6.0.3))(typescript@6.0.3):
+  volar-service-typescript-twoslash-queries@0.0.71(@volar/language-service@2.4.33(typescript@6.0.3)):
     dependencies:
       vscode-uri: 3.2.0
     optionalDependencies:
       '@volar/language-service': 2.4.33(typescript@6.0.3)
-      typescript: 6.0.3
 
-  volar-service-typescript@0.0.71(@volar/language-service@2.4.33(typescript@6.0.3))(typescript@6.0.3):
+  volar-service-typescript@0.0.71(@volar/language-service@2.4.33(typescript@6.0.3)):
     dependencies:
       path-browserify: 1.0.1
       semver: 7.8.6
@@ -4660,7 +4654,6 @@ snapshots:
       vscode-uri: 3.2.0
     optionalDependencies:
       '@volar/language-service': 2.4.33(typescript@6.0.3)
-      typescript: 6.0.3
 
   volar-service-yaml@0.0.71(@volar/language-service@2.4.33(typescript@6.0.3)):
     dependencies:

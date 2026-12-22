@@ -1,7 +1,6 @@
 ---
 import type { Language, Persona } from '../content/schema'
 import { getUi } from '../i18n/ui'
-import { avatarSymbolId } from '../domain/silhouette'
 import { getSite, personaTone } from '../site'
 
 interface Props {
@@ -15,21 +14,16 @@ const { persona, language, size = 44, decorative = false } = Astro.props
 const ui = getUi(language)
 const tone = personaTone(getSite(), persona)
 const label = ui.avatarLabel(persona.name[language])
-// The layout renders the symbols of every Persona registered here.
-Astro.locals.avatars ??= new Set()
-Astro.locals.avatars.add(persona.slug)
 ---
 
-<svg
-  class:list={['avatar', { 'is-small': size < 60 }]}
-  width={size}
-  height={size}
-  viewBox="0 0 100 100"
-  style={`--tone:${tone}`}
+<span
+  class:list={[
+    'avatar',
+    `avatar-of-${persona.slug}`,
+    { 'is-framed': size >= 60 },
+  ]}
+  style={`--tone:${tone};--size:${size}px`}
   role={decorative ? undefined : 'img'}
   aria-label={decorative ? undefined : label}
   aria-hidden={decorative ? 'true' : undefined}
-  focusable="false"
->
-  <use href={`#${avatarSymbolId(persona.slug)}`}></use>
-</svg>
+></span>

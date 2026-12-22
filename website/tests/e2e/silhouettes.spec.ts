@@ -1,62 +1,91 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
 /**
- * Safari ignores clip paths inside an external <use> sprite, which turned
- * every silhouette into a dark disc on iPhones. Every avatar must point at a
- * symbol in its own page, and the symbol must draw a figure on paper.
+ * Silhouettes are images that must follow the scheme really in use: the
+ * system setting, the appearance switch, or a host that forces a scheme on
+ * the page (the claude.ai viewer). Runs in WebKit too, because Safari has
+ * broken the silhouettes before.
  */
-test('every silhouette uses a symbol from its own page', async ({ page }) => {
-  for (const path of [
-    '/',
-    '/personae/',
-    '/de/salons/faith-and-radical-freedom/',
-  ]) {
-    await page.goto(path)
-    const missing = await page.evaluate(() =>
-      [...document.querySelectorAll('svg.avatar use')]
-        .map((use) => use.getAttribute('href') ?? '')
-        .filter(
-          (href) => !href.startsWith('#') || !document.querySelector(href),
-        ),
-    )
-    expect(missing, path).toEqual([])
-  }
+
+async function sheetInUse(page: Page): Promise<string> {
+  const image = await page
+    .locator('.persona-row .avatar')
+    .first()
+    .evaluate((avatar) => getComputedStyle(avatar).backgroundImage)
+  return /(?:sheet-)(light|dark)/.exec(image)?.[1] ?? image
+}
+
+/** Polls: under reduced motion every change still runs a 0.01 ms transition. */
+async function expectSheet(page: Page, theme: 'light' | 'dark') {
+  await expect.poll(() => sheetInUse(page)).toBe(theme)
+}
+
+test('silhouettes follow the scheme in use', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' })
+  await page.goto('/personae/')
+  await expectSheet(page, 'light')
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await expectSheet(page, 'dark')
+  await page.evaluate(() => {
+    document.documentElement.dataset['appearance'] = 'light'
+  })
+  await expectSheet(page, 'light')
+  await page.emulateMedia({ colorScheme: 'light' })
+  await page.evaluate(() => {
+    delete document.documentElement.dataset['appearance']
+    document.documentElement.style.colorScheme = 'dark'
+  })
+  await expectSheet(page, 'dark')
 })
 
-test('a silhouette shows a figure on lighter paper', async ({ page }) => {
-  await page.goto('/personae/arendt/')
-  const avatar = page.locator('.profile-head svg.avatar').first()
-  const box = await avatar.boundingBox()
-  if (!box) throw new Error('no avatar on the profile')
-  // The paper at the upper left of the circle is lighter than the figure's shoulder.
-  const shot = await page.screenshot({
-    clip: { x: box.x, y: box.y, width: box.width, height: box.height },
-  })
-  const brightness = await page.evaluate(async (base64) => {
-    const image = new Image()
-    image.src = `data:image/png;base64,${base64}`
-    await image.decode()
-    const canvas = document.createElement('canvas')
-    canvas.width = image.width
-    canvas.height = image.height
-    const drawing = canvas.getContext('2d')
-    if (!drawing) return [0, 0]
-    drawing.drawImage(image, 0, 0)
-    function at(
-      context: CanvasRenderingContext2D,
-      x: number,
-      y: number,
-    ): number {
-      const [red = 0, green = 0, blue = 0] = context.getImageData(
-        Math.round(x * image.width),
-        Math.round(y * image.height),
-        1,
-        1,
-      ).data
-      return (red + green + blue) / 3
-    }
-    return [at(drawing, 0.22, 0.3), at(drawing, 0.55, 0.9)]
-  }, shot.toString('base64'))
-  const [paper = 0, figure = 0] = brightness
-  expect(paper - figure).toBeGreaterThan(40)
+test('every silhouette shows its own figure on lighter paper', async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: 'light' })
+  for (const path of ['/personae/', '/personae/arendt/']) {
+    await page.goto(path)
+    const figures = await page.evaluate(async () => {
+      const found: { name: string; contrast: number; position: string }[] = []
+      for (const avatar of document.querySelectorAll<HTMLElement>(
+        '.persona-row .avatar, .avatar.is-framed',
+      )) {
+        const style = getComputedStyle(avatar)
+        const image = new Image()
+        image.src = /url\("(.+?)"\)/.exec(style.backgroundImage)?.[1] ?? ''
+        await image.decode()
+        const cells = image.width / image.height
+        const share = Number.parseFloat(style.backgroundPositionX) / 100
+        const left = share * (cells - 1) * image.height
+        const canvas = document.createElement('canvas')
+        canvas.width = canvas.height = image.height
+        const drawing = canvas.getContext('2d')
+        if (!drawing) throw new Error('no canvas')
+        drawing.drawImage(image, -left, 0)
+        const brightness = [
+          [0.12, 0.35],
+          [0.55, 0.9],
+        ].map(([x = 0, y = 0]) => {
+          const [red = 0, green = 0, blue = 0] = drawing.getImageData(
+            Math.round(x * image.height),
+            Math.round(y * image.height),
+            1,
+            1,
+          ).data
+          return (red + green + blue) / 3
+        })
+        found.push({
+          name: avatar.className,
+          contrast: (brightness[0] ?? 0) - (brightness[1] ?? 0),
+          position: `${style.backgroundImage} ${style.backgroundPositionX}`,
+        })
+      }
+      return found
+    })
+    expect(figures.length).toBeGreaterThan(0)
+    for (const { name, contrast } of figures)
+      expect(contrast, name).toBeGreaterThan(40)
+    expect(new Set(figures.map(({ position }) => position)).size).toBe(
+      figures.length,
+    )
+  }
 })

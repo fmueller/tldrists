@@ -6,3 +6,4 @@ test-results
 playwright-report
 src/styles/tokens.css
 dist-preview
+src/generated

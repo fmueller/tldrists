@@ -3,6 +3,7 @@ node_modules/
 website/dist/
 website/dist-preview/
 website/.astro/
+website/src/generated/
 website/test-results/
 website/playwright-report/
 

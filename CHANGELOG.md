@@ -61,6 +61,9 @@ release workflow refuses to publish otherwise.
   avatars in threads fit their column on phones.
 - Middle dots between words have even space on both sides again.
 - The low-poly facets of the silhouettes show in light mode again.
+- Page changes are much faster and smoother on tablets and phones:
+  silhouettes are images now, and only the visible part of a page fades.
+- Stacked Personae on the time strip are easier to tap.
 
 ### Removed
 

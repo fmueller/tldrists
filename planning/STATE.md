@@ -1,6 +1,6 @@
 ---
 schema_version: 1
-updated_at: "2026-12-15T18:42:14Z"
+updated_at: "2026-12-22T01:54:48Z"
 active_spec_version: v0.1.0
 active_spec_path: specs/v0.1.0.md
 current_task: ""
@@ -8,7 +8,7 @@ current_task_title: ""
 status_summary: idle
 blockers: []
 next_action: Select the next eligible task
-last_verification_result: pass for T-019-make-the-site-an-installable-progressive-web-app at 2026-12-15T18:42:14Z
+last_verification_result: pass for T-020-make-page-changes-fast-on-tablets-and-phones at 2026-12-22T01:54:48Z
 relevant_artifacts: []
 continuation_notes:
     - This repository is using manual Taskrail-style workflow scaffolding until the product replaces more of the bootstrap steps.
@@ -34,7 +34,7 @@ continuation_notes:
 
 ## Last Verification
 
-- pass for T-019-make-the-site-an-installable-progressive-web-app at 2026-12-15T18:42:14Z
+- pass for T-020-make-page-changes-fast-on-tablets-and-phones at 2026-12-22T01:54:48Z
 
 ## Next Action
 
@@ -52,6 +52,6 @@ continuation_notes:
 
 - todo: 0
 - in_progress: 0
-- completed: 19
+- completed: 20
 - blocked: 0
 - cancelled: 0

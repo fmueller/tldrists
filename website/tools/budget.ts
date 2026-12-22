@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url'
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url))
 const BUDGETS = {
-  htmlBytes: 400_000,
+  htmlBytes: 200_000,
   scriptBytesPerPage: 30_000,
 }
 

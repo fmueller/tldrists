@@ -1598,14 +1598,21 @@ button {
   outline: none;
 }
 
+/* The images come from src/generated/avatars/avatars.css (`pnpm avatars`).
+   The paper colour shows until the image is there. */
 .avatar {
   display: block;
   flex: none;
+  width: var(--size);
+  height: var(--size);
   border-radius: 50%;
-}
-
-.avatar.is-small {
-  --avatar-frame: 0;
+  background-color: color-mix(
+    in srgb,
+    var(--tone) 18%,
+    var(--color-avatar-paper)
+  );
+  background-repeat: no-repeat;
+  print-color-adjust: exact;
 }
 
 .nota-quote .nota-head .avatar {
@@ -1749,13 +1756,14 @@ a.chip {
 
 .time-strip-track {
   position: relative;
-  height: calc(var(--rows) * (var(--dot) * 0.72) + var(--dot) * 0.28);
+  height: calc(var(--rows) * (var(--dot) * 0.8) + var(--dot) * 0.2);
   margin-inline: calc(var(--dot) / 2);
 }
 
+/* Stacked dots overlap, but 24 px of each stay free as a tap target. */
 .time-strip-dot {
   position: absolute;
-  top: calc(var(--row) * var(--dot) * 0.72);
+  top: calc(var(--row) * var(--dot) * 0.8);
   transform: translateX(-50%);
   border-radius: 50%;
   box-shadow: 0 0 0 2px var(--color-background);
@@ -2684,227 +2692,21 @@ body.is-contempla {
   min-height: 24px;
 }
 
-/* ---------- Silhouette symbols (src/domain/silhouette.ts) ---------- */
-
-.avatar-definitions {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-}
-
-.avatar-paper {
-  fill: color-mix(in srgb, var(--tone) 18%, var(--color-avatar-paper));
-}
-
-.avatar-frame {
-  fill: none;
-  stroke: color-mix(in srgb, var(--tone) 55%, transparent);
-  stroke-width: 1.2;
-  opacity: var(--avatar-frame, 1);
-}
-
-.avatar.is-small {
-  --avatar-frame: 0;
-}
-
-.avatar-glasses {
-  fill: none;
-  stroke: color-mix(in srgb, var(--tone) 22%, var(--color-avatar-paper));
-  stroke-width: 1.3;
-}
-
-/* Engines differ in whether selectors see a symbol where it is defined or
-   where <use> shows it, so these rules use single classes only. --tone and
-   --avatar-frame inherit from the using <svg>. In light mode a faint paper
-   line between the facets keeps the low-poly cut visible: tone and ink are
-   both dark there, so the fills alone barely differ. Dark mode needs none. */
-
-.avatar-facets {
-  stroke: light-dark(
-    color-mix(in srgb, var(--color-avatar-paper) 24%, transparent),
-    transparent
-  );
-  stroke-width: 0.3;
-  stroke-linejoin: round;
-}
-
-.af30 {
-  fill: color-mix(in srgb, var(--tone) 30%, var(--color-avatar-ink));
-}
-
-.af32 {
-  fill: color-mix(in srgb, var(--tone) 32%, var(--color-avatar-ink));
-}
-
-.af34 {
-  fill: color-mix(in srgb, var(--tone) 34%, var(--color-avatar-ink));
-}
-
-.af36 {
-  fill: color-mix(in srgb, var(--tone) 36%, var(--color-avatar-ink));
-}
-
-.af38 {
-  fill: color-mix(in srgb, var(--tone) 38%, var(--color-avatar-ink));
-}
-
-.af40 {
-  fill: color-mix(in srgb, var(--tone) 40%, var(--color-avatar-ink));
-}
-
-.af42 {
-  fill: color-mix(in srgb, var(--tone) 42%, var(--color-avatar-ink));
-}
-
-.af44 {
-  fill: color-mix(in srgb, var(--tone) 44%, var(--color-avatar-ink));
-}
-
-.af46 {
-  fill: color-mix(in srgb, var(--tone) 46%, var(--color-avatar-ink));
-}
-
-.af48 {
-  fill: color-mix(in srgb, var(--tone) 48%, var(--color-avatar-ink));
-}
-
-.af50 {
-  fill: color-mix(in srgb, var(--tone) 50%, var(--color-avatar-ink));
-}
-
-.af52 {
-  fill: color-mix(in srgb, var(--tone) 52%, var(--color-avatar-ink));
-}
-
-.af54 {
-  fill: color-mix(in srgb, var(--tone) 54%, var(--color-avatar-ink));
-}
-
-.af56 {
-  fill: color-mix(in srgb, var(--tone) 56%, var(--color-avatar-ink));
-}
-
-.af58 {
-  fill: color-mix(in srgb, var(--tone) 58%, var(--color-avatar-ink));
-}
-
-.af60 {
-  fill: color-mix(in srgb, var(--tone) 60%, var(--color-avatar-ink));
-}
-
-.af62 {
-  fill: color-mix(in srgb, var(--tone) 62%, var(--color-avatar-ink));
-}
-
-.af64 {
-  fill: color-mix(in srgb, var(--tone) 64%, var(--color-avatar-ink));
-}
-
-.af66 {
-  fill: color-mix(in srgb, var(--tone) 66%, var(--color-avatar-ink));
-}
-
-.af68 {
-  fill: color-mix(in srgb, var(--tone) 68%, var(--color-avatar-ink));
-}
-
-.af70 {
-  fill: color-mix(in srgb, var(--tone) 70%, var(--color-avatar-ink));
-}
-
-.af72 {
-  fill: color-mix(in srgb, var(--tone) 72%, var(--color-avatar-ink));
-}
-
-.af74 {
-  fill: color-mix(in srgb, var(--tone) 74%, var(--color-avatar-ink));
-}
-
-.af76 {
-  fill: color-mix(in srgb, var(--tone) 76%, var(--color-avatar-ink));
-}
-
-.af78 {
-  fill: color-mix(in srgb, var(--tone) 78%, var(--color-avatar-ink));
-}
-
-.af80 {
-  fill: color-mix(in srgb, var(--tone) 80%, var(--color-avatar-ink));
-}
-
-.af82 {
-  fill: color-mix(in srgb, var(--tone) 82%, var(--color-avatar-ink));
-}
-
-.af84 {
-  fill: color-mix(in srgb, var(--tone) 84%, var(--color-avatar-ink));
-}
-
-.af86 {
-  fill: color-mix(in srgb, var(--tone) 86%, var(--color-avatar-ink));
-}
-
-.af88 {
-  fill: color-mix(in srgb, var(--tone) 88%, var(--color-avatar-ink));
-}
-
-.af90 {
-  fill: color-mix(in srgb, var(--tone) 90%, var(--color-avatar-ink));
-}
-
 /* ---------- Page transitions ---------- */
 
-/* Same-origin navigations cross-fade like an app: the chrome (navigation,
-   top bar, rail) stays put, the main column fades and lifts slightly. */
+/* Same-origin navigations cross-fade like an app. Only what the window shows
+   is captured (the default "root" snapshot): giving the main column a name
+   of its own captures its full height, thousands of pixels in the feed, and
+   stalls an iPad. The navigation looks the same on both pages, so it seems
+   to stay put. */
 @view-transition {
   navigation: auto;
 }
 
-.sidenav {
-  view-transition-name: sidenav;
-}
-
-.topbar {
-  view-transition-name: topbar;
-}
-
-.bottomnav {
-  view-transition-name: bottomnav;
-}
-
-.rail {
-  view-transition-name: rail;
-}
-
-.main {
-  view-transition-name: main;
-}
-
-::view-transition-group(*) {
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
   animation-duration: var(--duration-view);
-  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
-}
-
-::view-transition-old(main) {
-  animation: page-out 140ms ease-in both;
-}
-
-::view-transition-new(main) {
-  animation: page-in var(--duration-view) cubic-bezier(0.2, 0, 0, 1) both;
-}
-
-@keyframes page-out {
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes page-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

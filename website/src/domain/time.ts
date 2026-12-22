@@ -35,15 +35,31 @@ export function timePosition(scale: TimeScale, year: number): number {
   return Math.min(1, Math.max(0, position))
 }
 
+type TimeToken = 'time-old' | 'time-mid' | 'time-new'
+
+/** The two time tokens to mix for a year, and the share of the first in percent. */
+export function timeMix(
+  scale: TimeScale,
+  year: number,
+): { first: TimeToken; second: TimeToken; share: number } {
+  const position = timePosition(scale, year)
+  return position <= 0.5
+    ? {
+        first: 'time-mid',
+        second: 'time-old',
+        share: Math.round(position * 200),
+      }
+    : {
+        first: 'time-new',
+        second: 'time-mid',
+        share: Math.round((position - 0.5) * 200),
+      }
+}
+
 /** A CSS colour mixing the three time tokens for a position on the scale. */
 export function timeTone(scale: TimeScale, year: number): string {
-  const position = timePosition(scale, year)
-  if (position <= 0.5) {
-    const share = Math.round(position * 200)
-    return `color-mix(in oklab, var(--color-time-mid) ${share}%, var(--color-time-old))`
-  }
-  const share = Math.round((position - 0.5) * 200)
-  return `color-mix(in oklab, var(--color-time-new) ${share}%, var(--color-time-mid))`
+  const { first, second, share } = timeMix(scale, year)
+  return `color-mix(in oklab, var(--color-${first}) ${share}%, var(--color-${second}))`
 }
 
 export interface PlacedPersona {
